@@ -21,8 +21,8 @@ window.GAME_CASES = [
       {
         "kind": "pattern",
         "brief": "The first weekly-report draft has slipped three times. Yuki leads the pilot, and an analyst on her team is working on it with her. Each update to the sponsor says the draft is “with the team.” Yuki says the team has been stretched, and nobody outside Systems has seen a draft yet.",
-        "opening": "“It’s been a heavy few weeks, but we’ve booked time for the pilot now. The draft should come together quickly.”",
-        "firstLine": "“Come in. It’s been a heavy few weeks, but the time is booked now. The draft should come together quickly.”",
+        "opening": "“It’s been a heavy few weeks, but the pilot time is in the calendar. The draft should come together quickly.”",
+        "firstLine": "“Come in. It’s been a heavy few weeks, but the pilot time is in the calendar. The draft should come together soon.”",
         "takeaway": "When the time is there and the date still moves, the first piece of work may have no owner. Agree what the draft contains and who writes it, then set a day for a colleague to read it.",
         "noteTitle": "The moving date",
         "unlockLine": "“He’s writing it, and Finance reads it on Friday. I should have pinned that down weeks ago.”",
@@ -183,7 +183,7 @@ window.GAME_CASES = [
         ],
         "diagnoses": [
           {"id": "privacy", "label": "The extra month of records changes what the earlier reviews covered.", "correct": false, "why": "The extra month is more sample records. The review packet shows it uses the same sample fields and that Martin’s request names no new risk, and in private Martin calls it more of the same."},
-          {"id": "closure", "label": "Nobody has the power to say the review is finished.", "correct": true, "why": "The test uses Finance and Procurement data and has passed two reviews. No new risk has been raised, and nobody has been named to give the final yes for both departments. Until the sponsor names someone, each finished check leads to another."},
+          {"id": "closure", "label": "Nobody in the room can give the final yes for both departments.", "correct": true, "why": "The test uses Finance and Procurement data and has passed two reviews. No new risk has been raised, and nobody has been named to give the final yes for both departments. Until the sponsor names someone, each finished check leads to another."},
           {"id": "remove", "label": "Martin still has doubts about the controls and wants more assurance first.", "correct": false, "why": "His request does ask for “broader assurance.” But the review packet shows both checks signed and no new risk listed, and in private Martin says he is comfortable with the controls. What is missing is someone who can sign for Procurement."}
         ],
         "actions": [
@@ -332,7 +332,7 @@ window.GAME_CASES = [
         "diagnoses": [
           {"id": "necessary", "label": "The summary needs forecasting data to be useful to the dispatcher.", "correct": false, "why": "Carla says the dispatcher liked the sample, and the scope board shows it was marked “useful as is.” Forecasting might add something, but the summary works without it."},
           {"id": "lack", "label": "The live trial is held up by data requests that have not come back yet.", "correct": false, "why": "There are open data requests, but the scope changes show each one came with a new addition. The summary itself already runs: the scope board marks the sample “useful as is,” and in private Carla says the dispatcher could try it now."},
-          {"id": "expansion", "label": "New additions keep pushing back a trial that could run now.", "correct": true, "why": "The dispatcher liked the sample, and Carla wants one more addition before anyone uses it. The scope changes show the trial has already moved twice for new features, and forecasting is the latest."}
+          {"id": "expansion", "label": "New additions keep pushing back a live trial that could run as it is.", "correct": true, "why": "The dispatcher liked the sample, and Carla wants one more addition before anyone uses it. The scope changes show the trial has already moved twice for new features, and forecasting is the latest."}
         ],
         "actions": [
           {"id": "first", "label": "Run the live trial this week, with the summary as it is.", "detail": "Put forecasting on a list of ideas to weigh after the dispatcher’s feedback.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "The dispatcher uses it on a live day", "outcome": "The dispatcher uses the summary on a live day and finds one missing cue that matters. Carla now has real evidence for the next change. The other ideas stay on the list.", "lesson": "Make the next addition the one the dispatcher asks for after using it."},
@@ -406,7 +406,7 @@ window.GAME_CASES = [
         "diagnoses": [
           {"id": "proof", "label": "The team is using it on account briefs, which is why usage keeps rising.", "correct": false, "why": "That is what Priya says, but the weekly challenge and Friday reminder push log-ins up on their own. The account brief folder shows real client briefs still use the old template, and the representative says he opens it for the challenge."},
           {"id": "failure", "label": "The challenge is padding the Sales numbers, but the other teams’ charts are sound.", "correct": false, "why": "All six teams are judged on the same chart, with the same challenge and reminder. The chart notes show log-ins jump each Friday in every team, and the representative says it is the same challenge for everyone. The fault is in the measure, so it is in every team’s numbers."},
-          {"id": "ceremony", "label": "Logging in is being counted as using it on real work.", "correct": true, "why": "All six teams are judged on one usage chart, and the challenge and Friday reminder push log-ins up. Nothing on the chart shows whether a brief or any other task changed, and the account brief folder and the representative both show briefs still written the old way. So the same gap is in every team’s numbers."}
+          {"id": "ceremony", "label": "The chart counts people opening the tool, and nobody checks the work.", "correct": true, "why": "All six teams are judged on one usage chart, and the challenge and Friday reminder push log-ins up. Nothing on the chart shows whether a brief or any other task changed, and the account brief folder and the representative both show briefs still written the old way. So the same gap is in every team’s numbers."}
         ],
         "actions": [
           {"id": "trace", "label": "Change what the rollout measures, for all six teams.", "detail": "Drop the challenge and the Friday reminder, and have each team report one real task a week, with checking time.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "Every team reports real work", "outcome": "The sponsor agrees once you show that the chart counts log-ins and nothing else. Log-ins fall by half the next week. Each team sends in one real task, and Sales’ first one shows where the assistant helps on a brief and where checking eats the time saved. Two other teams’ reports show the same gap the chart was hiding.", "lesson": "When the same measure misleads every team, fix the measure. Fixing one team’s numbers leaves the other five reporting the wrong thing."},
