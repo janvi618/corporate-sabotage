@@ -14,6 +14,18 @@ The game is a fictional simulation. Characters, situations, and scores illustrat
 
 **What to expect:** about 12–18 minutes. You walk a 3D office, visit six teams in any order, check two pieces of evidence per team, then decide what's really going on and what would help. Your choices change the scores and the room around you. A final briefing tests whether the lesson stuck, and you can download your notes.
 
+**Choose a scenario.** The welcome screen has a *Choose a scenario* menu. Each scenario puts the same six colleagues and the same six behaviour patterns inside a different company initiative:
+
+| Scenario | Direct link |
+| --- | --- |
+| AI rollout (the original) | [Play](https://janvi618.github.io/corporate-sabotage/) |
+| ERP migration | [Play](https://janvi618.github.io/corporate-sabotage/?scenario=erp-migration) |
+| Return to office | [Play](https://janvi618.github.io/corporate-sabotage/?scenario=return-to-office) |
+| Reorganization | [Play](https://janvi618.github.io/corporate-sabotage/?scenario=reorganization) |
+| Merger integration | [Play](https://janvi618.github.io/corporate-sabotage/?scenario=merger-integration) |
+
+Each scenario saves its progress separately, so switching never erases another one.
+
 **Prefer not to walk around in 3D?** Choose *"Prefer the conversation edition?"* on the welcome screen for the same game as a simple point-and-click conversation.
 
 **Quick controls:** walk with **W A S D** or the arrow keys, drag to look around, press **E** to talk to someone, press **M** for a floor plan that can walk you to any office automatically. On a phone or tablet, use the on-screen thumbstick and tap the prompts.
@@ -61,6 +73,31 @@ Then open [http://localhost:8000/](http://localhost:8000/). (Double-clicking `in
 
 Sound is optional. Settings include camera-motion controls, and the game respects the browser's reduced-motion preference.
 
+## Make your own scenario pack
+
+A scenario pack is one file, `docs/scenarios/<name>.js`, that holds all of a scenario's writing: the six cases, the 3D room text, the finale, and the conversation edition's wording. The people, their artwork, and the room props stay the same, so each person keeps their behaviour pattern:
+
+| Person | Pattern |
+| --- | --- |
+| Yuki Tanabe | The moving date |
+| Dee Okafor | The handoff nobody owns |
+| Martin Halloran | The review that never ends |
+| Tomasz Wieczorek | Knowledge in one head |
+| Carla Benítez | The plan that keeps growing |
+| Priya Raman | Activity instead of change |
+
+The easiest way to make one is to ask Claude Code, for example: *“Add a scenario pack for our customer-service consolidation, following the existing packs in docs/scenarios/ and passing tests/scenarios.test.cjs.”* To make one by hand:
+
+1. Copy an existing pack in `docs/scenarios/` to a new file with a lowercase, hyphenated name, such as `docs/scenarios/pricing-change.js`, and rewrite its text.
+2. Add a line for it to the `PACKS` list in `docs/scenario.js` (id, title, one-sentence tagline). Its id must match the file name.
+3. Run the pack check below. It confirms every field is filled in, each case has one supported explanation and one strong action, and each action keeps the original's score effects, so endings stay equally reachable. It then plays all 64 combinations of every pack in both editions.
+
+```bash
+node --test tests/scenarios.test.cjs
+```
+
+The check confirms structure and balance, not good writing: read each case once to confirm its evidence actually supports the right explanation.
+
 ## Saves and privacy
 
 Progress and preferences are stored locally in the current browser using `localStorage`. The two editions maintain separate sessions. There is no game backend, central player database, or cloud save system. Clearing browser storage resets progress; private browsing or storage restrictions may prevent saving. Moving to another browser or website origin does not transfer an earlier save. Downloaded field notes are created locally.
@@ -72,7 +109,7 @@ GitHub Pages hosting is public: visitors can access the game and its published a
 Tests use Node.js built-ins and need no dependencies. The suite was verified with Node.js 22 and 24; use Node.js 22 or later for the mixed browser ESM/CommonJS source files.
 
 ```bash
-node --test tests/office.test.cjs tests/navigation.test.mjs tests/pages.test.mjs
+node --test tests/office.test.cjs tests/navigation.test.mjs tests/pages.test.mjs tests/scenarios.test.cjs
 node tests/game.test.cjs
 ```
 
@@ -85,7 +122,9 @@ The checks cover 46,080 combinations of scenario variants and room orders, saved
 | `index.html` | Forwards visitors to `docs/`, so either Pages folder setting works |
 | `docs/index.html` | Walkable office entry point |
 | `docs/office*.js` | Office scene, people, interaction, navigation, rendering, and session state |
-| `docs/cases.js` | Six scenarios, each with two evidence variants |
+| `docs/cases.js`, `docs/office-missions.js` | The default AI-rollout story: six cases, each with two evidence variants, and the 3D room text |
+| `docs/scenario.js` | Scenario list, the default story's wording, and the loader that applies `?scenario=` |
+| `docs/scenarios/` | Additional scenario packs |
 | `docs/classic.html` | Conversation edition |
 | `docs/app.js`, `docs/engine.js` | Conversation edition interface and session state |
 | `docs/assets/` | Included portraits, animation clips, ambience, and fonts |

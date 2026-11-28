@@ -307,3 +307,16 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
  .evidence-grid .evidence-card{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:72px;padding:13px 14px}.evidence-card .evidence-icon{font-size:23px;line-height:1;margin:0;max-width:24px}.evidence-card>b{max-width:none;font-size:14px;line-height:1.45}.evidence-card>small{max-width:95px;font-size:13px;line-height:1.4}.control-guide{gap:15px}.settings-row button{flex:1 1 auto}.dialog-header>h2{font-size:26px}.dialog-body>.spoken,.feedback>.spoken{font-size:22px}.feedback>.delta{gap:14px;font-size:13px}.feedback .lesson>strong{font-size:21px}.closing-line{font-size:23px}#finish-panel .dialog-footer>button{flex:1 1 45%;min-height:45px;font-size:13px;padding:10px 13px}#finish-panel .dialog-footer>.primary{order:-1;flex-basis:100%}
 }
 @media(max-height:500px) and (pointer:coarse){#finish-panel .dialog-header h2{font-size:25px}#finish-panel .dialog-footer{gap:8px}#finish-panel .dialog-footer button{min-height:41px;font-size:13px;padding:9px 13px}}
+/* Scenario picker on the welcome screen. */
+#scenario-choice{max-width:490px;margin:-8px 0 22px}
+.scenario-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+.scenario-picker select{min-height:44px;flex:1 1 220px;max-width:100%;padding:8px 38px 8px 14px;font:16px var(--serif);letter-spacing:0;text-transform:none;color:var(--ivory);background:rgba(15,20,17,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9aa74' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--brass-dark);border-radius:0;appearance:none;cursor:pointer}
+.scenario-picker select:hover{border-color:var(--brass)}
+.scenario-picker select:focus-visible{outline:2px solid var(--brass-bright);outline-offset:2px}
+.scenario-picker option{color:#141914;background:#f3e8d3}
+.scenario-tagline{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--quiet)}
+@media (max-height:880px){#scenario-choice{margin:-12px 0 16px}.scenario-tagline{display:none}.intro-goal{margin-bottom:20px}}
+/* Auto margins centre (or bottom-align) the welcome copy while it fits, and let a
+   taller panel overflow downward, where it can still be scrolled into view. */
+#intro{align-items:flex-start}.intro-copy{margin-block:auto}
+@media(max-width:760px){#intro{align-items:flex-start}.intro-copy{margin-top:auto;margin-bottom:0}}

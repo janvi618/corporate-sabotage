@@ -59,6 +59,9 @@ export function buildOffice(THREE, scene) {
   function deskLamp(x,z,side,parent=root){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);cyl(.18,.2,.06,0,.9,0,M.brass,g);cyl(.025,.025,.5,0,1.15,0,M.brass,g);const hood=new THREE.Mesh(new THREE.CylinderGeometry(.24,.29,.26,20,1,true,0,Math.PI),M.forest);hood.rotation.z=Math.PI/2;hood.position.set(0,1.47,0);g.add(hood);const bulb=sphere(.10,0,1.42,0,M.lit,g);return bulb;}
   function shelf(x,z,side,parent=root){const g=new THREE.Group();g.position.set(x,0,z);parent.add(g);box(.5,2.1,2.65,0,1.05,0,M.wood,g);for(let y=.32;y<2.2;y+=.55){box(.57,.055,2.72,-side*.035,y,0,M.brass,g);for(let j=0;j<7;j++){const book=box(.34,.29+(j%3)*.07,.18,side*-.13,y+.19,-1.12+j*.34,[M.forest,M.cream,M.leather][j%3],g);book.rotation.x=(j%4===0?.08:0);}}return g;}
   const specs=[['yuki','YUKI TANABE','BUSINESS SYSTEMS',-1,10],['dee','DEE OKAFOR','PLANT OPERATIONS',1,10],['martin','MARTIN HALLORAN','FINANCE',-1,1],['tomasz','TOMASZ WIECZOREK','SUPPLY PLANNING',1,1],['carla','CARLA BENITEZ','LOGISTICS',-1,-8],['priya','PRIYA RAMAN','SALES',1,-8]];
+  // Door signs follow the active scenario pack (docs/scenario.js); the list above is the fallback.
+  const story=globalThis.window?.GAME_CASES;
+  if(Array.isArray(story))specs.forEach(spec=>{const c=story.find(x=>x.id===spec[0]);if(c){spec[1]=c.name.toUpperCase();spec[2]=c.department.toUpperCase();}});
   // Bay partitions make real rooms while preserving the uninterrupted central path.
   for(const side of [-1,1])for(const z of [14.5,5.5,-3.5,-12.5]){
     box(9.7,1.18,.18,side*8.85,.59,z,M.forest,root,true);box(9.75,.06,.24,side*8.85,1.2,z,M.brass);
@@ -189,7 +192,7 @@ export function buildOffice(THREE, scene) {
   const table=box(7.2,.18,3.3,0,.87,-19.7,M.wood,root,true);box(7.28,.045,3.38,0,.98,-19.7,M.brass);box(7.17,.03,3.27,0,1.015,-19.7,M.wood);
   for(const x of [-2.5,2.5])box(.68,.8,2.3,x,.43,-19.7,M.forest);
   for(const x of [-2.5,0,2.5]){chair(x,-17.65,0);chair(x,-21.75,Math.PI);collider(x,-17.65,.85,.85);collider(x,-21.75,.85,.85);paper(x,1.05,-18.8,.08);paper(x,1.05,-20.6,-.08);}
-  const boardTex=canvasTex(1400,640,(g,W,H)=>{g.fillStyle='#e9dec3';g.fillRect(0,0,W,H);g.strokeStyle='#b29056';g.lineWidth=4;g.strokeRect(25,25,W-50,H-50);g.textAlign='center';g.fillStyle='#20483c';g.font='600 68px Georgia';g.fillText('HALDEN WORKS',W/2,155);g.font='35px Georgia';g.fillText('The work tells the story.',W/2,230);g.strokeStyle='#b29056';g.beginPath();g.moveTo(240,280);g.lineTo(W-240,280);g.stroke();g.font='26px Georgia';g.fillText('Six teams. One real task. Eight weeks.',W/2,350);g.font='23px Georgia';g.fillStyle='#697161';g.fillText('A FIELD EXERCISE IN ORGANISATIONAL JUDGEMENT',W/2,500);});
+  const boardTex=canvasTex(1400,640,(g,W,H)=>{g.fillStyle='#e9dec3';g.fillRect(0,0,W,H);g.strokeStyle='#b29056';g.lineWidth=4;g.strokeRect(25,25,W-50,H-50);g.textAlign='center';g.fillStyle='#20483c';g.font='600 68px Georgia';g.fillText('HALDEN WORKS',W/2,155);g.font='35px Georgia';g.fillText('The work tells the story.',W/2,230);g.strokeStyle='#b29056';g.beginPath();g.moveTo(240,280);g.lineTo(W-240,280);g.stroke();g.font='26px Georgia';g.fillText(globalThis.window?.SCENARIO_TEXT?.boardLine||'Six teams. One real task. Eight weeks.',W/2,350,W-120);g.font='23px Georgia';g.fillStyle='#697161';g.fillText('A FIELD EXERCISE IN ORGANISATIONAL JUDGEMENT',W/2,500);});
   box(10.4,4.45,.16,0,2.7,-23.55,M.forest);box(9.5,3.95,.19,0,2.7,-23.4,M.brass);plaque(boardTex,9.2,3.68,0,2.7,-23.28);
   for(const x of [-8.9,8.9]){plant(x,-22,1.45);cyl(.38,.42,.08,x,4.8,-22,M.brass);sphere(.27,x,4.6,-22,M.lit);}
   // Entrance vestibule: welcome plinth, clock and generous breathing room.
