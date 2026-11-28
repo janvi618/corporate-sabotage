@@ -14,9 +14,9 @@ window.GAME_CASES = [
     "takeaway": "A date that keeps moving is a reason to look at the work. Find out what has been written and what the owner of the next piece needs to finish it.",
     "transferQuestion": "The HR integration team has moved the date for its combined payroll calendar twice. What would tell you most about the next step?",
     "transferOptions": [
-      {"label": "Which inputs the HR team says it is still waiting on, and from whom.", "correct": false, "why": "Worth knowing, but a waiting-on list can be weeks out of date. It does not show what has been written or who will write the rest."},
-      {"label": "The smallest calendar both payroll teams could review, who owns it, and how much time that person really has.", "correct": true, "why": "This ties something you can check to a person who can realistically produce it."},
-      {"label": "Whether a firmer date from the steering committee would help the team keep to it.", "correct": false, "why": "A firmer date adds pressure. It does not tell you whether the work is defined or whether anyone has the time to do it."}
+      {"label": "Which inputs the HR team says it is still waiting on, and from which teams.", "correct": false, "why": "Worth knowing, but a waiting-on list can be weeks out of date. It does not show what has been written or who will write the rest."},
+      {"label": "The smallest calendar both payroll teams could review, and who has time to write it.", "correct": true, "why": "This ties something you can check to a person who can realistically produce it."},
+      {"label": "Whether a firmer date set by the HR director would help the team keep to it.", "correct": false, "why": "A firmer date adds pressure. It does not tell you whether the work is defined or whether anyone has the time to do it."}
     ],
     "variants": [
       {
@@ -24,7 +24,7 @@ window.GAME_CASES = [
         "brief": "The integration plan has shown order entry as green for four weeks. Nobody in either company has seen a combined process draft. Yuki has a side-by-side comparison of both companies’ fourteen steps, and two sessions with a Corvane analyst are booked this week. Yuki’s updates say the design is waiting on a pricing input.",
         "opening": "“Combined order entry is on track for Day 100. We’re just waiting on the pricing input.”",
         "firstLine": "“Come in. I was just updating the design date. We only need the pricing input.”",
-        "takeaway": "When a design keeps waiting on one more input, check what has actually been written. Then ask for the smallest draft one person can own and show by a set day.",
+        "takeaway": "When an update keeps blaming the same input, ask whether that input is still holding anything up. Old reasons can sit in status notes for weeks after they stop being true.",
         "noteTitle": "The moving date",
         "unlockLine": "“Thursday it is. The Corvane analyst has the draft, and a clerk from each side will mark it up.”",
         "mixedLine": "“That gives us a bit of room. I’m still not sure who is writing the draft.”",
@@ -36,7 +36,7 @@ window.GAME_CASES = [
         ],
         "diagnoses": [
           {"id": "capacity", "label": "The Corvane analyst has too little time this month for design work.", "correct": false, "why": "The brief says two sessions with her are booked this week, and they have stayed booked. The time is there. What is missing is an agreed draft and someone to write it."},
-          {"id": "unowned", "label": "Nobody has been asked to write a first combined draft by a set day.", "correct": true, "why": "The comparison is done and the time is booked, but each of them expected the other to write the draft. The design folder names nobody. From the outside, that looks like a date that keeps moving."},
+          {"id": "unowned", "label": "Nobody has been asked to write a first combined draft by a set day.", "correct": true, "why": "The comparison is done and the sessions are booked, yet no draft exists and the brief says nobody has seen one. The design folder’s workplan names nobody to write it. From the outside, that looks like a date that keeps moving."},
           {"id": "intent", "label": "The design really is held up until Pricing delivers its input.", "correct": false, "why": "The status history shows Pricing confirmed on Day 66 that order entry does not depend on it, and Yuki says the same in private. The ‘waiting on pricing’ line is out of date."}
         ],
         "actions": [
@@ -58,7 +58,7 @@ window.GAME_CASES = [
         "weakLine": "“I’ve put the date in writing. The three hours still aren’t covered.”",
         "evidence": [
           {"id": "work", "label": "Open the design folder", "icon": "file", "title": "The design folder", "text": "A combined draft covers eleven of the fourteen steps, with a clerk from each company named as reviewer. The last three, credit checks for Corvane accounts, have a checklist and a three-hour estimate. A note says the Corvane analyst who knows them is covering month-end close alone."},
-          {"id": "timeline", "label": "Read the status history", "icon": "clock", "title": "Status history since Day 58", "text": "The date moved after the two Corvane finance analysts resigned in the same two weeks. Both booked design sessions went to keeping Corvane’s ledger running through close. The analyst asked for three protected hours and a Halden accountant to cover her close work on Wednesday."},
+          {"id": "timeline", "label": "Read the status history", "icon": "clock", "title": "Status history since Day 58", "text": "The date moved after the two Corvane finance analysts resigned in the same two weeks. Both booked design sessions went to keeping Corvane’s ledger running through close. Yuki’s last two status notes asked for three protected hours for the analyst, with a Halden accountant covering her close work on Wednesday."},
           {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki shows the unfinished steps: ‘Three hours with the Corvane analyst finishes this. Someone has to take her close reconciliations on Wednesday morning. I’ve asked for a Halden accountant to do that in my last two status notes.’"}
         ],
         "diagnoses": [
@@ -67,7 +67,7 @@ window.GAME_CASES = [
           {"id": "withhold", "label": "The credit steps turned out bigger than planned and need rescoping.", "correct": false, "why": "The steps have a checklist and a three-hour estimate, and both Yuki and the analyst say three hours would finish them. The size is known and small."}
         ],
         "actions": [
-          {"id": "protect", "label": "Cover the close work for three hours.", "detail": "Lend a Halden accountant for Wednesday morning and keep the existing draft and owner.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "Cover turns into a finished draft", "outcome": "With a Halden accountant on the reconciliations, the Corvane analyst writes the credit-check steps. Yuki has both credit teams review them that afternoon, and the combined draft is complete. Yuki tells you it is the first time since the resignations that the analyst has had a morning for design work.", "lesson": "When the obstacle is real and small, remove it. Pressing the people harder will not help."},
+          {"id": "protect", "label": "Cover the close work for three hours.", "detail": "Lend a Halden accountant for Wednesday morning and keep the existing draft and owner.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "Cover turns into a finished draft", "outcome": "With a Halden accountant on the reconciliations, the Corvane analyst writes the credit-check steps. Yuki has both credit teams review them that afternoon, and the combined draft is complete. Yuki tells you it is the first time since the resignations that the analyst has had a morning for design work.", "lesson": "Lending three hours of someone else’s time did more than any amount of chasing the date would have."},
           {"id": "recommit", "label": "Ask Yuki to confirm Day 100 in writing.", "detail": "Make the date firm without changing who covers the close.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "A date without the hours", "outcome": "Yuki confirms in writing, but the close reconciliations still need someone. The analyst drafts the credit steps late at night between ledger checks. You get pages, and Corvane staff become warier of asking for help.", "lesson": "Forcing a commitment can hide a staffing conflict instead of solving it."},
           {"id": "pause", "label": "Pause order-entry design until Corvane backfills the roles.", "detail": "Take the pressure off and return to it after recruitment.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Relief, and a long wait", "outcome": "The team is relieved. But a draft that needed three hours now waits for a whole hiring process, which could take months. The pause is easy to defend and far bigger than the problem.", "lesson": "Match the size of your response to the size of the problem you found."},
           {"id": "handoff", "label": "Give the last three steps to a Halden analyst.", "detail": "Let the Corvane analyst stay on the close.", "effects": {"progress": 7, "trust": 0}, "quality": "mixed", "title": "A handoff with a briefing cost", "outcome": "The Halden analyst does not know Corvane’s credit rules. She needs a walkthrough from the Corvane analyst and asks her to check each step, which uses up the same scarce hours you were trying to protect. The draft moves, but more slowly than three hours of cover would have allowed.", "lesson": "Moving work to someone new can help, but count the time it takes to brief and check them."}
@@ -98,20 +98,20 @@ window.GAME_CASES = [
         "brief": "Both plants report ready for the shared coupling-line handover, but the combined summary has never been run on a real shift. The plant integration tracker lists 23 cross-plant handoffs marked ‘waiting on Corvane’, and the coupling-line handover is one of them. Corvane’s operations team says it shared the handover folder weeks ago.",
         "opening": "“Halden’s side is ready. We can’t move until Corvane sends over its data.”",
         "firstLine": "“Halden’s side is ready. You’ll need to ask Corvane about the data we’re waiting on.”",
-        "takeaway": "When a team says it is waiting on another, open the handoff and check. If the same old line appears all down the list, go through the whole list with both sides.",
+        "takeaway": "When a team says it is waiting on another, ask when anyone last checked. A ‘waiting on’ line can be copied forward for weeks after the wait is over.",
         "noteTitle": "The handoff nobody owns",
         "unlockLine": "“Most of those lines were out of date. The ones left all have a Halden name and a date now.”",
         "mixedLine": "“That moves something. I’m not sure the rest of the list has changed.”",
         "weakLine": "“Corvane has sent the same link again. We’re no further on.”",
         "evidence": [
-          {"id": "work", "label": "Inspect the shared folder", "icon": "file", "title": "The shared handover folder", "text": "The shared handover folder opens with a Halden plant login, and Corvane’s current Brennock shift log is inside. Its import history is empty: nobody at Halden has tried to load it. The tracker printout clipped to it shows the same thing elsewhere: of the 23 items marked ‘waiting on Corvane’, 17 have a closed Corvane request attached, and none of the 23 names a Halden owner."},
-          {"id": "timeline", "label": "Follow the request history", "icon": "clock", "title": "Request history, Day 80 to Day 92", "text": "Corvane sent the folder link on Day 83 and asked Halden to name a supervisor to try it. Halden’s next two updates still read ‘waiting on Corvane data’. Every one of the 23 tracker lines was copied forward unchanged from the Day-80 update, and no new error, request, or test run was logged against any of them."},
-          {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, at the handover station", "text": "Dee says: ‘I carried that line over from the last update. To be honest, I carried all of them over. The cross-plant items came to us as a list from the deal team, and nobody on our side was ever given them.’ She opens the folder while you are talking, and it works. ‘We never actually tried loading their log,’ she adds."}
+          {"id": "work", "label": "Inspect the shared folder", "icon": "file", "title": "The shared handover folder", "text": "The shared handover folder opens with a Halden plant login, and Corvane’s current Brennock shift log is inside. Its import history is empty: nobody at Halden has tried to load it. Corvane’s scheduler left a test summary beside it, built from that current log in Halden’s template, and it shows no errors. The tracker printout clipped to it shows the same thing elsewhere: of the 23 items marked ‘waiting on Corvane’, 17 have a closed Corvane request attached, and none of the 23 names a Halden owner."},
+          {"id": "timeline", "label": "Follow the request history", "icon": "clock", "title": "Request history, Day 80 to Day 92", "text": "Corvane sent the folder link on Day 83, with a note that its scheduler had run the current log through Halden’s template without errors, and asked Halden to name a supervisor to try it. Halden’s next two updates still read ‘waiting on Corvane data’. Every one of the 23 tracker lines was copied forward unchanged from the Day-80 update, and no new error, request, or test run was logged against any of them."},
+          {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, at the handover station", "text": "Dee says: ‘I carried that line over from the last update. To be honest, I carried all of them over. The cross-plant items came to us as a list from the deal team, and nobody on our side was ever given them.’ She opens the folder while you are talking and loads Corvane’s current log into the template. The summary fills in without an error. ‘We never actually tried loading their log,’ she adds."}
         ],
         "diagnoses": [
           {"id": "corvane", "label": "Corvane shared a folder, but the current shift data is not in it.", "correct": false, "why": "The shared folder holds Corvane’s current shift log, and Dee opens it while you talk. The request history shows Halden never logged anything missing."},
           {"id": "stale", "label": "Old ‘waiting on Corvane’ lines are covering handoffs nobody at Halden owns.", "correct": true, "why": "The data is there, but nobody on Halden’s side was given the next step, and the same line was copied forward on all 23 items. That alone is enough to stall the work."},
-          {"id": "intent", "label": "The data arrived, but Corvane’s live log fails in Halden’s template.", "correct": false, "why": "That could happen, but nobody has tried it. The folder’s import history is empty, no error was ever logged, and Dee says they never loaded the log."}
+          {"id": "intent", "label": "The data arrived, but Corvane’s live log fails in Halden’s template.", "correct": false, "why": "Every source shows the live log running in Halden’s template: Corvane’s scheduler left an error-free test summary in the folder, the request history records the same clean run, and Dee loads it without trouble while you talk."}
         ],
         "actions": [
           {"id": "escalate", "label": "Escalate the missing data to Corvane’s plant director.", "detail": "Ask Corvane to prioritize sending everything Halden says it is waiting on.", "effects": {"progress": 0, "trust": -6}, "quality": "weak", "title": "The wrong company gets chased", "outcome": "Corvane resends the same working links and closed requests. Both plants spend a morning defending their status. Halden still has no owner for any of the 23 items.", "lesson": "Check whether a dependency still exists before you chase the other company."},
@@ -125,19 +125,19 @@ window.GAME_CASES = [
         "brief": "Corvane says its plant data is delivered and has closed the access request. Dee says the combined summary still fails on a live shift log because the two plants record shifts differently. The shift codes decide how Corvane staff’s hours count for overtime pay, and neither company’s integration team will take the issue on. Ines, a Halden supervisor, is booked to run the handover at Thursday’s coupling-line changeover. Both plant directors report to the integration sponsor.",
         "opening": "“Halden’s side is ready. The data came over. It just won’t run on a live shift yet.”",
         "firstLine": "“Halden’s side is ready. Come and see what happens when we load Corvane’s live log.”",
-        "takeaway": "A closed request does not mean the work runs. When the fix falls between two companies and touches pay, neither team can settle it alone, so take it to the person both answer to.",
+        "takeaway": "A closed request does not prove the work runs. Load the live data yourself before you decide who is holding things up.",
         "noteTitle": "A real handoff mismatch",
         "unlockLine": "“The sponsor gave the shift codes one owner. Ines keeps her Thursday slot.”",
         "mixedLine": "“That keeps us moving this week. The shift codes still need someone to decide them.”",
         "weakLine": "“Ines will load the log again. It will fail the same way.”",
         "evidence": [
-          {"id": "work", "label": "Inspect the shared folder", "icon": "file", "title": "The shared handover folder", "text": "The sample summary uses a Brennock log from before the deal. Corvane’s current logs record three eight-hour shifts with letter codes, and Halden’s template expects two twelve-hour shifts, so the import stops with an error. A note from Corvane HR says the letter codes come from its works agreement with plant staff and set overtime pay. Changing how they are recorded needs both plant directors to agree."},
+          {"id": "work", "label": "Inspect the shared folder", "icon": "file", "title": "The shared handover folder", "text": "The sample summary uses a Brennock log from before the deal. Corvane’s current logs record three eight-hour shifts with letter codes, and Halden’s template expects two twelve-hour shifts, so the import stops with an error. A note from Corvane HR says the letter codes come from its works agreement with plant staff and set overtime pay. Changing how they are recorded touches pay in both companies, so it needs one decision from above both plants."},
           {"id": "timeline", "label": "Follow the request history", "icon": "clock", "title": "Request history, Day 80 to Day 92", "text": "Corvane closed the access request once the sample ran. Halden opened a shift-code issue the same afternoon, with the failing log attached. Halden’s integration team passed it to Corvane as a pay question, and Corvane’s passed it back as a template question. Both plant directors have said it is above their own team. It has had no owner for nine days."},
           {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, at the handover station", "text": "Dee says: ‘Ines and a Corvane scheduler could map the codes in an hour. But the hours feed Corvane’s overtime pay, and neither of them can sign that off. Neither can I. Someone over both plants has to say who owns it.’ Ines still has Thursday’s slot booked."}
         ],
         "diagnoses": [
           {"id": "avoidance", "label": "Halden is still citing a blocker Corvane has already cleared.", "correct": false, "why": "Corvane closed the access request, but the import still fails on a current log, and the request history shows the failing log attached. The blocker is live."},
-          {"id": "impossible", "label": "The shift codes only need mapping, which two schedulers could do this week.", "correct": false, "why": "The mapping is an hour’s work, but the codes set overtime pay. The brief says neither integration team will take that on, and every source says nobody below both plant directors can approve it."},
+          {"id": "impossible", "label": "The shift codes only need mapping, which two schedulers could do this week.", "correct": false, "why": "The mapping is an hour’s work, but the codes set overtime pay. The brief says neither integration team will take that on, and every source says nobody in either plant can approve it alone."},
           {"id": "interface", "label": "The live log fails, and the fix touches pay that nobody in either plant can approve.", "correct": true, "why": "The old sample runs and the current log fails. Mapping the shifts changes how overtime is counted, so the decision sits above both plant teams."}
         ],
         "actions": [
@@ -172,7 +172,7 @@ window.GAME_CASES = [
         "brief": "A combined spend report covering 40 suppliers that both companies use has passed a data check and a controls check, both signed by the two companies’ controllers. The invoice data in it was cleared for sharing after closing. Martin has now asked the integration board for a third review, a synergy sign-off.",
         "opening": "“Before we combine anything, I’d like the integration board to give it one more look.”",
         "firstLine": "“Before you take that through, I’ve asked the integration board for a synergy sign-off. The checks so far went well.”",
-        "takeaway": "Before you add another review, ask what risk is still open and who can say it is closed. If nobody can answer, name someone who can.",
+        "takeaway": "Before you agree to another review, ask what the last one left open. A review that cannot name its question will not know when it has its answer.",
         "noteTitle": "The review that never ends",
         "unlockLine": "“The sponsor has approved this report, so I can close the review today.”",
         "mixedLine": "“That helps, but I still can’t say when this review is finished.”",
@@ -190,7 +190,7 @@ window.GAME_CASES = [
         "actions": [
           {"id": "board", "label": "Bring the full integration board into one review meeting.", "detail": "Add Legal, Procurement, and both controllers to settle it together.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "More reassurance, no final say", "outcome": "The board asks sensible questions and books a follow-up. Nobody agreed what would count as finished or who decides, so its reassurance becomes the next gate.", "lesson": "Adding reviewers does not add someone who can make the decision."},
           {"id": "bypass", "label": "Publish the report without the synergy sign-off.", "detail": "Treat the two completed checks as enough and tell Martin afterward.", "effects": {"progress": 3, "trust": -8}, "quality": "weak", "title": "A report, and a broken working agreement", "outcome": "The report goes out, and Martin hears about it from a Corvane controller. The next meeting is about governance and trust instead of the supplier overlaps the report found. Agreeing who could approve it would have avoided the clash.", "lesson": "When nobody knows who approves, settle that openly. Going around people costs more later."},
-          {"id": "close", "label": "Name any remaining risk and the final approver.", "detail": "Use the signed checklist to agree a go-or-stop decision for this one internal report.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "A review with an end", "outcome": "Martin confirms no risk is still open. The integration sponsor accepts the signed checklist and approves this report only. Two board members grumble that they were not asked, so you send the board a one-page summary. Any change of scope will start a fresh review.", "lesson": "Once nobody can name an open risk, find the person who can say yes and let the review close."},
+          {"id": "close", "label": "Name any remaining risk and the final approver.", "detail": "Use the signed checklist to agree a go-or-stop decision for this one internal report.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "Martin closes the review", "outcome": "Martin confirms no risk is still open. The integration sponsor accepts the signed checklist and approves this report only. Two board members grumble that they were not asked, so you send the board a one-page summary. Any change of scope will start a fresh review.", "lesson": "Once nobody can name an open risk, find the person who can say yes and let the review close."},
           {"id": "deadline", "label": "Give the synergy review a Friday deadline.", "detail": "Ask the board to return comments by the end of the week.", "effects": {"progress": 6, "trust": 0}, "quality": "mixed", "title": "Quicker comments, still no end point", "outcome": "Comments arrive sooner. One raises a fresh question, and another round begins because nobody agreed what evidence would be enough. The deadline cut the waiting but did nothing about why the review keeps reopening.", "lesson": "A deadline speeds up a decision only if someone is able to make it."}
         ]
       },
@@ -199,9 +199,9 @@ window.GAME_CASES = [
         "brief": "The team wants to add Corvane’s flow-control unit, including its supplier contract prices, to a spend report already approved for other suppliers. Martin has raised the new data with Legal. Flow control is held separate under a commitment Halden gave the competition authority. That commitment runs until Day 140, so it still applies after closing, and until then only a small clean team may see the unit’s prices. Legal has said the report can use category totals from the clean team instead.",
         "opening": "“Before the new Corvane data goes in, there’s one thing I need settled. It shouldn’t take long.”",
         "firstLine": "“Come in. There’s one part of the new extract I need handled before this goes through.”",
-        "takeaway": "When a review follows a real change in the data, ask what would settle it. If there is a legal limit, run what you can inside it now and add the rest later.",
+        "takeaway": "When a review follows a real change in the data, ask the reviewer what would settle it. There is often a version you can run today.",
         "noteTitle": "A real legal restriction",
-        "unlockLine": "“That works. We run it on the cleared suppliers now and add flow control when the commitment ends.”",
+        "unlockLine": "“That works. Cleared suppliers now, the clean team’s totals when they arrive, and the flow-control prices after Day 140.”",
         "mixedLine": "“Nothing restricted gets out, but we’re waiting longer than we need to.”",
         "weakLine": "“Legal will want to know who opened that file. This has set us back.”",
         "evidence": [
@@ -216,7 +216,7 @@ window.GAME_CASES = [
         ],
         "actions": [
           {"id": "senior", "label": "Ask the integration sponsor to overrule Legal.", "detail": "Stress that synergy numbers are due at Day 100.", "effects": {"progress": 0, "trust": -8}, "quality": "weak", "title": "Urgency does not lift a legal restriction", "outcome": "The sponsor asks why held-separate prices were in the extract at all. The report stops while Legal checks who has already opened the file.", "lesson": "A real legal limit needs a way to work within it. A more senior voice will not remove it."},
-          {"id": "safe", "label": "Run the report on cleared suppliers and clean-team totals.", "detail": "Learn from the combined report now, and add flow-control detail when the commitment ends.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The report runs on the cleared suppliers", "outcome": "The team runs the report that afternoon on the suppliers already approved. Martin records the condition for flow-control prices and closes his review that evening. The clean team needs two days to send its category totals, so the first version carries a blank line marked ‘flow control to follow’.", "lesson": "When a legal limit covers part of the data, use the rest now and add the restricted part when the limit ends."},
+          {"id": "safe", "label": "Run the report on cleared suppliers and clean-team totals.", "detail": "Learn from the combined report now, add the clean team’s totals when they arrive, and leave unit prices until the commitment ends.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The report runs on the cleared suppliers", "outcome": "The team runs the report that afternoon on the suppliers already approved. Martin records the condition for flow-control prices and closes his review that evening. The clean team needs two days to send its category totals, so the first version carries a blank line marked ‘flow-control totals to follow’. Unit prices stay out until the commitment ends on Day 140.", "lesson": "Run the part that is cleared today, and take the restricted part in the form Legal allows until the limit ends."},
           {"id": "delay", "label": "Hold the whole report until the competition review ends.", "detail": "Wait for Day 140 so the report is complete.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Safe, but more waiting than needed", "outcome": "Nothing restricted is exposed. The report also waits seven weeks, although most of what it would teach could be learned from the approved suppliers now.", "lesson": "Work out what you can safely learn today and what really needs the restricted data."},
           {"id": "policy", "label": "Commission a full data-sharing policy for the integration.", "detail": "Set rules for every future combined Finance report.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A worthy policy, an untouched report", "outcome": "A wider policy may help later. This report already has a permitted route, so the new project takes up attention and settles nothing that is still open here.", "lesson": "Don’t turn a narrow legal question into a big project unless the evidence calls for it."}
         ]
@@ -236,9 +236,9 @@ window.GAME_CASES = [
     "takeaway": "One company’s know-how becomes the combined company’s when others can repeat the method and know where it stops working.",
     "transferQuestion": "One Halden maintenance engineer is the only person who can recalibrate the older test rigs both plants now share. What is the most useful learning goal?",
     "transferOptions": [
-      {"label": "A Corvane technician recalibrates one rig under supervision and can say when to stop and call the engineer.", "correct": true, "why": "Doing the job and knowing its limits is what passes the skill on. Documents alone don’t."},
-      {"label": "The engineer writes a step-by-step calibration guide for the shared drive.", "correct": false, "why": "A guide helps, but it may describe the job without letting anyone do it safely or notice when it goes wrong."},
-      {"label": "A Corvane technician goes on the rig maker’s calibration course.", "correct": false, "why": "A course teaches the standard rig. It will not cover the quirks the engineer knows from these older ones, and nobody checks the result on a real rig."}
+      {"label": "A Corvane technician recalibrates one rig with the engineer watching, and knows when to call him.", "correct": true, "why": "Doing the job and knowing its limits is what passes the skill on. Documents alone don’t."},
+      {"label": "The engineer writes a step-by-step calibration guide and saves it to the shared drive.", "correct": false, "why": "A guide helps, but it may describe the job without letting anyone do it safely or notice when it goes wrong."},
+      {"label": "A Corvane technician goes on the rig maker’s two-day calibration course this quarter.", "correct": false, "why": "A course teaches the standard rig. It will not cover the quirks the engineer knows from these older ones, and nobody checks the result on a real rig."}
     ],
     "variants": [
       {
@@ -257,7 +257,7 @@ window.GAME_CASES = [
           {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "Tomasz and the Halden planner", "text": "Tomasz says: ‘You have to understand Corvane’s distributors. It’s faster if I run it myself.’ The Halden planner says she has managed similar distributors for years but has never seen how his plan is built."}
         ],
         "diagnoses": [
-          {"id": "share", "label": "The combined plan depends on a method only Tomasz has ever run.", "correct": true, "why": "The plans are good, but the combined plan stalls whenever Tomasz is away, and the planner has never built one with him. Nobody else can run the method or question it."},
+          {"id": "share", "label": "The combined plan depends on a method only Tomasz has ever run.", "correct": true, "why": "The plans are good, but the brief says the combined plan stalls whenever Tomasz is away. Nobody else has run the method, so nobody can cover for him or question it."},
           {"id": "intent", "label": "The method is available, but Halden planners have not made time to learn it.", "correct": false, "why": "The planner is keen, as the brief says. The method folder shows she has asked for access twice, and she says she has never been shown how a plan is built."},
           {"id": "unqualified", "label": "Corvane’s distributors differ enough that a Halden planner needs months of background first.", "correct": false, "why": "The planner has eight years of distributor experience, as the brief says. What she lacks is access to the method and a real chance to practice."}
         ],
@@ -265,7 +265,7 @@ window.GAME_CASES = [
           {"id": "presentation", "label": "Ask Tomasz to present the method to both planning teams.", "detail": "Have him walk through the logic behind his plans.", "effects": {"progress": 5, "trust": 2}, "quality": "mixed", "title": "Understanding grows, the dependence stays", "outcome": "Both teams understand the plans better. The next run still needs Tomasz, because nobody else has built a plan or tested what they understood.", "lesson": "Explaining a result does not give anyone else the ability to produce it."},
           {"id": "remove", "label": "Give the next run to the Halden planner.", "detail": "Make independence the goal and ask Tomasz to stand back.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "Independence without the method", "outcome": "The planner guesses at the missing cleaning steps and gets different order quantities. Tomasz takes it as proof that only Corvane people can plan for Corvane distributors. The test made the bottleneck worse.", "lesson": "Give people access and practice first. Then test whether they can work alone."},
           {"id": "copy", "label": "Move Tomasz’s working files to the shared planning drive.", "detail": "Give the Halden planner the same rules and inputs.", "effects": {"progress": 7, "trust": -1}, "quality": "mixed", "title": "Access opens, the judgment stays hidden", "outcome": "The planner can read the files, which is progress. She still cannot tell which distributor exceptions need judgment. She needs a coached run before anyone can rely on her plans.", "lesson": "Files carry the information. Practice shows the judgment the files leave out."},
-          {"id": "pair", "label": "Let the Halden planner build one plan with Tomasz coaching.", "detail": "Have Tomasz explain the exceptions, then let her repeat a known week.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "One method, two planners", "outcome": "The planner builds the plan while Tomasz coaches. They write down two unwritten rules, match a known week’s result, and agree when to call him in. It takes two afternoons instead of one, and Tomasz’s own run slips a day. After that, the routine run no longer stops when he is away.", "lesson": "Make the expert a coach. Then check that the learner can repeat the result and knows when to ask."}
+          {"id": "pair", "label": "Let the Halden planner build one plan with Tomasz coaching.", "detail": "Have Tomasz explain the exceptions, then let her repeat a known week.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "One method, two planners", "outcome": "The planner builds the plan while Tomasz coaches. They write down two unwritten rules, match a known week’s result, and agree when to call him in. It takes two afternoons instead of one, and Tomasz’s own run slips a day. After that, the routine run no longer stops when he is away.", "lesson": "Two slow afternoons of coaching cost less than another missed run while Tomasz is away."}
         ]
       },
       {
@@ -273,7 +273,7 @@ window.GAME_CASES = [
         "brief": "Tomasz has not yet handed over all of Corvane’s planning method, and the sponsor worries he is protecting Corvane’s territory. A Halden planner is learning it from him and has already planned a standard week on her own. Some Corvane products must be made at a certified plant, and Halden’s Ashby plant is not certified for them yet. Tomasz has booked a paired run on those products for Wednesday.",
         "opening": "“Corvane’s distributors buy differently. The Halden planner is learning fast. There’s one part I want right before I let go.”",
         "firstLine": "“Come in. The routine weeks are nearly ready to hand over. One kind of order still needs care.”",
-        "takeaway": "When a handover seems held back, look at what has been shared and what went wrong. Hand over the routine work and teach the colleague when to stop and ask.",
+        "takeaway": "When a handover seems held back, look at what has been shared and what went wrong. A logged problem with a date to fix it is a different thing from knowledge kept back.",
         "noteTitle": "A real certification limit",
         "unlockLine": "“She can take the standard lines now, and she caught the certified order in practice.”",
         "mixedLine": "“That keeps things safe, but she isn’t getting the practice she needs.”",
@@ -311,7 +311,7 @@ window.GAME_CASES = [
     "transferQuestion": "The combined HR team’s onboarding pilot keeps adding countries. When is adding one more before the first site goes live justified?",
     "transferOptions": [
       {"label": "When the extra country is ready and adding it would cost little extra effort.", "correct": false, "why": "Cheap and ready is not the same as needed. Each addition still pushes back the pilot’s first answer."},
-      {"label": "When evidence shows the first site cannot work without it, and the addition is small and clearly limited.", "correct": true, "why": "Then it is a needed fix that makes the pilot valid. It is not growth for its own sake."},
+      {"label": "When a test shows the first site cannot work without it, and the addition is small.", "correct": true, "why": "Then it is a needed fix that makes the pilot valid. It is not growth for its own sake."},
       {"label": "When the team running the first site agrees it would be a useful addition.", "correct": false, "why": "Useful is a low bar. Ask whether the first site fails without it."}
     ],
     "variants": [
@@ -320,9 +320,9 @@ window.GAME_CASES = [
         "brief": "The agreed Day-100 goal was one combined delivery route from the Ashby depot, which shares a site with Halden’s Ashby plant. A Halden and a Corvane dispatcher have prepared the route sheet and marked it ready. The latest plan covers all eleven depots of both companies.",
         "opening": "“Integration is flying. Why stop at one depot? We can bring every site together at once.”",
         "firstLine": "“Look at what this could become. There’s one more depot I want to fold in before the dispatchers try it.”",
-        "takeaway": "When a plan keeps growing, ask what the first trial needs in order to run. Run it, then let what you learn choose the next step.",
+        "takeaway": "When a plan keeps growing, ask what the first trial needs in order to run. Anything it doesn’t need can go on a list for later.",
         "noteTitle": "The plan that keeps growing",
-        "unlockLine": "“We ran it on real deliveries. Now I know which depot to try next.”",
+        "unlockLine": "“We ran it on real deliveries. The loading bays need a rule, and I’d never have found that on paper.”",
         "mixedLine": "“There’s something useful in that. I still haven’t seen a real route run.”",
         "weakLine": "“The launch keeps getting bigger. The dispatchers are still running two routes.”",
         "evidence": [
@@ -336,7 +336,7 @@ window.GAME_CASES = [
           {"id": "expansion", "label": "New additions to the plan keep pushing back a route that is ready.", "correct": true, "why": "The Ashby route could run now. The trial has moved each time more was added, and none of the additions is needed to run it."}
         ],
         "actions": [
-          {"id": "first", "label": "Run the Ashby route this week.", "detail": "Park the other depots and let one combined route earn the next step.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "One combined route becomes real", "outcome": "The dispatchers run the route and find one missing loading-bay rule, which makes the first day run forty minutes late. Carla now has a real day to choose the next depot from. The wider ideas stay on a list everyone can see.", "lesson": "Run the small version first. What goes wrong on a real day tells you which depot to add next."},
+          {"id": "first", "label": "Run the Ashby route this week.", "detail": "Park the other depots and use what the first route shows to pick the next one.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "One combined route becomes real", "outcome": "The dispatchers run the route and find one missing loading-bay rule, which makes the first day run forty minutes late. Carla now has a real day’s results to plan the next depot from, starting with the loading-bay rule. The wider ideas stay on a list everyone can see.", "lesson": "One real day found a loading-bay problem that all the depot planning had missed."},
           {"id": "vision", "label": "Help Carla turn the eleven-depot plan into a phased proposal.", "detail": "Shape the full plan into a staged case for the steering committee.", "effects": {"progress": 4, "trust": 2}, "quality": "mixed", "title": "A stronger case, still no route", "outcome": "The proposal draws interest at steering and may help future funding. But it is still a plan. Ashby keeps running two separate routes, and every phase rests on guesses that one real route could have checked this week.", "lesson": "A good roadmap is still a plan. It cannot tell you what one real route would."},
           {"id": "freeze", "label": "Freeze the plan at Ashby with no changes allowed.", "detail": "Make the original scope a fixed rule.", "effects": {"progress": 8, "trust": -3}, "quality": "mixed", "title": "The route runs, but feedback feels unwelcome", "outcome": "The route runs, but Carla hesitates to raise the dispatchers’ fair point about loading bays. A firm first scope helped. A blanket freeze made learning harder than it needed to be.", "lesson": "Protect the first trial, but leave room for a change the evidence supports."},
           {"id": "all", "label": "Move the trial so all eleven depots launch together.", "detail": "Keep the full scope so Day 100 makes a bigger impression.", "effects": {"progress": 1, "trust": -4}, "quality": "weak", "title": "The launch grows, the learning waits", "outcome": "New dependencies appear and the Ashby route slips again. Everyone is visibly busy, and no dispatcher can point to a day of work that has changed.", "lesson": "A bigger integration plan is not the same as more work done together."}
@@ -347,9 +347,9 @@ window.GAME_CASES = [
         "brief": "Carla wants to add one field to the Ashby route sheet before the first trial. A test run against last week’s orders missed the contracted delivery hours of four Corvane customers. She has dropped two optional depots from the plan.",
         "opening": "“We’re nearly there. One small change to the route sheet and Ashby is ready to go.”",
         "firstLine": "“Come in. There’s one thing I want on the route sheet before the dispatchers try it.”",
-        "takeaway": "Some changes before a trial are needed. If a test shows a specific failure, make the one small fix and check it against the cases that failed.",
+        "takeaway": "Not every change before a trial is the plan growing. Ask whether a test failed without it, and whether the plan got bigger or smaller at the same time.",
         "noteTitle": "A needed correction",
-        "unlockLine": "“All four windows met. The dispatchers can run it for real tomorrow.”",
+        "unlockLine": "“All four windows met. The dispatchers can run it for real the day after tomorrow.”",
         "mixedLine": "“That gets us part of the way. The contract hours still aren’t on the sheet.”",
         "weakLine": "“Two customers have complained. We should have fixed the sheet first.”",
         "evidence": [
@@ -365,7 +365,7 @@ window.GAME_CASES = [
         "actions": [
           {"id": "original", "label": "Run the route exactly as first planned.", "detail": "Protect the agreed scope and gather feedback afterward.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A route that breaks contracts", "outcome": "Four Corvane customers receive deliveries outside their contracted hours, and two complain to their account managers. The team learns that you care more about sticking to the plan than about whether the route works.", "lesson": "Don’t protect the plan at the cost of what the plan was for."},
           {"id": "programme", "label": "Launch a program to standardize both companies’ contract terms.", "detail": "Use this discovery to line up delivery terms for every customer.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A real issue outgrows the evidence", "outcome": "Standard terms may be worth having one day. The program puts off the small test that would show whether one added field fixes this route.", "lesson": "A real problem can justify a small change without justifying a much bigger project."},
-          {"id": "test", "label": "Test the one added field on the orders that failed.", "detail": "Run it for one day, and count it a pass only if those four Corvane customers get their deliveries on time.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The added field meets all four windows", "outcome": "The revised route sheet meets all four windows. The dispatchers run it on a fresh day and note what still needs their judgment. The live trial starts a day later than Carla hoped.", "lesson": "Make the change the failed test calls for, and check it on those same orders. Keep other ideas for later."},
+          {"id": "test", "label": "Test the one added field on the orders that failed.", "detail": "Run it for one day, and count it a pass only if those four Corvane customers get their deliveries on time.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The added field meets all four windows", "outcome": "Rerun on last week’s orders, the revised route sheet meets all four windows, and the dispatchers note what still needs their judgment. The check takes a day, so the live trial starts a day later than Carla hoped.", "lesson": "Make the change the failed test calls for, and check it on those same orders. Keep other ideas for later."},
           {"id": "manual", "label": "Have dispatchers check contract windows by hand.", "detail": "Run the current route sheet and look up each Corvane contract as you go.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "A stopgap with a real cost", "outcome": "The route runs, but dispatchers have to look up every Corvane contract by hand, which is the work the combined sheet was meant to remove. One missed lookup means a late delivery, and the missing field still has no owner. It might get you through one day. It cannot carry the rollout.", "lesson": "Before you rely on a workaround, count the extra work it creates and the mistakes it invites."}
         ]
       }
@@ -384,9 +384,9 @@ window.GAME_CASES = [
     "takeaway": "Meeting counts and new logos describe activity. Look at one real customer plan to see whether the work has changed and how far the result can go.",
     "transferQuestion": "The combined marketing team reports a new brand guide and 30 joint campaign meetings. What is the strongest next evidence that the teams now work as one?",
     "transferOptions": [
-      {"label": "A short survey asking both teams how integrated they now feel.", "correct": false, "why": "People can feel closer after good meetings while the work itself stays the same."},
-      {"label": "One campaign planned and run together, compared with how each team worked before, including the extra effort.", "correct": true, "why": "That shows whether the work itself changed, beyond whether people met."},
-      {"label": "How many campaigns now carry the new brand guide.", "correct": false, "why": "That shows the guide is used. Each team could still be planning on its own."}
+      {"label": "A short survey asking both marketing teams how integrated they now feel.", "correct": false, "why": "People can feel closer after good meetings while the work itself stays the same."},
+      {"label": "One campaign planned and run together, compared with how each team worked before.", "correct": true, "why": "That shows whether the work itself changed, beyond whether people met."},
+      {"label": "How many of this quarter’s campaigns now carry the new brand guide.", "correct": false, "why": "That shows the guide is used. Each team could still be planning on its own."}
     ],
     "variants": [
       {
@@ -394,7 +394,7 @@ window.GAME_CASES = [
         "brief": "The integration dashboard counts joint account meetings every week, and the sponsor’s steering deck for this afternoon’s board calls sales integration complete. No shared customer yet has a plan written by both sales teams. A Corvane representative has offered to write one with a Halden colleague, but the rules on which customer contacts each team may approach are still waiting on the integration sponsor.",
         "opening": "“One sales team, one face to the customer. The joint meetings are full and the new org chart is live.”",
         "firstLine": "“The joint meetings are going well. I’ve brought the dashboard, and there are account plans here if you want to look.”",
-        "takeaway": "Meeting counts and new logos show activity. Look at the plans themselves, and if the misleading number and the missing rules belong to someone senior, take what you found to them.",
+        "takeaway": "Meeting counts and new logos show activity. To see whether the work changed, open the plans people actually use with customers.",
         "noteTitle": "Activity instead of change",
         "unlockLine": "“The sponsor has taken ‘complete’ off the deck, and we have the contact rules. Now we can write a real plan.”",
         "mixedLine": "“That gives us something to go on. The board still sees the same chart this afternoon.”",
@@ -418,10 +418,10 @@ window.GAME_CASES = [
       },
       {
         "kind": "constraint",
-        "brief": "Priya’s count of combined accounts looks small beside other workstreams, and the sponsor wants every shared account in a joint plan by Day 100. Two Halden–Corvane pairs have written joint plans for two shared customers, and a new pair is booked to start a third on Day 94. Corvane’s customer records are being moved to new servers until Day 104.",
+        "brief": "Priya’s count of combined accounts looks small beside other workstreams, and the sponsor wants every shared account in a joint plan by Day 100. Two Halden–Corvane pairs have written joint plans for two shared customers, and a new pair is booked to start a third on Day 94. Corvane’s customer records still sit in a system run by Aldwick Group, the company that sold Corvane, and are being moved to new servers until Day 104.",
         "opening": "“Sales is moving carefully. We have joint plans for two customers, and a third is booked.”",
         "firstLine": "“Come in. I know our number looks small beside the others. The account plans are here if you want to look.”",
-        "takeaway": "A small number can be an honest one. Check the work behind it, and when a short wait is safer than going ahead, wait and fix the new date.",
+        "takeaway": "When a number looks small beside others, look at the work behind it before you push for more. Two sound results can tell you more than ten rushed ones.",
         "noteTitle": "Early results with real limits",
         "unlockLine": "“We’ll start the third plan the day the move finishes. The first two keep running in the meantime.”",
         "mixedLine": "“That may help. I don’t want the story to get ahead of the work.”",
@@ -439,7 +439,7 @@ window.GAME_CASES = [
         "actions": [
           {"id": "mandate", "label": "Move every shared account into joint plans by Day 100.", "detail": "Scale the good result and make the count easy to track.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "Reach outruns what you have learned", "outcome": "Pairs enter account changes during the records move and some are lost, so customers get calls from both companies. The small success is buried under the order.", "lesson": "Don’t turn a narrow result into a rule for everyone before you know it holds elsewhere."},
           {"id": "story", "label": "Start the third plan on Day 94 as booked.", "detail": "Keep the new pair and the customer, and check quality and total effort as before.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "A sound plan the system loses", "outcome": "The new pair writes a good plan, but the account-team change goes in during the records move and does not hold. The customer gets calls from both companies, and the pair spends two days putting it right. The test was well designed. The timing was wrong.", "lesson": "A small test is only safe if the systems under it can hold the result. Check the dates before you start."},
-          {"id": "replicate", "label": "Hold the third plan until the records move ends.", "detail": "Rebook the same pair and customer for Day 105, and show the sponsor the two results as they stand.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Eleven days later, the third plan holds", "outcome": "The sponsor is unhappy that the Day-100 count stays at two, but accepts two honest results and a firm date. On Day 105 the account change holds, and the new pair finds a price-list rule the first pairs took for granted. Priya adds it to the guide before the next pair starts.", "lesson": "If a short wait costs little and going ahead now would cause harm, wait. Book the new date so the wait has an end."},
+          {"id": "replicate", "label": "Hold the third plan until the records move ends.", "detail": "Rebook the same pair and customer for Day 105, and show the sponsor the two results as they stand.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Eleven days later, the third plan holds", "outcome": "The sponsor is unhappy that no third plan will be under way by Day 100, but accepts two honest results and a firm date. On Day 105 the account change holds, and the new pair finds a price-list rule the first pairs took for granted. Priya adds it to the guide before the next pair starts.", "lesson": "If a short wait costs little and going ahead now would cause harm, wait. Book the new date so the wait has an end."},
           {"id": "wait", "label": "Pause joint plans until Corvane’s customer system is fully handed over.", "detail": "Avoid drawing any conclusions from two plans.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "Safe, and far too long", "outcome": "You avoid the risk from the records move, but the dashboard notes show the full handover is not until Day 180, months after the move ends. Nobody owns a next plan, so Day 180 arrives with no more evidence than today.", "lesson": "A pause should last as long as the reason for it."}
         ]
       }
@@ -516,7 +516,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "tomasz",
     "spaceName": "The Planning Archive",
-    "subtitle": "Corvane’s planning method lives here, and the second chair is usually empty.",
+    "subtitle": "Corvane’s planning method lives here, and there is a second chair at the desk.",
     "ambientLines": [
       "“Is this a normal distributor week or a season peak?”",
       "“I got a different order quantity.”",
@@ -534,7 +534,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "carla",
     "spaceName": "The Dispatch Studio",
-    "subtitle": "The table is covered in depot plans, and the dispatcher needs one route.",
+    "subtitle": "The Ashby route sheet sits at the edge of the drafting table.",
     "ambientLines": [
       "“Is the Ashby sheet ready yet?”",
       "“Which customers are on the first route?”",
@@ -554,7 +554,7 @@ window.OFFICE_MISSIONS = [
     "spaceName": "The Account Room",
     "subtitle": "The meeting counts are on the wall, and the account plans are in a folder below.",
     "ambientLines": [
-      "“Do you want the meeting count or an actual plan?”",
+      "“Is the dashboard updated for the board?”",
       "“That discount needed checking.”",
       "“This customer’s contract names their team.”"
     ],

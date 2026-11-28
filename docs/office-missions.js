@@ -118,11 +118,11 @@ window.OFFICE_MISSIONS = [
     "firstLine": "“Come in. The usage chart is on the wall, and the account briefs are here if you want to look.”",
     "sensoryBefore": "A wall display cycles through activity totals. Below it, a plain folder of account briefs sits closed beside a stopwatch and a reviewer’s pencil. The bright display and the quiet folder tell different parts of the story.",
     "sensoryAfter": "A real brief lies open beside its earlier version, with checking notes and the total time. The wall display makes room for the task result and its limits. One unsupported claim stays crossed out.",
-    "objective": "Find out what changed in one real account brief.",
+    "objective": "Find out what the usage numbers mean for the account briefs.",
     "unlockLine": "“Now we have real work to report, and I know what to say about it.”",
     "mixedLine": "“That’s a useful lead. I don’t want the story to get ahead of the work.”",
     "weakLine": "“People will notice what we reward here. I’m not sure this tells us whether the briefs got better.”",
-    "lessonVerb": "Follow the actual task"
+    "lessonVerb": "Look at the work behind the number"
   }
 ];
 
