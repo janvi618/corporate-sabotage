@@ -20,50 +20,56 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "The sponsor has read five updates calling the Rail Systems charter “nearly finalized.” Yuki is writing it with the team’s HR partner, and a workshop is booked for Thursday. Nobody in the team has used the charter to make a decision yet.",
+        "brief": "The sponsor has read five updates calling the Rail Systems charter “nearly finalized.” Yuki and the team’s HR partner have both been working on it, and a workshop is booked for Thursday. The charter has to name an owner for each of the team’s six recurring decisions, and nobody has used it to make one yet.",
         "opening": "“The team charter is nearly finalized. We expect to close it out shortly.”",
         "firstLine": "“Come in. I was just moving the charter date. It’s nearly finalized, and we should close it out shortly.”",
-        "takeaway": "When a document stays “nearly final” for weeks, agree the smallest version people can use, put one name on it, and pick the day it gets done.",
+        "takeaway": "When a document stays “nearly final” for weeks, ask what is actually left and whose name is on it.",
         "noteTitle": "The moving date",
+        "unlockLine": "“We have one page with six names on it, and a planner has already used it.”",
+        "mixedLine": "“That helps a bit. We still haven’t agreed who writes the decision table.”",
+        "weakLine": "“I’ll prepare the explanation. The decision table is still empty.”",
         "evidence": [
           {"id": "work", "label": "Open the charter folder", "icon": "file", "title": "The charter folder", "text": "The folder holds the reorganization launch deck and a fourteen-page charter template with every heading in place. A list of the team’s six recurring decisions has been ready for three weeks. No decision has an owner written beside it."},
           {"id": "timeline", "label": "Read the charter log", "icon": "clock", "title": "Charter log, last five updates", "text": "The final-draft date moved from the 4th to the 11th, then to “after the offsite.” Two half-day charter workshops are still booked. Each update says ‘nearly finalized.’ None says what is left or who is writing it."},
           {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki says: ‘I thought our HR partner would fill in the decision table from the template. She thought I wanted the whole charter agreed by the team first. We have Thursday’s workshop, but we never agreed what version one had to cover.’"}
         ],
         "diagnoses": [
-          {"id": "capacity", "label": "The team has no time to write the charter.", "correct": false, "why": "Two workshops are still booked and Yuki confirms the time exists. What is missing is an agreed first version and someone who owns it."},
-          {"id": "unowned", "label": "The charter has no agreed first version or owner.", "correct": true, "why": "The decision list and the workshop time are there, but nobody has agreed what version one covers or who writes it. From the outside, that is what a slow walk looks like."},
+          {"id": "capacity", "label": "The team has no time to write the charter.", "correct": false, "why": "Two people have been working on the charter for weeks, and a workshop is booked for Thursday. Time is there. What nobody has settled is what goes in version one and who writes it."},
+          {"id": "unowned", "label": "The charter has no agreed first version or owner.", "correct": true, "why": "Two people have been involved for weeks, yet the six decisions still have no names beside them. In private, Yuki says each of them thought the other was writing the table, and nobody agreed what version one covers."},
           {"id": "intent", "label": "Yuki is quietly stalling the reorganization.", "correct": false, "why": "The evidence shows a task nobody owns. It does not show a private decision to resist the new model."}
         ],
         "actions": [
           {"id": "extend", "label": "Give the team two more weeks.", "detail": "Keep the full charter scope and ask for a clearer status note.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "A clearer note, the same empty table", "outcome": "Yuki appreciates the room and writes a more precise update. Nobody has been asked to own the decision table, so it stays empty. Goodwill is intact, and so is the gap.", "lesson": "More time helps once everyone knows what the work is and who is doing it."},
           {"id": "escalate", "label": "Put the charter delay on the executive agenda.", "detail": "Ask Yuki to explain the slippage at the next operating committee.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A new deck, no new decisions", "outcome": "An explanation deck appears within a day. Yuki chooses every word with care. The six decisions still have no owners, and your next conversation with her is more guarded.", "lesson": "Pressure on the status report does not make anyone own the work behind it."},
-          {"id": "page", "label": "Agree one page, one owner, and Thursday.", "detail": "Use Thursday’s workshop to put one name beside each of the team’s recurring decisions.", "effects": {"progress": 15, "trust": 5}, "quality": "strong", "title": "The first decision gets made the new way", "outcome": "Yuki and the HR partner agree a one-page table: six decisions, one name each. The HR partner owns the draft, and the longer charter sections wait for version two. The following week a planner uses the page to approve a schedule change without escalating.", "lesson": "Swap an open-ended promise for the smallest useful piece of work, with a name and a date on it."},
-          {"id": "draft", "label": "Have your office write the charter for them.", "detail": "Show what a finished charter looks like and hand it to Rail Systems.", "effects": {"progress": 7, "trust": -2}, "quality": "mixed", "title": "A tidy document nobody owns", "outcome": "Your team produces a clean charter in a week. It proves the job is manageable, but Rail Systems calls it “head office’s charter.” When a decision row needs changing, nobody in the team feels it is theirs to change.", "lesson": "Writing a team’s document for them shows what good looks like. It does not make it theirs."}
+          {"id": "page", "label": "Agree one page, one owner, and Thursday.", "detail": "Use Thursday’s workshop to put one name beside each of the team’s six recurring decisions.", "effects": {"progress": 15, "trust": 5}, "quality": "strong", "title": "The first decision gets made the new way", "outcome": "Yuki and the HR partner agree a one-page table: six decisions, one name each. The HR partner owns the draft, and the longer charter sections wait for version two. The following week a planner uses the page to approve a schedule change without escalating.", "lesson": "When a document keeps slipping, cut it down to what people need now and put one person’s name on it."},
+          {"id": "draft", "label": "Have your office fill in the decision table by Friday.", "detail": "Write an owner beside each of the six decisions and send the page to Rail Systems.", "effects": {"progress": 7, "trust": -2}, "quality": "mixed", "title": "A quick table the team didn’t choose", "outcome": "Your team fills in six names in a day, which proves the job is small. Rail Systems calls it “head office’s table,” and two of the names belong to people nobody asked. When a row needs changing, nobody in the team feels it is theirs to change.", "lesson": "Filling in a team’s page for them is fast. They still have to choose the names, or the page won’t be theirs."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "The Rail Systems charter is late, and the sponsor is asking whether Yuki is taking the new model seriously. One row of the charter covers approving customer price changes, which the Rail commercial manager is meant to own.",
+        "brief": "The Rail Systems charter is late, and the sponsor is asking whether Yuki is taking the new model seriously. Five of its six decision rows have owners. The sixth, approving customer price changes, belongs to the Rail commercial manager, a role that is empty right now. Yuki has suggested the regional sales director as a stand-in.",
         "opening": "“The team charter is almost there. Most of it is agreed, and we just need one last piece in place.”",
         "firstLine": "“Come in. The charter is nearly done. We just need one last piece in place before we publish.”",
         "takeaway": "When someone shows you exactly what is blocking them, fix that. Pressing them harder only teaches them to stop telling you.",
         "noteTitle": "An empty seat on the team",
+        "unlockLine": "“The sales director said yes. We publish on Friday.”",
+        "mixedLine": "“Thanks. There’s still a gap where the pricing owner should be.”",
+        "weakLine": "“I’ll publish on Friday. The pricing row will say ‘to be confirmed.’",
         "evidence": [
           {"id": "work", "label": "Open the charter folder", "icon": "file", "title": "The charter folder", "text": "The decision table names an owner for five of six recurring decisions. The sixth, approving customer price changes, belongs to the Rail commercial manager role. That role has been vacant since the reorganization took effect."},
           {"id": "timeline", "label": "Read the charter log", "icon": "clock", "title": "Charter log, last five updates", "text": "The charter date moved after the commercial manager candidate withdrew in week five. The vacancy was reopened with a ten-week hiring estimate. Yuki asked twice for a stand-in owner for pricing decisions, naming the regional sales director."},
           {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki shows the empty row: ‘Everything else is agreed. I can’t write a name against pricing until someone holds that seat. If the sales director covers it until the hire starts, we publish this week. I’ve asked in my last two updates.’"}
         ],
         "diagnoses": [
-          {"id": "vacancy", "label": "A clear task is blocked by an empty role.", "correct": true, "why": "Five rows have owners. The sixth needs a role nobody holds, and Yuki has asked for a stand-in. The gap is a missing person."},
-          {"id": "unowned", "label": "Nobody has taken responsibility for the charter.", "correct": false, "why": "Yuki owns the charter, most decisions have names, and she can point to the exact gap. Ownership is what this team does have."},
+          {"id": "vacancy", "label": "A clear task is blocked by an empty role.", "correct": true, "why": "Five rows have owners. The sixth needs a role nobody holds, and Yuki has already suggested a stand-in. The gap is a missing person."},
+          {"id": "unowned", "label": "Nobody has taken responsibility for the charter.", "correct": false, "why": "Yuki owns the charter, five decisions have names, and she can point to the exact gap. Ownership is what this team does have."},
           {"id": "pressure", "label": "The team needs a firmer publication deadline.", "correct": false, "why": "A deadline does not fill an empty seat. Nothing here shows a lack of urgency."}
         ],
         "actions": [
-          {"id": "interim", "label": "Name a stand-in owner for pricing decisions.", "detail": "Ask the regional sales director to approve Rail price changes until a new commercial manager starts.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The empty row gets a name", "outcome": "The sales director agrees to cover Rail pricing, with a review when the new manager arrives. Yuki publishes the charter at the end of the week. The team sees that naming a gap gets it fixed, so the next one gets raised sooner.", "lesson": "When someone reports a real, specific blocker, remove it. Don’t lean on the person who told you."},
+          {"id": "interim", "label": "Name a stand-in owner for pricing decisions.", "detail": "Ask the regional sales director to approve Rail price changes until a new commercial manager starts.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The empty row gets a name", "outcome": "The sales director agrees to cover Rail pricing, with a review when the new manager arrives. Yuki publishes the charter at the end of the week. The team sees that naming a gap gets it fixed, so the next one gets raised sooner.", "lesson": "Putting someone in an empty seat for a while is often all a stuck plan needs."},
           {"id": "recommit", "label": "Ask Yuki to commit firmly to Friday.", "detail": "Make publication non-negotiable and leave the pricing row as it is.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "A published page with a hole in it", "outcome": "Yuki publishes on time with “to be confirmed” in the pricing row. The first price request the following week stalls exactly where it did before. She is less inclined to raise the next gap.", "lesson": "A forced deadline can hide a missing role. It won’t fill it."},
           {"id": "pause", "label": "Pause the charter until a manager is hired.", "detail": "Take the pressure off and come back to it after the hire.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Relief, and weeks of waiting", "outcome": "The team is relieved. A charter with five settled decisions then sits unused for the whole hiring search, when one stand-in name would have been enough. The pause is defensible but bigger than the problem.", "lesson": "Make your response the same size as the problem."},
-          {"id": "central", "label": "Pass the pricing row to central HR to resolve.", "detail": "Let Yuki get on with running the team while HR decides who owns pricing.", "effects": {"progress": 7, "trust": 0}, "quality": "mixed", "title": "A handoff adds its own delay", "outcome": "HR proposes an owner, but first needs a briefing on Rail pricing and then asks Yuki to confirm the choice. The row is filled, more slowly than if you had named a stand-in yourself.", "lesson": "Handing work to another team can help. Count the briefing and checking it adds."}
+          {"id": "central", "label": "Ask central HR to name a pricing owner by Wednesday.", "detail": "Let Yuki get on with running the team while HR picks who covers pricing.", "effects": {"progress": 7, "trust": 0}, "quality": "mixed", "title": "A handoff adds its own delay", "outcome": "HR misses Wednesday because it first needs a briefing on Rail pricing, then asks Yuki to confirm its choice. The row is filled the week after, more slowly than if you had asked the sales director yourself.", "lesson": "Handing work to another team can help. Count the briefing and checking it adds."}
         ]
       }
     ]
@@ -88,50 +94,56 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "Spares & Service says it handed the warranty-returns queue to Water Networks. Water’s status report still says it is waiting on Spares & Service. Seventeen Water returns are sitting in the queue.",
+        "brief": "Spares & Service says it handed the warranty-returns queue to Water Networks eleven days ago. Water’s status report still says it is waiting on Spares & Service. Seventeen Water returns are sitting in the queue.",
         "opening": "“That belongs to Spares & Service now. We can’t pick it up until they finish handing it over.”",
         "firstLine": "“We’re set up on our side. You’ll want Spares & Service for the part we’re still waiting on.”",
-        "takeaway": "Before you chase another team, check the blocker still exists. A status line can stay the same long after the work has moved.",
+        "takeaway": "Before you chase another team, check the blocker is still there. A status line can stay the same long after the work has moved.",
         "noteTitle": "The handoff nobody owns",
+        "unlockLine": "“We cleared one together, and the rest of the batch has a name on it.”",
+        "mixedLine": "“That’s useful. We still haven’t said who on my team takes the returns.”",
+        "weakLine": "“Spares & Service sent everything again. We still haven’t picked someone to take the returns.”",
         "evidence": [
           {"id": "work", "label": "Inspect the returns queue", "icon": "file", "title": "The returns queue", "text": "The returns queue opens with a Water Networks login. The process notes and a worked example of a credit note are attached. Spares & Service transferred the queue eleven days ago, but no Water user has opened a return."},
           {"id": "timeline", "label": "Follow the handover history", "icon": "clock", "title": "Handover history, last two weeks", "text": "Spares & Service sent the queue, the notes, and a request for Water to name a returns owner. Water’s next two status reports repeated ‘awaiting handover from Spares & Service.’ No new gap or missing item was raised."},
           {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, at her desk", "text": "Dee says: ‘I copied that from last month’s report. I didn’t know the queue had moved across. We never decided who on my team takes the returns.’ She opens the queue and finds the seventeen cases while you talk."}
         ],
         "diagnoses": [
-          {"id": "spares", "label": "Spares & Service has not handed over the returns work.", "correct": false, "why": "The working login and the transfer record say otherwise. The status report is behind the real state of the handover."},
-          {"id": "stale", "label": "An out-of-date “waiting on them” line is hiding a task nobody owns.", "correct": true, "why": "The handover arrived, but nobody on Water’s side took the next step. Work can stall between new teams like this without anyone deliberately passing blame."},
-          {"id": "training", "label": "Water Networks needs a full new-model induction first.", "correct": false, "why": "Nothing here shows that training is what is holding things up. The immediate gap is a named person for a queue that already works."}
+          {"id": "spares", "label": "Spares & Service has not handed over the returns work.", "correct": false, "why": "Spares & Service says the queue moved eleven days ago, and both the queue and the handover history show that it did. Water’s status line is out of date."},
+          {"id": "stale", "label": "An out-of-date “waiting on them” line is hiding a task nobody owns.", "correct": true, "why": "The queue arrived, but nobody on Water’s side has been named to work it, so seventeen returns wait. Work can stall between new teams like this without anyone passing blame on purpose."},
+          {"id": "training", "label": "Water Networks needs a full new-model induction first.", "correct": false, "why": "Nothing here shows that training is what is holding things up. The immediate gap is a named person for a queue that has already moved."}
         ],
         "actions": [
           {"id": "escalate", "label": "Escalate the late handover to Spares & Service.", "detail": "Ask their lead to prioritize finishing the transfer to Water.", "effects": {"progress": 0, "trust": -6}, "quality": "weak", "title": "The wrong team gets chased", "outcome": "Spares & Service resends the transfer record and the same login details. Both teams spend a morning defending their reports. Water still has not named a returns owner.", "lesson": "Check that a dependency still exists before you escalate it."},
-          {"id": "joint", "label": "Clear one return together.", "detail": "Have one person from each team open the queue and process a single case.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The handover becomes a finished return", "outcome": "The pair confirms the login works, issues one credit note, and assigns the rest of the batch to a Water supervisor. The status line changes from ‘awaiting handover’ to a named owner and a date.", "lesson": "Look at the real work with both teams together. It settles competing claims faster than any report."},
+          {"id": "joint", "label": "Clear one return together.", "detail": "Have one person from each team open the queue and process a single case.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The handover becomes a finished return", "outcome": "The pair opens the queue together, issues one credit note, and assigns the rest of the batch to a Water supervisor. The status line changes from ‘awaiting handover’ to a named owner and a date.", "lesson": "When two teams tell different stories about a handover, sit one person from each in front of the work."},
           {"id": "matrix", "label": "Build a responsibility chart for the two teams.", "detail": "Ask both teams to fill in owners for every activity that moved, before next week.", "effects": {"progress": 5, "trust": 1}, "quality": "mixed", "title": "A clearer chart, a slower check", "outcome": "The chart shows returns are Water’s. Building it takes a week and another meeting, and in that time nobody opens the queue. Here a ten-minute look at the queue would have settled the question, so the chart mostly delayed it.", "lesson": "A chart of who does what is useful. It shouldn’t replace a quick look at the work itself."},
-          {"id": "induction", "label": "Run a short returns session for Water.", "detail": "Walk the team through the process notes and the worked example.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "Understanding grows, the owner stays vague", "outcome": "The team understands the process and someone tries the example. Nobody has been named to take the real batch, so the seventeen returns can still sit after the session.", "lesson": "Training helps. Someone still has to own the real returns."}
+          {"id": "induction", "label": "Run a one-hour returns session for Water on Tuesday.", "detail": "Walk the team through the process and one worked credit note.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "The team learns, the batch still waits", "outcome": "The team understands the process and someone tries the worked example. Nobody has been named to take the real batch, so the seventeen returns can still sit after the session.", "lesson": "Training helps. Someone still has to own the real returns."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Spares & Service says the returns handover is done. Dee says her team still cannot clear a single return. Her supervisor, Sam, has time set aside this week to clear the waiting batch.",
+        "brief": "Spares & Service says the returns handover is done. Dee says her team still cannot clear a single return, because the system rejects their credit-note approvals. Her supervisor, Sam, has time set aside this week to clear the waiting batch.",
         "opening": "“We’re working the new returns queue now. There’s one snag left, and I’ve sent it to the people who can fix it.”",
         "firstLine": "“We’re working in the new queue. There’s one snag left, and I’ve already sent it to the people who can fix it.”",
         "takeaway": "A handover is finished when the receiving team can do the real work. Test that with them before you call it done.",
         "noteTitle": "A real system gap",
+        "unlockLine": "“The rejected note went through. Sam’s clearing the batch this week.”",
+        "mixedLine": "“That moves some returns. The approval problem in the system is still there.”",
+        "weakLine": "“Every note bounced again. The deadline didn’t change the system setting.”",
         "evidence": [
           {"id": "work", "label": "Inspect the returns queue", "icon": "file", "title": "The returns queue", "text": "Water can view and assess returns. When its supervisor approves a credit note, the returns system rejects it: approval is still tied to the old Plant Operations cost center, which closed in the reorganization. The rejected note is saved."},
           {"id": "timeline", "label": "Follow the handover history", "icon": "clock", "title": "Handover history, last two weeks", "text": "Spares & Service closed the handover after the process walkthrough. Water raised a request for approval rights the same afternoon, with the rejected note attached. That request has no owner in Business Systems."},
           {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, at her desk", "text": "Dee says: ‘We tried on Tuesday. Here’s the note it rejected. Give Sam approval rights in the returns system, or a checked stopgap, and Sam clears the batch on Thursday.’ Sam has the afternoon blocked out."}
         ],
         "diagnoses": [
-          {"id": "excuse", "label": "Water is repeating an old excuse to avoid the work.", "correct": false, "why": "A saved rejection from the live system is evidence of a current blocker, even though the handover itself is closed."},
+          {"id": "excuse", "label": "Water is repeating an old excuse to avoid the work.", "correct": false, "why": "Dee says the system rejects her team’s approvals, and the rejected note is saved, so this is a blocker happening now, even though the handover is closed."},
           {"id": "unworkable", "label": "Returns cannot work inside a product team.", "correct": false, "why": "The evidence points to one missing approval right. Nothing shows the whole arrangement is unworkable."},
-          {"id": "rights", "label": "The handover moved the process but not the system rights.", "correct": true, "why": "Water can assess returns but cannot approve them in the system, and nobody owns the fix."}
+          {"id": "rights", "label": "The handover moved the process but not the system rights.", "correct": true, "why": "Water can work the queue, but the system rejects its approvals, and nobody has been asked to fix that."}
         ],
         "actions": [
           {"id": "push", "label": "Hold Water to the original handover date.", "detail": "Treat the closed handover as proof the team is ready.", "effects": {"progress": 1, "trust": -8}, "quality": "weak", "title": "The same note bounces again", "outcome": "Sam approves the batch and every credit note is rejected. Dee stops believing that ‘handed over’ means anything. The deadline does not change the system setting.", "lesson": "A closed handover does not prove the receiving team can do the work."},
-          {"id": "manual", "label": "Ask an approver from the old department to sign this batch.", "detail": "Clear the waiting returns now and let the systems team look at the rights.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "Returns move, the gap stays open", "outcome": "The waiting customers get their credits. Nobody has been asked to own the rights change, so it sits, and every future batch needs someone outside Water to sign it. The quick fix helps today and hides the real one.", "lesson": "A workaround is fine if someone still owns the proper fix and a date is set for it."},
-          {"id": "rebuild", "label": "Ask Water to run returns in its own spreadsheet.", "detail": "Keep approvals inside the team and rely less on the central system.", "effects": {"progress": 3, "trust": -3}, "quality": "mixed", "title": "A small setting becomes a second system", "outcome": "Water starts tracking approvals by hand and needs Finance to reconcile them every month. The team may gain some independence, but a single permission change has turned into a parallel process.", "lesson": "Moving work out of a system is rarely the smallest fix for a missing permission."},
-          {"id": "fix", "label": "Get the rights changed and test it on a real return.", "detail": "Pair someone from the systems team with Sam and resubmit the rejected credit note as the test.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Handed over means usable", "outcome": "The pair moves the approval to Water and resubmits the saved note. It goes through. Sam clears the batch later that week, and both teams agree to use the same test for the next transfer.", "lesson": "Count a handover as done when the receiving team can do its real work, and check that with them."}
+          {"id": "manual", "label": "Ask someone outside Water who can still approve to sign this batch.", "detail": "Clear the waiting returns now and let the systems team look at the rights later.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "Returns move, the gap stays open", "outcome": "The waiting customers get their credits. Nobody has been asked to own the rights change, so it sits, and every future batch needs someone outside Water to sign it. The quick fix helps today and hides the real one.", "lesson": "A workaround is fine if someone still owns the proper fix and a date is set for it."},
+          {"id": "rebuild", "label": "Ask Water to track approvals in its own spreadsheet.", "detail": "Keep approvals inside the team and rely less on the central system.", "effects": {"progress": 3, "trust": -3}, "quality": "mixed", "title": "A small setting becomes a second system", "outcome": "Water starts tracking approvals by hand and needs Finance to reconcile them every month. The team may gain some independence, but a single permission change has turned into a parallel process.", "lesson": "Moving work out of a system is rarely the smallest fix for a missing permission."},
+          {"id": "fix", "label": "Get the rights changed and test it on a real return.", "detail": "Pair someone from the systems team with Sam and resubmit a rejected credit note as the test.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Handed over means usable", "outcome": "The pair moves the approval to Water and resubmits the rejected note. It goes through. Sam clears the batch later that week, and both teams agree to use the same test for the next transfer.", "lesson": "Before you sign off a handover, watch the receiving team do one real piece of the work."}
         ]
       }
     ]
@@ -146,60 +158,66 @@ window.GAME_CASES = [
     "pattern": "The review that never ends",
     "opening": "“Before we delegate this, I want to be sure the review is complete.”",
     "mission": "Let one product team approve its own standard quotes.",
-    "takeaway": "A useful review says what the risk is, what would settle it, and who can sign it off. Check whether a real risk is open before you decide the review is the problem.",
+    "takeaway": "When a review drags on, find out whether a real risk is still open and who is able to sign it off.",
     "transferQuestion": "A warehouse layout change has waited six weeks for a safety sign-off. Which question best separates a necessary review from one that never ends?",
     "transferOptions": [
-      {"label": "What risk is still open, what would show it is under control, and who can sign that off?", "correct": true, "why": "A review with a clear end point can protect people and still let the work go ahead."},
+      {"label": "Is a real risk still open, and who is able to sign it off?", "correct": true, "why": "A review with a clear end point can protect people and still let the work go ahead."},
       {"label": "How many managers have said they support the new layout?", "correct": false, "why": "Support is useful context. It does not settle an open risk or say when the review ends."},
       {"label": "Could the team move the racking now and finish the review later?", "correct": false, "why": "That assumes the review is unnecessary before anyone has looked at what it protects."}
     ],
     "variants": [
       {
         "kind": "pattern",
-        "brief": "Rail Systems wants to approve its own standard quotes under $50,000 for an eight-week trial. The request has passed two reviews. Martin now wants a new architecture review group for the operating model to see it too.",
+        "brief": "Rail Systems wants to approve its own standard quotes under $50,000 for an eight-week trial. The request has passed two reviews. Under finance policy, only the chief financial officer can hand pricing approval to a team. Martin now wants a new architecture review group to see it too.",
         "opening": "“Before we delegate this, I’d like the new review group to look at it once more.”",
         "firstLine": "“Before you take that forward, I’d like the review group to look at it once more.”",
-        "takeaway": "When a review keeps finding new places to go, ask who can say yes and what they need to see. Then put it in front of them.",
+        "takeaway": "When the checks are done and a review keeps moving to new groups, find the person who can approve it and get it in front of them.",
         "noteTitle": "The review that never ends",
+        "unlockLine": "“She signed it. I’ll tell Rail they can start approving quotes next week.”",
+        "mixedLine": "“That’s some progress. Nothing changes until the CFO signs, though.”",
+        "weakLine": "“I heard about those quotes second-hand. We need to agree how this gets decided.”",
         "evidence": [
-          {"id": "work", "label": "Read the delegation packet", "icon": "file", "title": "The delegation packet", "text": "The trial covers standard catalog parts under $50,000, with monthly sampling. The financial controller and internal audit both signed the agreed checklist. The new request asks for ‘wider agreement across the business’ but names no risk, no evidence needed, and no end point."},
-          {"id": "timeline", "label": "Trace the approvals", "icon": "clock", "title": "Approval record since the request", "text": "When the controls check closed, a review of the chart of who decides what was added. When that closed, the new architecture review group was asked to see it. No document says who can give final approval for this limited eight-week trial."},
-          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m content with the controls as written. I’m less content being the one whose name is on it. Perhaps the review group should be comfortable too.’ Asked directly, he cannot name a risk that is still open."}
+          {"id": "work", "label": "Read the delegation packet", "icon": "file", "title": "The delegation packet", "text": "The trial covers standard catalog parts under $50,000, with monthly sampling. The financial controller and internal audit both signed the agreed checklist. A note from finance policy says the delegation needs the CFO’s signature. The packet has never been sent to her."},
+          {"id": "timeline", "label": "Trace the approvals", "icon": "clock", "title": "Approval record since the request", "text": "When the controls check closed, a review of the chart of who decides what was added. When that closed, the new architecture review group was asked to see it. The CFO holds a sign-off slot every Tuesday. The packet has not been booked into one."},
+          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m content with the controls as written. I can’t sign it myself; that’s the CFO’s call. I suppose I’d feel better going to her if the review group were comfortable too.’ Asked directly, he cannot name a risk that is still open."}
         ],
         "diagnoses": [
-          {"id": "exposure", "label": "The trial hands the team unlimited spending authority.", "correct": false, "why": "The trial is capped at $50,000 on standard quotes. Nothing in the evidence shows uncontrolled authority."},
-          {"id": "closure", "label": "Nobody has been named who can close the review.", "correct": true, "why": "Completed checks keep turning into new reviews, and nobody is clearly allowed to accept the result. That is the process problem you can see."},
-          {"id": "remove", "label": "Governance reviews are pointless in the new model.", "correct": false, "why": "The earlier checks did real work. What is missing is a point where the review ends."}
+          {"id": "exposure", "label": "The trial hands the team unlimited spending authority.", "correct": false, "why": "The trial is capped at $50,000 on standard quotes for eight weeks. Nothing in the evidence shows uncontrolled authority."},
+          {"id": "closure", "label": "The checks are done, but it hasn’t gone to the one person who can approve it.", "correct": true, "why": "Two reviews have passed, and only the CFO can approve the trial. Each time a review ends, the request goes to another group instead of to her."},
+          {"id": "remove", "label": "Governance reviews are pointless in the new model.", "correct": false, "why": "The two earlier reviews did real work. What is missing is a decision by the person who can make it."}
         ],
         "actions": [
-          {"id": "forum", "label": "Send it to the review group as well.", "detail": "Add the group’s members, Legal, and the sponsor to one more review.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "More comfort, still no decision", "outcome": "The group asks sensible questions and books a follow-up for next month. Nobody has said what would close the review or who decides, so its reassurance just becomes the next gate.", "lesson": "Adding reviewers does not add someone who can decide."},
-          {"id": "bypass", "label": "Start the trial without another approval.", "detail": "Treat the two completed reviews as enough and tell Martin afterwards.", "effects": {"progress": 3, "trust": -8}, "quality": "weak", "title": "Quotes move, the working agreement breaks", "outcome": "Rail Systems approves four quotes in the first week, but Martin hears about it second-hand. The next meeting is about governance and trust instead of what the trial showed. A clear go-or-stop decision would have avoided the clash.", "lesson": "When nobody knows who approves something, get that settled. Going around people makes it worse."},
-          {"id": "close", "label": "Name any open risk and who gives final approval.", "detail": "Use the signed checklist to agree a go-or-stop decision on this eight-week trial only.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "A review with a finish line", "outcome": "Martin confirms no risk is open. The chief financial officer reads the signed checklist and approves the trial as scoped at her weekly sign-off. Any change in limit or part type will need a fresh review, and this one is closed.", "lesson": "Ask who can say yes and what they need to see. Then put it in front of them."},
-          {"id": "deadline", "label": "Give the review group two weeks to respond.", "detail": "Ask the group to send its comments by the end of the month.", "effects": {"progress": 6, "trust": 0}, "quality": "mixed", "title": "Faster comments, no end point", "outcome": "Comments arrive on time. One new question starts another round, because nobody agreed what evidence would be enough or who could close the review. The deadline shortened the wait, but it did not decide anything.", "lesson": "A deadline speeds up a decision only if someone is able to make it."}
+          {"id": "forum", "label": "Send it to the review group as well.", "detail": "Add the group’s members, Legal, and the sponsor to one more review.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "More comfort, still no decision", "outcome": "The group asks sensible questions and books a follow-up for next month. None of its members can hand pricing approval to a team, so its comfort just becomes the next gate.", "lesson": "Adding reviewers does not add anyone who can say yes."},
+          {"id": "bypass", "label": "Start the trial without another approval.", "detail": "Treat the two completed reviews as enough and tell Martin afterwards.", "effects": {"progress": 3, "trust": -8}, "quality": "weak", "title": "Quotes move, the working agreement breaks", "outcome": "Rail Systems approves four quotes in the first week, but Martin hears about it second-hand. The next meeting is about governance and trust instead of what the trial showed, and the CFO still hasn’t signed.", "lesson": "When nobody has asked the person who can approve something, ask them. Going around people makes it worse."},
+          {"id": "close", "label": "Take the signed checklist to the CFO.", "detail": "Book her Tuesday sign-off and ask for a yes or no on this eight-week trial, with Martin there.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "The person who can decide, decides", "outcome": "Martin comes along and confirms no risk is open. The CFO reads the signed checklist and approves the trial as written, with a note that any change in limit or part type needs a fresh review. Rail approves its first quote the following week.", "lesson": "When the checks are done and only one person can approve, put it in front of that person yourself."},
+          {"id": "deadline", "label": "Shrink it to five quotes over two weeks, owned by Martin.", "detail": "Make the trial small enough that Martin feels able to run it himself.", "effects": {"progress": 6, "trust": 0}, "quality": "mixed", "title": "A smaller trial, the same wait", "outcome": "Martin likes the smaller version and agrees to own it. Then he points out that even five quotes need the CFO’s signature, and he sends the five-quote version to the review group. The trial is smaller, and it is still waiting.", "lesson": "Making a trial smaller doesn’t help when nobody in the room can approve it. Find the person who can."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Rail Systems was approved for a trial on standard quotes under $50,000. It now wants the trial to cover every quote it sends, including signaling parts that are on export-control lists. Martin has not signed the wider version.",
+        "brief": "Rail Systems was approved for a trial on standard quotes under $50,000. It now wants the trial to cover every quote, including signaling parts on export-control lists. Martin won’t sign the wider version until Trade Compliance’s license check for those parts is written in. All eleven team delegations signed since the reorganization were built from the same template.",
         "opening": "“Before we delegate this, I need one thing written into it. Then I can sign.”",
         "firstLine": "“Before you take that forward, there’s one line I need added. Then it’s ready to sign.”",
-        "takeaway": "If part of a change is blocked for a good reason, go ahead with the rest and keep the check where it is needed.",
+        "takeaway": "If a fault comes from a shared template, find out how many copies carry it before you fix the one in front of you.",
         "noteTitle": "A genuine legal check",
+        "unlockLine": "“All eleven are reissued, and I’ve signed Rail’s. The controlled parts get their check now.”",
+        "mixedLine": "“That helps a little. The gap is still in the template, so it’s still in the other delegations.”",
+        "weakLine": "“Now Legal is reviewing everything. I only wanted one line added.”",
         "evidence": [
-          {"id": "work", "label": "Read the delegation packet", "icon": "file", "title": "The delegation packet", "text": "Three of last month’s Rail quotes include export-controlled signaling components. The wider delegation would drop Trade Compliance’s license check on those lines. Martin has marked the parts and proposed keeping the trial to standard catalog quotes."},
-          {"id": "timeline", "label": "Trace the approvals", "icon": "clock", "title": "Approval record since the request", "text": "The approved trial covered standard parts under $50,000. On Monday the team asked to include all quotes. Trade Compliance replied the same day: keep its check on controlled lines, record that in the delegation, and the trial can run."},
-          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m not asking for another review. Run the trial on standard quotes now, or keep Compliance’s check on the controlled lines. I’ll sign as soon as that’s written in.’"}
+          {"id": "work", "label": "Read the delegation packet", "icon": "file", "title": "The delegation packet", "text": "Three of last month’s Rail quotes include export-controlled signaling parts. The shared delegation template has no line for Trade Compliance’s license check. Martin has pulled the Water and Spares & Service delegations from the same template: Water’s already covers controlled pump controllers, with no check written in."},
+          {"id": "timeline", "label": "Trace the approvals", "icon": "clock", "title": "Approval record since the request", "text": "The approved trial covered standard parts under $50,000. On Monday Rail asked to include all quotes. Trade Compliance replied the same day: the check must be in every delegation that covers controlled parts. It asked for one clause added to the template and the signed delegations reissued."},
+          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m not asking for another review. The gap is in the template, so it’s in every delegation we built from it. Fix it there once, reissue them, and I’ll sign Rail’s the same day. Patching Rail’s alone leaves Water exposed.’"}
         ],
         "diagnoses": [
-          {"id": "scope", "label": "A change in scope ran into a check the law requires.", "correct": true, "why": "The approval covered standard parts. Export-controlled parts need a license check, and Compliance has said how to keep it in place."},
-          {"id": "gates", "label": "Martin keeps inventing new governance gates.", "correct": false, "why": "This check follows a real change in scope, has a clear owner, and has a short way to finish. A review that never ends looks different."},
-          {"id": "central", "label": "Product teams cannot hold commercial decisions at all.", "correct": false, "why": "The evidence supports a narrower delegation. It does not justify taking all quoting authority back to head office."}
+          {"id": "scope", "label": "A check the law requires is missing from the shared template.", "correct": true, "why": "Rail’s wider request brought in export-controlled parts, which need Trade Compliance’s license check. The template all eleven delegations came from leaves it out, so the gap is wider than Rail."},
+          {"id": "gates", "label": "Martin keeps inventing new governance gates.", "correct": false, "why": "The check is a legal requirement, Trade Compliance owns it, and Martin has said exactly what would let him sign. A review that never ends looks different."},
+          {"id": "central", "label": "Product teams cannot hold commercial decisions at all.", "correct": false, "why": "The evidence calls for one missing check in the delegations. It does not justify taking all quoting authority back to head office."}
         ],
         "actions": [
           {"id": "overrule", "label": "Ask the sponsor to overrule the compliance check.", "detail": "Stress how much the new model depends on teams owning their quotes.", "effects": {"progress": 0, "trust": -8}, "quality": "weak", "title": "Urgency does not change the law", "outcome": "The sponsor asks why controlled parts were in scope at all. The whole trial is put on hold while Legal reviews last month’s quotes, and the team spends two weeks explaining instead of quoting.", "lesson": "A real legal risk needs a check or a different route. A more senior voice doesn’t remove it."},
-          {"id": "standard", "label": "Start the trial on standard quotes and keep the license check.", "detail": "Write Compliance’s check on controlled parts into the delegation.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "Ownership grows inside a clear limit", "outcome": "Martin writes the rule for controlled parts into the delegation and signs. Rail Systems approves its first standard quote within the week. Trade Compliance agrees to aim for five working days on controlled lines, and the team and the legal check now sit side by side.", "lesson": "If part of a change is blocked for a good reason, go ahead with the part that isn’t."},
-          {"id": "wait", "label": "Hold the whole trial until every quote can be delegated.", "detail": "Keep the trial realistic, even if that takes longer.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Safe, but more waiting than needed", "outcome": "Nothing controlled slips through, and nothing else moves either. The team cannot learn from standard quotes it could already approve safely while the controlled-parts question is settled.", "lesson": "Work out what can safely change now and what really has to wait."},
-          {"id": "redesign", "label": "Commission a full redesign of who can approve what.", "detail": "Set out the rules for every product team and decision type at once.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A worthy project, an untouched trial", "outcome": "A wider redesign may be needed eventually. This trial already has a clear permitted route, so the new project takes up attention without settling anything that was still open here.", "lesson": "Don’t turn a small decision into a big project unless the evidence calls for it."}
+          {"id": "standard", "label": "Fix the template and reissue all eleven delegations.", "detail": "Add Trade Compliance’s license check to the shared template, then sign Rail’s wider trial on the new version.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "One fix covers every team", "outcome": "Martin and Trade Compliance add one clause to the template. All eleven delegations are reissued within the week, and Martin signs Rail’s wider trial. A few days later the new check stops a Water quote for a controlled part that the old wording would have let through.", "lesson": "When the same gap is in every copy of a document, fix the original and reissue the copies."},
+          {"id": "wait", "label": "Fix Rail’s delegation and test it on a few controlled quotes.", "detail": "Make Martin the owner of a two-week test on Rail’s controlled-part quotes before anything wider.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Rail is covered, ten teams are not", "outcome": "The test goes smoothly, and Rail’s controlled quotes get their check. The other ten delegations still come from the old template, so other teams keep approving quotes without it. Trade Compliance has to ask for the same fix a month later.", "lesson": "A careful test in one team doesn’t help when the same gap is in every team’s paperwork. Count the copies first."},
+          {"id": "redesign", "label": "Commission a full redesign of who can approve what.", "detail": "Set out new rules for every product team and decision type at once.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A big project for a one-line fix", "outcome": "A wider redesign may be needed one day. It will take months, and in the meantime all eleven delegations keep the gap. Trade Compliance had asked for one clause in one template.", "lesson": "When one clause is missing, add the clause. Save the full rewrite for a problem that needs one."}
         ]
       }
     ]
@@ -214,7 +232,7 @@ window.GAME_CASES = [
     "pattern": "Knowledge in one head",
     "opening": "“Allocation is specialist work. I ran Supply Planning for nine years, so I keep a close eye on it.”",
     "mission": "Let a product-team planner run one allocation round.",
-    "takeaway": "Expertise belongs to a team when other people can repeat the method and know when to stop and ask.",
+    "takeaway": "A method belongs to a team once other people can repeat it and know when to stop and ask.",
     "transferQuestion": "One senior tax specialist is the only person who can prepare a complex annual filing. What is the most useful learning goal?",
     "transferOptions": [
       {"label": "Have a colleague prepare a past filing and explain when the method would not apply.", "correct": true, "why": "Doing the work and knowing its limits passes on the skill. Documents alone don’t."},
@@ -227,47 +245,53 @@ window.GAME_CASES = [
         "brief": "Tomasz ran the Supply Planning department for nine years until the reorganization folded it into the product teams. He still decides how scarce castings are split between the teams, and allocation stops whenever he is away. The Water Networks planner has offered to take some of it on.",
         "opening": "“Allocation is specialist work. I ran Supply Planning for nine years. It’s simplest if it still comes through me.”",
         "firstLine": "“Allocation takes specialist judgment. I have it in hand, but tell me what you need to understand.”",
-        "takeaway": "Turn the expert into the coach, tell them plainly that this is now their job, and check that someone else can repeat the result.",
+        "takeaway": "When work stops every time one person is away, get someone else practicing it with that person beside them.",
         "noteTitle": "Knowledge in one head",
+        "unlockLine": "“She matched last month’s round. I’ll take the hard cases and the coaching from here.”",
+        "mixedLine": "“They have more to work with. I’d still need to be here for the next round.”",
+        "weakLine": "“That round went wrong, and I’m not sure where it leaves my job.”",
         "evidence": [
           {"id": "work", "label": "Inspect the allocation folder", "icon": "file", "title": "The allocation folder", "text": "Every team can see the weekly allocation table. The priority rules, supplier lead-time notes, and exception list sit in Tomasz’s personal files. The Water Networks planner has asked for them twice and has not received them."},
           {"id": "timeline", "label": "Check the coverage record", "icon": "clock", "title": "Coverage record, last two months", "text": "The last two allocation rounds slipped while Tomasz was on leave, and Rail Systems waited four days for castings. A planned handover session turned into a briefing on results. No planner has run a round with him watching."},
           {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "Tomasz and the Water planner", "text": "Tomasz says: ‘They could pick up the routine steps. It’s quicker if I just do it. And honestly, since Supply Planning was split up, this is the part of the job I know is still mine.’ The Water planner says she has eight years of planning experience but has never seen how a round is actually worked out."}
         ],
         "diagnoses": [
-          {"id": "share", "label": "The decision rests on one person’s unshared method.", "correct": true, "why": "The results are visible, but nobody else has the rules or has practiced a round. The teams cannot run or question allocation on their own."},
+          {"id": "share", "label": "The decision rests on one person’s unshared method.", "correct": true, "why": "Allocation stops whenever Tomasz is away, even with an experienced planner offering to help. Nobody else can run a round yet."},
           {"id": "redundant", "label": "The new structure makes Tomasz’s expertise unnecessary.", "correct": false, "why": "The allocations rely on his judgment. The job is to make that judgment teachable, which still needs him."},
-          {"id": "unqualified", "label": "No product-team planner could learn the method.", "correct": false, "why": "An experienced planner has offered. She has never been given the rules or a chance to practice, so nobody knows yet what she could do."}
+          {"id": "unqualified", "label": "No product-team planner could learn the method.", "correct": false, "why": "A planner has offered to take some of it on. Nobody can know what she could do until she gets the method and a chance to practice."}
         ],
         "actions": [
           {"id": "briefing", "label": "Ask Tomasz for a detailed briefing.", "detail": "Have him explain the allocation logic to all three product teams.", "effects": {"progress": 5, "trust": 2}, "quality": "mixed", "title": "Understanding improves, dependence stays", "outcome": "The teams understand last month’s allocations better. The next round still needs Tomasz, because nobody else has worked one out or tested what they understood.", "lesson": "Explaining a decision does not give anyone else the ability to make it."},
-          {"id": "remove", "label": "Hand the next round to the planner straight away.", "detail": "Make independence the rule and ask Tomasz to step back.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "Independence without the method", "outcome": "The planner guesses at supplier lead times and short-ships Rail Systems. Tomasz sees the shortfall as proof that only he can do it, and the move as a sign his job is being taken away without anyone saying so.", "lesson": "Give people the method and a chance to practice before you test whether they can work alone."},
-          {"id": "files", "label": "Move the rule files to a shared folder.", "detail": "Give the planner the same priority rules and exception list.", "effects": {"progress": 7, "trust": -1}, "quality": "mixed", "title": "The files are open, the judgment isn’t", "outcome": "The planner can read the rules, which is progress. She still cannot tell which exceptions need a judgment call. She needs a coached round before allocation can rely on her.", "lesson": "Files pass on information. Practice shows the judgment the files leave out."},
-          {"id": "pair", "label": "Let the planner run a coached round.", "detail": "Have Tomasz talk through the exceptions while the planner works a past week.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The expertise starts to spread", "outcome": "The planner works the round while Tomasz coaches. They write down two unwritten rules, match last month’s result, and agree when to call him in. You tell Tomasz plainly that coaching and the hard cases are now his job, and he visibly relaxes. The next routine round has real cover.", "lesson": "Make the expert the coach and say clearly what their job is now. Then check others can repeat the result."}
+          {"id": "remove", "label": "Hand the next round to the planner straight away.", "detail": "Make independence the rule and ask Tomasz to step back.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "The planner works without the rules", "outcome": "The planner guesses at supplier lead times and short-ships Rail Systems. Tomasz sees the shortfall as proof that only he can do it, and the move as a sign his job is being taken away without anyone saying so.", "lesson": "Give people the method and a chance to practice before you test whether they can work alone."},
+          {"id": "files", "label": "Move the rule files to a shared folder.", "detail": "Give the planner the same priority rules and exception list by Friday.", "effects": {"progress": 7, "trust": -1}, "quality": "mixed", "title": "The files are open, the judgment isn’t", "outcome": "The planner can read the rules, which is progress. She still cannot tell which exceptions need a judgment call. She needs a coached round before allocation can rely on her.", "lesson": "Files pass on information. Practice shows the judgment the files leave out."},
+          {"id": "pair", "label": "Let the planner run a coached round, and tell Tomasz his new job.", "detail": "Have Tomasz coach while the planner works a past week, and say plainly that coaching and hard cases are his now.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "A second planner works a round", "outcome": "The planner works the round while Tomasz coaches. They write down two unwritten rules, match last month’s result, and agree when to call him in. Hearing that coaching and the hard cases are now his job, Tomasz stops guarding the files. The next routine round has real cover.", "lesson": "Have the expert coach a real round, and tell them plainly what their job is now."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Tomasz has held back a full handover of allocation to the product teams, and the sponsor worries he is protecting his old territory. A Water Networks planner has been practicing rounds with him, and they have another paired session booked for Thursday.",
+        "brief": "Tomasz has held back a full handover of allocation to the product teams, and the sponsor worries he is protecting his old territory. A Water Networks planner has been practicing rounds with him and can run an ordinary week. Cases where a supply contract overrides the priority rules are the part still being taught, and another paired session is booked for Thursday.",
         "opening": "“Allocation is specialist work. I ran Supply Planning for nine years, and I’d rather hand it over properly than quickly.”",
         "firstLine": "“Allocation takes specialist judgment. I’d rather hand it over properly than quickly. Ask me anything you need.”",
-        "takeaway": "Hand over the routine work and teach exactly when to stop and ask. One known exception is a reason to teach it, not to hold everything back.",
+        "takeaway": "One kind of case a planner can’t handle yet is a reason to teach it. It is a poor reason to hold back everything else.",
         "noteTitle": "A known gap in the handover",
+        "unlockLine": "“The routine rounds are hers now. The contract cases still come to me, and she knows which ones.”",
+        "mixedLine": "“That’s a fair start. I’d still like to see her catch a contract case on her own.”",
+        "weakLine": "“We rushed it, and Spares & Service lost a delivery. The contract cases needed Thursday.”",
         "evidence": [
           {"id": "work", "label": "Inspect the allocation folder", "icon": "file", "title": "The allocation folder", "text": "The rules, lead-time notes, and a worked round are shared. The Water planner repeated a standard round correctly. In one practice case she missed a contract clause that reserves 30 percent of a foundry’s output for Spares & Service. Tomasz logged it."},
           {"id": "timeline", "label": "Check the coverage record", "icon": "clock", "title": "Coverage record, last two months", "text": "Two coached rounds took place last week. Tomasz proposed one more paired round on contract-clause cases, then a handover of routine rounds on Friday. The open issue has an owner and a specific check."},
           {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "Tomasz and the Water planner", "text": "The planner says: ‘I can run an ordinary week. I can’t yet spot when a supply contract overrides the priority rules. Tomasz is going through those with me on Thursday.’ Tomasz adds that he wants the routine rounds off his desk, as long as the contract cases still come to him."}
         ],
         "diagnoses": [
-          {"id": "gatekeep", "label": "Tomasz is keeping the method from qualified planners.", "correct": false, "why": "The rules are shared and a planner has repeated a round. The remaining limit is one specific, logged exception."},
-          {"id": "boundary", "label": "Routine allocation is moving across; contract cases still need checking.", "correct": true, "why": "Standard rounds work and the failed case is written down. The next step is small and already has an owner."},
-          {"id": "centralize", "label": "One missed clause means allocation must stay central.", "correct": false, "why": "Routine rounds have been repeated correctly. The miss calls for a rule about when to ask Tomasz, and the handover can go on."}
+          {"id": "gatekeep", "label": "Tomasz is keeping the method from qualified planners.", "correct": false, "why": "A planner is already practicing with him and can run an ordinary week. What is left is one kind of case, and a session is booked to teach it."},
+          {"id": "boundary", "label": "Routine allocation is moving across; contract cases still need checking.", "correct": true, "why": "Ordinary rounds already work. The one gap is cases where a supply contract overrides the rules, and Thursday’s session is set up to cover them."},
+          {"id": "centralize", "label": "One gap in the method means allocation must stay central.", "correct": false, "why": "The planner can run an ordinary week. The contract cases call for a rule about when to ask Tomasz, and the handover can go on."}
         ],
         "actions": [
-          {"id": "release", "label": "Hand allocation to all three teams this week.", "detail": "Let wider use show up any remaining problems quickly.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A known gap spreads with the method", "outcome": "Two teams claim the reserved foundry output for their own orders, and Spares & Service misses a contracted delivery. The logged warning was lost in the rush to hand over.", "lesson": "Sharing the method widely does not help if the known limits are not taught and checked."},
-          {"id": "keep", "label": "Keep every round with Tomasz until it is flawless.", "detail": "Avoid any chance of a contract clause being missed.", "effects": {"progress": 3, "trust": 0}, "quality": "mixed", "title": "Caution becomes permanent dependence", "outcome": "The contract risk stays contained, but the planner stops practicing routine rounds she can already run. One exception turns into a blanket restriction.", "lesson": "Don’t let one exception stop all independent practice."},
-          {"id": "bounded", "label": "Settle the contract cases and hand over routine rounds.", "detail": "Use Thursday’s paired session to write a rule for when to call Tomasz in, and test it.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Independence with an honest limit", "outcome": "The pair writes down which supply contracts need expert review. The planner runs the next routine round and correctly flags a contract case for Tomasz. He keeps the contract reviews, which gives him a clear part in the new setup, and the teams no longer wait on him for ordinary weeks.", "lesson": "Hand over the routine work and teach exactly when to stop and ask."},
-          {"id": "record", "label": "Record Tomasz explaining the contract clauses.", "detail": "Give planners a video to watch before running a round.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "A good reference needs a practice test", "outcome": "The recording explains the clauses clearly. You still do not know whether a planner would spot one in a fresh week. A short practice round would finish the handover.", "lesson": "Watching an explanation tells you less about learning than seeing someone apply it."}
+          {"id": "release", "label": "Hand allocation to all three teams this week.", "detail": "Let wider use show up any remaining problems quickly.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A known gap spreads with the method", "outcome": "Two teams claim foundry output that a supply contract reserves for Spares & Service, and Spares & Service misses a contracted delivery. The contract cases were never taught.", "lesson": "Sharing the method widely does not help if the cases it can’t handle are left untaught."},
+          {"id": "keep", "label": "Keep every round with Tomasz until it is flawless.", "detail": "Avoid any chance of a contract clause being missed.", "effects": {"progress": 3, "trust": 0}, "quality": "mixed", "title": "Caution becomes permanent dependence", "outcome": "The contract risk stays contained, but the planner stops practicing routine rounds she can already run. One kind of exception turns into a blanket restriction.", "lesson": "Don’t let one exception stop all independent practice."},
+          {"id": "bounded", "label": "Settle the contract cases and hand over routine rounds.", "detail": "Use Thursday’s paired session to write a rule for when to call Tomasz in, and test it.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Routine rounds move, contract cases come to Tomasz", "outcome": "The pair writes down which supply contracts need his review. The planner runs the next routine round and correctly flags a contract case for Tomasz. He keeps the contract reviews, which gives him a clear part in the new setup, and the teams no longer wait on him for ordinary weeks.", "lesson": "Hand over what someone can already do, and agree which cases still come back to the expert."},
+          {"id": "record", "label": "Record a twenty-minute video of Tomasz on contract clauses.", "detail": "Give planners the video to watch before running a round.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "A good reference needs a practice test", "outcome": "The recording explains the clauses clearly. You still do not know whether a planner would spot one in a fresh week. A practice round with Tomasz would finish the handover.", "lesson": "Watching an explanation tells you less about learning than seeing someone apply it."}
         ]
       }
     ]
@@ -282,7 +306,7 @@ window.GAME_CASES = [
     "pattern": "The plan that keeps growing",
     "opening": "“The energy is fantastic. The new team is nearly ready for its first order.”",
     "mission": "Get one spares order through the new team, end to end.",
-    "takeaway": "Before adding to a plan, ask whether the first real test needs it. If it does, make the smallest change that lets the test run. If it doesn’t, run the test.",
+    "takeaway": "Ask what the first real order needs, and when it needs it. Then do only that.",
     "transferQuestion": "A new graduate academy keeps adding modules before its first cohort. When is adding one more justified before launch?",
     "transferOptions": [
       {"label": "When a senior leader says it would make the academy more strategic.", "correct": false, "why": "Sounding strategic does not show the first cohort needs the module to learn the basics."},
@@ -292,50 +316,56 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "The agreed first step was one spares order run end to end by the new team. The latest plan has nine workstreams. The team’s dispatcher is ready to ship an order through the new route.",
+        "brief": "The agreed first step was one spares order run end to end by the new team. The plan now has nine workstreams, and their workshops fill three days of the team’s week. Two of them repeat programs that HR and IT already run for the whole company. The team’s dispatcher is ready to ship an order through the new route.",
         "opening": "“The energy is fantastic. We’ve mapped out a whole transformation program around the new team.”",
         "firstLine": "“Look at what this could become. There’s one more piece I want to talk through before the first order goes.”",
-        "takeaway": "Run the first real test before adding more. Let the result tell you which idea deserves attention next.",
+        "takeaway": "Before you add to a plan, ask whether the first real order needs it. If it doesn’t, take it off the plan and run the order.",
         "noteTitle": "The plan that keeps growing",
+        "unlockLine": "“With the workshops gone, we shipped one. The dispatcher has a list of what to fix next.”",
+        "mixedLine": "“We got something moving. The team’s week is still full of workshops, though.”",
+        "weakLine": "“The launch is bigger now. We still haven’t shipped a single order the new way.”",
         "evidence": [
-          {"id": "work", "label": "Open the program board", "icon": "file", "title": "The program board", "text": "The team has mapped a spares order from enquiry to dispatch on one page. A dispatcher reviewed the route and marked it workable. The newest board adds a culture program, a work-management tool, and a team scorecard. None of them is needed for the order."},
-          {"id": "timeline", "label": "Read the plan changes", "icon": "clock", "title": "Plan changes since launch", "text": "The first live order was rescheduled twice to fit new workstreams. Each workstream has its own launch date and sponsors. No order has gone through the new team yet."},
-          {"id": "conversation", "label": "Ask Carla what must happen first", "icon": "chat", "title": "Carla and the dispatcher", "text": "Carla says: ‘The team could run an order tomorrow. But if we launch the full program first, the story for the board is far stronger.’ The dispatcher still wants to ship a real order through the new route tomorrow."}
+          {"id": "work", "label": "Open the program board", "icon": "file", "title": "The program board", "text": "The board maps a spares order from enquiry to dispatch on one page, and a dispatcher has marked the route workable. Newer pages add a culture program, a work-management tool, and a team scorecard. HR already runs a culture program for every team, and IT is rolling out a work-management tool company-wide next quarter."},
+          {"id": "timeline", "label": "Read the plan changes", "icon": "clock", "title": "Plan changes since launch", "text": "The first live order was rescheduled twice to fit new workstreams. The team calendar shows workstream workshops every Monday to Wednesday. Each workstream has its own launch date and sponsor. No order has gone through the new team yet."},
+          {"id": "conversation", "label": "Ask Carla what must happen first", "icon": "chat", "title": "Carla and the dispatcher", "text": "Carla says: ‘The team could run an order tomorrow. But if we launch the full program first, the story for the board is far stronger.’ The dispatcher says: ‘I’d ship one tomorrow, but I’m in workshops three days a week, and half of them cover what HR already teaches.’"}
         ],
         "diagnoses": [
-          {"id": "necessary", "label": "The new team cannot run an order without the extra workstreams.", "correct": false, "why": "The dispatcher is ready, and none of the additions is needed for the first order."},
-          {"id": "unclear", "label": "The new model has no workable route for spares orders.", "correct": false, "why": "A route and a willing dispatcher already exist. The problem is that the test keeps being put off for optional additions."},
-          {"id": "expansion", "label": "Optional workstreams keep pushing back the first real test.", "correct": true, "why": "The first order could run now, but each new idea pushes it further out."}
+          {"id": "necessary", "label": "The new team cannot run an order without the extra workstreams.", "correct": false, "why": "The dispatcher is ready to ship through the new route now. The workstreams take up the team’s time without being part of the order."},
+          {"id": "unclear", "label": "The new model has no workable route for spares orders.", "correct": false, "why": "A route and a willing dispatcher already exist. The problem is that the order keeps waiting while the plan gets bigger."},
+          {"id": "expansion", "label": "Optional workstreams keep pushing back the first real test.", "correct": true, "why": "The first order could run now. Instead the workshops fill three days a week, two of them repeat company programs, and each new idea pushes the order further out."}
         ],
         "actions": [
-          {"id": "first", "label": "Run the next order through the new team.", "detail": "Park the workstreams and let the first order decide what comes next.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "One order goes out the new way", "outcome": "The order ships a day faster than the old route and shows one missing handoff at the warehouse. Carla now has evidence for the next improvement instead of nine untested launches. The other ideas stay on a visible list.", "lesson": "Let real work show which idea deserves attention next."},
-          {"id": "vision", "label": "Help Carla make the program compelling.", "detail": "Turn the nine workstreams into a phased proposal for the board.", "effects": {"progress": 4, "trust": 2}, "quality": "mixed", "title": "A sharper proposal, still no order", "outcome": "The proposal draws interest and may secure future funding. Orders still go the old way, and the plan still rests on guesses a single order could test.", "lesson": "A roadmap can organize ideas. It can’t tell you whether the first order works."},
-          {"id": "freeze", "label": "Freeze all changes until the first order ships.", "detail": "Make the original one-order scope a strict rule.", "effects": {"progress": 8, "trust": -3}, "quality": "mixed", "title": "Movement returns, feedback feels unwelcome", "outcome": "The order runs, but Carla holds back the dispatcher’s fair point about the warehouse handoff. A firm first scope helped. A blanket freeze made learning harder than it needed to be.", "lesson": "Protect the first test, and still leave room for a change the evidence backs."},
+          {"id": "first", "label": "Drop the extra workstreams and go back to one order.", "detail": "Close the workstreams the first order doesn’t need, and send the team to the HR and IT programs that already exist.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "Three days a week come back", "outcome": "Carla closes the workstreams that repeat company programs and puts the rest on a list for later. With the workshops gone, the dispatcher ships the first order that week. It goes a day faster than the old route and shows one missing handoff at the warehouse, which becomes the next thing to fix.", "lesson": "If extra work is crowding out the real test and some of it repeats what others already do, stop it. Postponing it just brings it back."},
+          {"id": "vision", "label": "Run one test order on Thursday, with the dispatcher as owner.", "detail": "Fit the order around the workshops and keep the workstreams going.", "effects": {"progress": 4, "trust": 2}, "quality": "mixed", "title": "One order, squeezed in", "outcome": "The order ships on Thursday, which is real progress. The workshops still fill three days a week, so the next order waits for another free day, and the two repeat programs keep running. The small test worked, but the plan around it is still too big to leave room for more.", "lesson": "A small test only helps if the team has time to keep testing. Clear out the work that isn’t needed first."},
+          {"id": "freeze", "label": "Pause the workstreams until the first order ships.", "detail": "Bring them all back once the order is through.", "effects": {"progress": 8, "trust": -3}, "quality": "mixed", "title": "A week back, then the calendar fills again", "outcome": "The order runs and shows one missing handoff at the warehouse. Then all nine workstreams restart, including the two that repeat HR and IT programs, and the team’s week fills up again. Carla also holds back the dispatcher’s point about the warehouse until the pause ends.", "lesson": "A pause only gives you time back until it ends. If the work isn’t worth doing, end it."},
           {"id": "all", "label": "Move the start date to fit the full program.", "detail": "Keep every workstream so the launch makes a bigger impression.", "effects": {"progress": 1, "trust": -4}, "quality": "weak", "title": "The launch grows, the learning waits", "outcome": "New dependencies appear and the first order slips again. The team looks busy, but the dispatcher still cannot point to a single order that moved differently.", "lesson": "More planned change is not the same as more delivered change."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Carla wants one change before the first order runs: an order clerk working inside the new team. A dry run of four test orders stalled yesterday. The order clerks still sit in central Customer Service, waiting to hear whether their jobs move across.",
+        "brief": "Carla wants one change before the first order runs: an order clerk working inside the new team. A dry run of four test orders stalled at order entry yesterday. The order clerks still sit in central Customer Service, and the consultation on whether their jobs move across closes next Friday.",
         "opening": "“The energy is fantastic. We’ve trimmed the plan back, and there’s one change I want before the first order goes.”",
         "firstLine": "“Come and look. We’ve cut the plan down, and there’s one change I want to talk through before the first order goes.”",
-        "takeaway": "If a real test shows the plan needs one change, make that change, keep it small, and set a date to check it worked.",
+        "takeaway": "A change can be needed and still be wrong to make this week. Check what is happening to the people involved before you move them.",
         "noteTitle": "A missing role in the route",
+        "unlockLine": "“Thanks for waiting with me. The clerks have their answer, and we rerun the four orders on Monday.”",
+        "mixedLine": "“Something moved. I’m still worried about how the clerks are reading it.”",
+        "weakLine": "“The order sat at entry, just like the dry run. I hope next time we fix what the test showed us.”",
         "evidence": [
-          {"id": "work", "label": "Open the program board", "icon": "file", "title": "The program board", "text": "Yesterday’s dry run stalled on all four test orders at order entry. The clerks who enter orders still report to central Customer Service, and their move to Spares & Service has not been decided. Two of them have asked Carla whether their jobs are safe. The proposed change is one clerk on loan for a week."},
-          {"id": "timeline", "label": "Read the plan changes", "icon": "clock", "title": "Plan changes since launch", "text": "Carla logged the failed dry run, dropped two optional workstreams, and asked to borrow one clerk for a week. Customer Service agreed in principle. She has named who runs the test and how they will tell if it worked, and put the wider program on hold."},
-          {"id": "conversation", "label": "Ask Carla what must happen first", "icon": "chat", "title": "Carla and the dispatcher", "text": "The dispatcher says: ‘If nobody in the team can enter an order, nothing ever reaches me to ship.’ Carla wants to rerun only the four stalled orders with a clerk on loan. She adds: ‘And I want the clerks told straight that this is a one-week test. It decides nothing about their jobs.’"}
+          {"id": "work", "label": "Open the program board", "icon": "file", "title": "The program board", "text": "All four test orders stopped at order entry, the step the clerks do. Carla has struck two optional workstreams off the board. Pinned beside it is a note from HR: no clerk should move or be loaned between teams until the consultation closes, so that nobody reads a move as its outcome."},
+          {"id": "timeline", "label": "Read the plan changes", "icon": "clock", "title": "Plan changes since launch", "text": "Carla logged the stalled dry run the same afternoon and asked to borrow one clerk for a week. Customer Service agreed, for the week after the consultation closes. Real customer orders are still going through the old route on time, and no date depends on the first order before month end."},
+          {"id": "conversation", "label": "Ask Carla what must happen first", "icon": "chat", "title": "Carla and the dispatcher", "text": "The dispatcher says: ‘If nobody in the team can enter an order, nothing ever reaches me to ship.’ Carla says: ‘I’d borrow a clerk tomorrow if I could. But two of them have asked me whether a loan means they’ve been picked. Customers are fine on the old route, so a week costs us very little.’"}
         ],
         "diagnoses": [
-          {"id": "correction", "label": "A small staffing change is needed for the first test to work.", "correct": true, "why": "A real dry run found a specific gap. The proposed change fixes it directly, with an owner and a clear end."},
-          {"id": "expansion", "label": "Carla is adding workstreams to avoid going live.", "correct": false, "why": "The evidence shows one needed role and a deliberately small test. Carla has cut workstreams, not added them."},
-          {"id": "failure", "label": "The stalled dry run proves product teams cannot work.", "correct": false, "why": "The stall points to one missing role. A small test can show whether filling it fixes the route."}
+          {"id": "correction", "label": "A small staffing change is needed for the first test to work.", "correct": true, "why": "The dry run stalled at order entry, and the clerks who do that step sit outside the team. The change is real. With their consultation closing next Friday, the question is when to make it."},
+          {"id": "expansion", "label": "Carla is adding workstreams to avoid going live.", "correct": false, "why": "Carla is asking for one role that the stalled dry run showed was missing. That is a fix for a gap the test found."},
+          {"id": "failure", "label": "The stalled dry run proves product teams cannot work.", "correct": false, "why": "The four orders stalled at one step, order entry. Filling that one role may well fix the route."}
         ],
         "actions": [
-          {"id": "original", "label": "Insist the first order runs without the clerk.", "detail": "Protect the agreed scope and sort out staffing after launch.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A launch that stalls where expected", "outcome": "The order sits at entry for three days until someone in Customer Service notices it. The team learns that sticking to the plan matters more to you than whether the route works.", "lesson": "Don’t protect a plan at the expense of what it was meant to achieve."},
-          {"id": "transfer", "label": "Launch a full program to move staff between teams.", "detail": "Use this finding to move every misplaced role across all product teams.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A real issue grows faster than the evidence", "outcome": "A wider transfer may well be needed. It also puts off the small test that would show whether one clerk is enough, and it leaves the clerks waiting months to hear about their jobs.", "lesson": "A real problem can justify a small change without justifying a much larger project."},
-          {"id": "test", "label": "Rerun the four stalled orders with one clerk on loan.", "detail": "Keep it to one week, use those four orders to see whether it works, and tell the clerks plainly what the test does and does not decide.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The change earns its place", "outcome": "All four orders reach dispatch within two days, and the dispatcher then ships a fresh order. The clerks know the test was not a decision about their jobs, and you set a date for answering the permanent staffing question.", "lesson": "If a real test shows the plan needs one change, make it, and set a date to check whether it worked."},
-          {"id": "manual", "label": "Have the dispatcher enter the orders too.", "detail": "Keep the current team and note where the extra work falls.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "A workaround with a visible cost", "outcome": "Only trained order clerks are allowed to enter customer orders, so a supervisor in Customer Service has to re-check each one the dispatcher enters. Orders move, slowly, and the dispatcher loses a morning a day to entry instead of shipping. The question of who enters orders is still open.", "lesson": "Before choosing a workaround, check who is allowed to do the work and what it costs the person taking it on."}
+          {"id": "original", "label": "Insist the first order runs without a clerk.", "detail": "Protect the agreed scope and sort out staffing after launch.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A launch that stalls where expected", "outcome": "The order sits at entry for three days until someone in Customer Service notices it. The team learns that sticking to the plan matters more to you than whether the route works.", "lesson": "Don’t protect a plan at the expense of what it was meant to achieve."},
+          {"id": "transfer", "label": "Launch a full program to move staff between teams.", "detail": "Use this finding to move every misplaced role across all product teams.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A real issue grows faster than the evidence", "outcome": "A wider transfer may well be needed someday. Announcing it now cuts across the clerks’ consultation, puts off the rerun of the four orders, and leaves people in other teams wondering about their jobs too.", "lesson": "A real problem can justify a small change without justifying a much larger project."},
+          {"id": "test", "label": "Wait for the consultation to close, then rerun with a clerk.", "detail": "Keep customers on the old route for now, and book the four-order rerun for the Monday after next Friday.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "A week’s wait, then a clean test", "outcome": "Customers notice nothing, because their orders still go the old way. The consultation closes on Friday, and the clerks hear about their jobs from Customer Service first. On Monday a clerk joins the rerun, all four orders reach dispatch within two days, and nobody reads the test as a hint about who moves.", "lesson": "If waiting costs little and acting now would worry people, wait. Then make the change properly."},
+          {"id": "manual", "label": "Borrow one clerk this week and rerun the four orders.", "detail": "Make Carla the owner, keep it to one week, and tell the clerks it decides nothing about their jobs.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "The test works, the timing hurts", "outcome": "All four orders reach dispatch. The clerks still read the loan as a sign of who has been picked, whatever they were told, and HR has to write to them in the middle of the consultation. You learned in one week what you could have learned the week after, and some of the clerks’ trust went with it.", "lesson": "A small test is still a decision about people. When their jobs are being settled next week, it can wait a week."}
         ]
       }
     ]
@@ -360,26 +390,29 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "The steering deck shows Rail Systems as “embedded.” Priya’s team has not yet shown a real quote produced by the new team.",
+        "brief": "The steering deck shows Rail Systems as “embedded,” and Priya says the daily stand-ups are full. Her team has not yet shown a real quote produced by the new team.",
         "opening": "“The new team rhythm is well established. Stand-up attendance is excellent.”",
         "firstLine": "“The team rhythm is really encouraging. I’ve brought the embedding score, and the stand-ups are full every day.”",
         "takeaway": "Attendance tells you people came to the meeting. Follow one real quote to see whether the work changed.",
         "noteTitle": "Activity instead of change",
+        "unlockLine": "“We followed a real quote. I’ll put it next to the score, including the step that still goes back to the old desk.”",
+        "mixedLine": "“That gives us a lead. I’d still like to see a real quote go through the team.”",
+        "weakLine": "“Attendance is perfect now. The quotes still go to the old desk.”",
         "evidence": [
           {"id": "work", "label": "Inspect a customer quote", "icon": "file", "title": "A Rail customer quote", "text": "The quote shown at the launch event was a walkthrough with a made-up customer. The last three real Rail quotes went through the old central pricing desk, as they did before the reorganization. Nobody can name a live quote the new team handled."},
           {"id": "timeline", "label": "Read the embedding metric notes", "icon": "clock", "title": "Notes on the embedding score", "text": "The ‘embedded’ score counts stand-ups held and people mapped to the team in the HR system. A Thursday reminder asks everyone to log attendance. Quotes and turnaround are not recorded. The slide calls the score ‘new model live.’"},
           {"id": "conversation", "label": "Talk with a sales engineer", "icon": "chat", "title": "A Rail sales engineer", "text": "A sales engineer says: ‘I go to the stand-up every day. Then I send quotes to the old pricing desk, because I’m not sure who in the team can sign a price. I’d try one through the team if someone sat in with me.’"}
         ],
         "diagnoses": [
-          {"id": "proof", "label": "Stand-up attendance proves the new model is working.", "correct": false, "why": "The score counts meetings and names on a chart. Real quotes still follow the old route."},
+          {"id": "proof", "label": "Stand-up attendance proves the new model is working.", "correct": false, "why": "Full stand-ups show people came to the meeting. Nobody has yet shown a real quote that the new team produced."},
           {"id": "failure", "label": "Product teams have been shown not to work for sales.", "correct": false, "why": "Nobody has tried a real quote through the team with support. The evidence shows a gap in measuring and learning, and says nothing yet about the model."},
-          {"id": "ceremony", "label": "New routines are being mistaken for a new way of working.", "correct": true, "why": "Stand-ups and a demo quote are reported as embedding, while live quotes still take the old path."}
+          {"id": "ceremony", "label": "New routines are being mistaken for a new way of working.", "correct": true, "why": "The deck says “embedded” and the stand-ups are full, yet nobody can show a real quote done the new way."}
         ],
         "actions": [
-          {"id": "trace", "label": "Follow one live quote from enquiry to customer.", "detail": "Include pricing checks, turnaround, and a reviewer’s view of quality.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The score gets an honest companion", "outcome": "A sales engineer runs a real quote through the team with Priya sitting in. You see where it is faster and where the pricing sign-off still loops back to the old desk. Priya reports one observed quote and its limits beside the attendance score.", "lesson": "Follow a real piece of work, and check its quality, before you say the change has landed."},
+          {"id": "trace", "label": "Follow one live quote from enquiry to customer.", "detail": "Include pricing checks, turnaround, and a reviewer’s view of quality.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "One real quote, followed end to end", "outcome": "A sales engineer runs a real quote through the team with Priya sitting in. You see where it is faster and where the pricing sign-off still loops back to the old desk. Priya reports that one quote, and what it doesn’t yet show, beside the attendance score.", "lesson": "Before you report that a change has landed, watch one real piece of work go through it and check its quality."},
           {"id": "target", "label": "Raise the stand-up attendance target.", "detail": "Build the habit before judging what it does for quoting.", "effects": {"progress": 1, "trust": -5}, "quality": "weak", "title": "The score improves on request", "outcome": "Attendance reaches 100 percent by Thursday. Quotes still go to the old pricing desk, and the team learns that being seen at the stand-up is what counts.", "lesson": "A target can raise the number without changing the work."},
-          {"id": "survey", "label": "Survey the team about the new model.", "detail": "Ask what helps and what stops them using the new route.", "effects": {"progress": 6, "trust": 2}, "quality": "mixed", "title": "Good leads, not yet a result", "outcome": "The survey turns up confusion about who signs prices and ideas for the stand-up. It helps you pick a quote to follow, but it still does not show the time, quality, or checking a real quote needs.", "lesson": "What people say in a survey can point you somewhere. You still have to go and look at the work."},
-          {"id": "revert", "label": "Return Rail quoting to the central desk.", "detail": "Accept that the work has not moved and stop counting stand-ups.", "effects": {"progress": 3, "trust": -3}, "quality": "mixed", "title": "You end a false claim and an untested chance", "outcome": "The misleading ‘live’ label goes. So does the chance to try a real quote with a willing seller. A small, supported trial would have given you a better basis for that decision.", "lesson": "Having no evidence yet is different from having evidence that something cannot work."}
+          {"id": "survey", "label": "Ask three sales engineers this week what stops them.", "detail": "Spend twenty minutes with each on what helps and what sends quotes back to the old desk.", "effects": {"progress": 6, "trust": 2}, "quality": "mixed", "title": "Good leads, not yet a result", "outcome": "The conversations turn up confusion about who signs prices and ideas for the stand-up. They help you pick a quote to follow, but they still do not show the time, quality, or checking a real quote needs.", "lesson": "What people tell you can point you somewhere. You still have to go and look at the work."},
+          {"id": "revert", "label": "Return Rail quoting to the central desk.", "detail": "Accept that the work has not moved and stop counting stand-ups.", "effects": {"progress": 3, "trust": -3}, "quality": "mixed", "title": "You end a false claim and an untested chance", "outcome": "The misleading ‘live’ label goes. So does the chance to try a real quote through the team. One supported quote would have given you a better basis for that decision.", "lesson": "Having no evidence yet is different from having evidence that something cannot work."}
         ]
       },
       {
@@ -387,22 +420,25 @@ window.GAME_CASES = [
         "brief": "Priya’s embedding score is the lowest on the steering deck. Her team has put two real quotes through the new team as a small trial. The sponsor wants every Rail seller in the new stand-ups each week.",
         "opening": "“I know the embedding score looks low. I can walk you through what the team has actually done.”",
         "firstLine": "“I know our embedding score is the lowest. I’ve brought the two quotes the team has worked on, if you want to look.”",
-        "takeaway": "A small, honest result is worth more than a big score. Get one more person to repeat it before you ask everyone to do it.",
+        "takeaway": "A low score can sit on top of the best evidence in the building. Look at what the team has actually done before you push them.",
         "noteTitle": "An early result, still small",
+        "unlockLine": "“The third quote held up, and we found a step we’d been doing out of habit.”",
+        "mixedLine": "“People are interested. I’d like the next quote to be one we can compare properly.”",
+        "weakLine": "“Everyone’s quoting through the team now. Some tenders are slower than before.”",
         "evidence": [
           {"id": "work", "label": "Inspect a customer quote", "icon": "file", "title": "Two Rail customer quotes", "text": "Two sales engineers each produced one real standard-spares quote through the team. Each sits next to an earlier version from the central desk. A pricing reviewer judged both equal in quality. Turnaround fell from six days to three, including the margin check, which caught one error."},
           {"id": "timeline", "label": "Read the embedding metric notes", "icon": "clock", "title": "Notes on the embedding score", "text": "The trial was limited to two sales engineers and one quote type, which keeps the score low. Priya’s notes say two quotes do not prove the model works for tenders. A third quote with a new sales engineer is booked to see whether the result repeats."},
           {"id": "conversation", "label": "Talk with a sales engineer", "icon": "chat", "title": "A Rail sales engineer", "text": "The sales engineer says: ‘It’s faster for standard quotes, once pricing has checked the margin. Big tenders still need the bid team. We want someone else to try it before we change the whole team’s routine.’"}
         ],
         "diagnoses": [
-          {"id": "low", "label": "The low score shows the team is resisting the new model.", "correct": false, "why": "The trial was kept small, and the team can show real work done the new way. A low score alone does not show resistance."},
-          {"id": "early", "label": "There is promising evidence from real work, still narrow in scope.", "correct": true, "why": "The team has real quotes done the new way and is careful about what they prove. Two quotes still need repeating."},
-          {"id": "scaled", "label": "Two good quotes prove every Rail quote should move now.", "correct": false, "why": "Two standard quotes do not show the benefit holds for other people, customers, or tenders."}
+          {"id": "low", "label": "The low score shows the team is resisting the new model.", "correct": false, "why": "The team chose a small trial and has two real quotes to show for it. A low score alone does not show resistance."},
+          {"id": "early", "label": "There is promising evidence from real work, still narrow in scope.", "correct": true, "why": "The team has two real quotes done the new way. Two quotes are a start, and they still need repeating by someone else."},
+          {"id": "scaled", "label": "Two good quotes prove every Rail quote should move now.", "correct": false, "why": "Two quotes do not show the result holds for other people, other customers, or big tenders."}
         ],
         "actions": [
-          {"id": "mandate", "label": "Require every Rail seller to quote through the team.", "detail": "Scale up the promising result and make attendance easy to track.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "Reach outruns what you have learned", "outcome": "Sellers push tenders through a route built for standard quotes. Some wait longer than before for margin checks. The small early success is buried under a rule that ran ahead of the evidence.", "lesson": "Don’t turn a small result into a rule for everyone until you know it repeats."},
-          {"id": "story", "label": "Celebrate the two quotes and invite volunteers.", "detail": "Share the examples and ask other sellers to try the new route.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "Interest grows, the next test has no owner", "outcome": "The examples spark curiosity and a few sellers volunteer. Some assume tenders will be faster too, which Priya never claimed. Nobody has chosen the next quote or who will check it, so the volunteers try different things and the results can’t be compared. You still only know about two quotes.", "lesson": "Share early wins with their limits, and name the next test and who runs it."},
-          {"id": "replicate", "label": "Repeat the quote with a new sales engineer.", "detail": "Keep quality and total turnaround in the check, and report the limits openly.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "The result holds up with someone new", "outcome": "A new sales engineer completes the third quote and hits a step the first two had done from habit. Priya adds it to the team’s guide, keeps the margin check explicit, and has firmer grounds for widening the trial.", "lesson": "Get one more person to repeat the result before you ask everyone to do it."},
+          {"id": "mandate", "label": "Require every Rail seller to quote through the team.", "detail": "Scale up the promising result and make attendance easy to track.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "The rule runs ahead of the evidence", "outcome": "Sellers push tenders through a route built for standard quotes. Some wait longer than before for margin checks. The small early success is buried under a rule nobody had tested.", "lesson": "Don’t turn a small result into a rule for everyone until you know it repeats."},
+          {"id": "story", "label": "Share the two quotes at Friday’s stand-up and ask for two volunteers.", "detail": "Show both quotes side by side with the old versions.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "Interest grows, the next test has no owner", "outcome": "The examples spark curiosity and two sellers volunteer. Some people assume tenders will be faster too, which Priya never claimed. Nobody has chosen the next quote or who will check it, so the volunteers try different things and the results can’t be compared.", "lesson": "Share early wins with what they don’t yet show, and decide who runs the next test."},
+          {"id": "replicate", "label": "Repeat the quote with a new sales engineer.", "detail": "Keep quality and total turnaround in the check, and report the limits openly.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "The result holds up with someone new", "outcome": "A new sales engineer completes the third quote and hits a step the first two had done from habit. Priya adds it to the team’s guide, keeps the margin check explicit, and has firmer grounds for widening the trial.", "lesson": "Have someone new repeat a promising result before you make it the rule."},
           {"id": "wait", "label": "Wait for a full quarter of data before acting.", "detail": "Avoid drawing conclusions from two quotes.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "Sound caution without a plan", "outcome": "You rightly avoid overclaiming. With no next test planned, though, the sample does not grow, and a quarter from now you know little more than today.", "lesson": "When you are unsure, plan the next test. Waiting on its own won’t tell you anything new."}
         ]
       }
@@ -410,22 +446,23 @@ window.GAME_CASES = [
   }
 ];
 
+
 window.OFFICE_PROLOGUE = {
   "title": "Corporate Sabotage",
   "kicker": "Halden Works · Twelve weeks into the new operating model",
   "brief": "The elevator opens onto a familiar floor with new signs on the doors. Phones ring. Printers run. Six leaders promised to run real work through the new product teams. The board meets this afternoon, and reports calling the model “embedded” do not tell you how the work actually flows.",
-  "goal": "Walk the floor. Listen to people. Look at the work. Help the new teams make real progress without losing their trust.",
+  "goal": "Visit each leader and look at the work behind their update. Help the new teams make real progress without losing their trust.",
   "endQuestion": "When you return to the boardroom, what will you be able to show?",
   "arrivalLine": "“You wanted to see how the new structure is settling in? Everyone’s here.”",
   "orientationLine": "Visit the leaders in any order. Each update has more than one possible explanation. The papers, dates, and people can help you tell them apart.",
-  "learningPromise": "Learn to spot work stuck in the old shape, tell a real obstacle from an empty explanation, and choose a response that helps."
+  "learningPromise": "Learn to tell a real obstacle from an old habit, and to pick a response that fits the evidence."
 };
 
 window.OFFICE_MISSIONS = [
   {
     "id": "yuki",
     "spaceName": "The Rail Systems Office",
-    "subtitle": "A charter date on the calendar. A decision table on the desk.",
+    "subtitle": "A charter date that keeps moving, and a decision table on the desk.",
     "ambientLines": [
       "“Is that the final draft or the nearly-final one?”",
       "“I’ve moved the charter workshop again.”",
@@ -464,22 +501,22 @@ window.OFFICE_MISSIONS = [
     "subtitle": "A delegation waiting for someone to sign it.",
     "ambientLines": [
       "“Which quotes does that approval cover?”",
-      "“Leave the packet. I’ll read the compliance note.”",
+      "“Leave the packet. I’ll read it again tonight.”",
       "“Who actually signs this off now?”"
     ],
     "firstLine": "“Before you take that forward, I want to be sure the review is complete.”",
     "sensoryBefore": "A green desk lamp lights a delegation packet. The stamp descends, but the final signature line stays empty. A small gate separates the packet from the team’s quoting desk; the approved scope and the latest quote list are on the desk.",
     "sensoryAfter": "A specific delegation scope and its accepted checks are clipped to the packet. The approver signs, and the gate opens only toward the agreed trial on the quoting desk. A separate tray holds any future change in scope.",
     "objective": "Find a responsible route to one team-approved quote.",
-    "unlockLine": "“That limit is clear. The team can approve these, and we know what would need a new decision.”",
-    "mixedLine": "“We’ve made some headway. I still need a clear way to call this review complete.”",
+    "unlockLine": "“Good. It’s signed, and the team can start approving quotes.”",
+    "mixedLine": "“We’ve made some headway. It still isn’t ready for a signature.”",
     "weakLine": "“I’m uneasy about how this was decided. We need to rebuild a clear agreement.”",
-    "lessonVerb": "Define the finish line"
+    "lessonVerb": "Find who can sign it off"
   },
   {
     "id": "tomasz",
     "spaceName": "The Planning Archive",
-    "subtitle": "Nine years of method. A second chair at the desk.",
+    "subtitle": "Nine years of method, and a second chair at the desk.",
     "ambientLines": [
       "“Is this an ordinary week or a contract week?”",
       "“I got a different split on that example.”",
@@ -492,12 +529,12 @@ window.OFFICE_MISSIONS = [
     "unlockLine": "“Now someone in the teams can run the routine rounds, and knows when to bring me in.”",
     "mixedLine": "“They have more to work with. I’d still like to see them try a fresh week.”",
     "weakLine": "“That didn’t give us a dependable handover. We need to look at what the planner can actually do.”",
-    "lessonVerb": "Make expertise transferable"
+    "lessonVerb": "Share the method"
   },
   {
     "id": "carla",
     "spaceName": "The Dispatch Studio",
-    "subtitle": "Plans on the drafting table. A dispatcher waiting for an order.",
+    "subtitle": "A drafting table full of plans, and a dispatcher waiting for an order.",
     "ambientLines": [
       "“Is that another page for the plan?”",
       "“Who actually enters the order now?”",
@@ -507,15 +544,15 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "Blueprint pages extend across a drafting table, gradually covering a small card marked NEXT TRIAL. A dispatcher’s marked-up order route sits at the edge. A loose staffing tab could be a needed correction or another addition.",
     "sensoryAfter": "A clip holds the trial scope in place. One completed order leaves the drafting table for the dispatch desk. Additional workstreams stay on a separate roll, while the dispatcher’s notes are written beside the finished trial.",
     "objective": "Put one real order through the new team.",
-    "unlockLine": "“We’ve run real work through it. Now the next change has to earn its place.”",
+    "unlockLine": "“That clears the way for a real order. We’ll see what it tells us.”",
     "mixedLine": "“There’s something useful in that. We still need to see what it does for the dispatcher.”",
     "weakLine": "“We’ve made a decision about the plan. I’m not sure we’ve shipped anything differently.”",
-    "lessonVerb": "Let the test earn expansion"
+    "lessonVerb": "Do what the first order needs"
   },
   {
     "id": "priya",
     "spaceName": "The Account Room",
-    "subtitle": "The wall shows a score. The folder holds the quotes.",
+    "subtitle": "A score on the wall, and a folder of real quotes below it.",
     "ambientLines": [
       "“Do you want the embedding score or an actual quote?”",
       "“That margin needed checking.”",
@@ -525,7 +562,7 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "A wall display cycles through stand-up attendance totals. Below it, an ordinary folder of customer quotes stays closed beside a stopwatch and a reviewer’s pencil. The eye-catching display and the quieter work tell different parts of the story.",
     "sensoryAfter": "A real quote lies open beside its earlier central-desk version, the margin check, and total turnaround. The wall display makes room for the observed result and its limits. One wrong margin figure stays visibly crossed out.",
     "objective": "Find out what changed in one real customer quote.",
-    "unlockLine": "“Now we have work to look at. I’ll report what moved, what still needs checking, and what we don’t know yet.”",
+    "unlockLine": "“Now we have real work to look at, and I can say plainly what it does and doesn’t show.”",
     "mixedLine": "“That gives us a useful lead. I don’t want the story to get ahead of the work.”",
     "weakLine": "“People will notice what we reward here. I’m not sure this tells us whether the work has changed.”",
     "lessonVerb": "Follow the actual work"
@@ -541,7 +578,7 @@ window.OFFICE_FINALE = {
   "outcomes": {
     "strong": {
       "title": "The new structure is carrying real work.",
-      "line": "Work has moved through the new teams, and people are still willing to tell you what is hard. Take the concrete results to the boardroom, and keep the limits attached."
+      "line": "Work has moved through the new teams, and people are still willing to tell you what is hard. Take the results to the boardroom, and say plainly what they don’t show yet."
     },
     "mixed": {
       "title": "Some work moved. Some boxes are still empty.",
@@ -549,7 +586,7 @@ window.OFFICE_FINALE = {
     },
     "weak": {
       "title": "The org chart changed more than the work.",
-      "line": "Several obstacles remain, and some people are now less willing to raise them. Look again at the decisions where pressure, ceremony, or a bigger program took the place of checking the actual work."
+      "line": "Several obstacles remain, and some people are now less willing to raise them. Look again at the decisions where pressure or a bigger plan took the place of checking the actual work."
     }
   },
   "reflectionPrompts": [
@@ -563,7 +600,7 @@ window.OFFICE_FINALE = {
     "The vacancies, system gaps, and limits that still hold the old route in place."
   ],
   "replayLine": "Walk the floor again. The same reassuring words may have different evidence behind them.",
-  "closingLine": "An org chart is easy to redraw. Changed work leaves evidence."
+  "closingLine": "Redrawing an org chart is easy. Look for the work that actually changed."
 };
 
 window.SCENARIO_TEXT = {
@@ -583,7 +620,7 @@ window.SCENARIO_TEXT = {
     "debriefEyebrow": "THE WEEK-TWELVE DEBRIEF",
     "outcomes": {
       "thriving": {"title": "The new model carries the work.", "summary": "You made changed work visible and kept enough trust for the next step. The new teams have a credible path forward."},
-      "fragile": {"title": "Movement. With unfinished handovers.", "summary": "Some work moved into the new teams, but your interventions left gaps or cost you some trust. Your case notes show where a different move would help."},
+      "fragile": {"title": "Some work moved. Some handovers are unfinished.", "summary": "Some work moved into the new teams, but your interventions left gaps or cost you some trust. Your case notes show where a different move would help."},
       "stalled": {"title": "New chart. Old work.", "summary": "The reports stayed ahead of the work. Use the case notes to see which assumptions and interventions kept the old route in place."}
     },
     "restart": "Try a different reorganization",

@@ -19,7 +19,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "yuki",
     "spaceName": "The Systems Office",
-    "subtitle": "A date on the calendar. A draft still in the room.",
+    "subtitle": "The delivery date keeps moving, and the draft is still in the room.",
     "ambientLines": [
       "“Is that the version for Friday?”",
       "“I’ve moved the calendar invite again.”",
@@ -37,7 +37,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "dee",
     "spaceName": "The Handover Station",
-    "subtitle": "Two teams ready. One task still between them.",
+    "subtitle": "Both teams say they are ready, and the handover still has not happened.",
     "ambientLines": [
       "“They said the link was sent.”",
       "“Which file did you try?”",
@@ -47,7 +47,7 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "A pneumatic dispatch capsule travels between two brass stations and comes back unopened. A handover folder sits between the desks, next to the delivered link, the ticket history and the current shift log.",
     "sensoryAfter": "The capsule is received and opened. A checked shift summary reaches a supervisor, and the handover folder carries the next tester’s name. Both stations show the same finished test.",
     "objective": "Follow the handoff until a real shift can use it.",
-    "unlockLine": "“We’ve run it together. Now we agree what works and who takes the next shift.”",
+    "unlockLine": "“It runs on a real shift now, and we know who takes the next one.”",
     "mixedLine": "“That may help. I still want both teams looking at the same handoff.”",
     "weakLine": "“We’ve sent another message. We still haven’t settled who runs it on a real shift.”",
     "lessonVerb": "Check the handoff"
@@ -55,7 +55,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "martin",
     "spaceName": "The Review Room",
-    "subtitle": "A signature line waiting for a decision.",
+    "subtitle": "The review packet is stamped, and the final signature line is empty.",
     "ambientLines": [
       "“Which data does that approval cover?”",
       "“Leave the packet here. I’ll read the note.”",
@@ -73,7 +73,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "tomasz",
     "spaceName": "The Planning Archive",
-    "subtitle": "A valuable method. An empty second chair.",
+    "subtitle": "One person runs the method, and a second chair waits beside him.",
     "ambientLines": [
       "“Is this an ordinary week or a promotion week?”",
       "“I got a different answer on that example.”",
@@ -91,7 +91,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "carla",
     "spaceName": "The Dispatch Studio",
-    "subtitle": "A blueprint on the table. A dispatcher waiting for a result.",
+    "subtitle": "Blueprints cover the table, and the dispatcher is waiting for a summary.",
     "ambientLines": [
       "“Is that note a fix or a new idea?”",
       "“Which delays are we supposed to catch?”",
@@ -101,7 +101,7 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "Blueprint pages spread across a drafting table and slowly cover a small card marked NEXT TRIAL. A dispatcher’s marked-up sample sits at the edge. A loose input tab could be a needed correction or one more addition.",
     "sensoryAfter": "A clip holds the trial scope in place. One checked summary leaves the drafting table for the dispatch desk. Other ideas wait on a separate roll, and the dispatcher’s notes are written beside the finished trial.",
     "objective": "Put one useful summary into the dispatcher’s hands.",
-    "unlockLine": "“We’ve tried it on real work. Now any next change has to prove itself.”",
+    "unlockLine": "“The dispatcher has used it on real work. Any next change starts from that.”",
     "mixedLine": "“There’s something useful in that. We still need to see what it does for the dispatcher.”",
     "weakLine": "“We’ve decided something about the plan. I’m not sure we’ve solved the dispatcher’s problem.”",
     "lessonVerb": "Test before you grow"
@@ -109,7 +109,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "priya",
     "spaceName": "The Account Room",
-    "subtitle": "The wall shows activity. The folder holds the work.",
+    "subtitle": "A usage chart fills the wall, and the account briefs sit in a folder below it.",
     "ambientLines": [
       "“Do you want the chart or the actual brief?”",
       "“That claim needed checking.”",
@@ -119,7 +119,7 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "A wall display cycles through activity totals. Below it, a plain folder of account briefs sits closed beside a stopwatch and a reviewer’s pencil. The bright display and the quiet folder tell different parts of the story.",
     "sensoryAfter": "A real brief lies open beside its earlier version, with checking notes and the total time. The wall display makes room for the task result and its limits. One unsupported claim stays crossed out.",
     "objective": "Find out what changed in one real account brief.",
-    "unlockLine": "“Now we have work to look at. I’ll report what it improves and what we still don’t know.”",
+    "unlockLine": "“Now we have real work to report, and I know what to say about it.”",
     "mixedLine": "“That’s a useful lead. I don’t want the story to get ahead of the work.”",
     "weakLine": "“People will notice what we reward here. I’m not sure this tells us whether the briefs got better.”",
     "lessonVerb": "Follow the actual task"
@@ -135,7 +135,7 @@ window.OFFICE_FINALE = {
   "outcomes": {
     "strong": {
       "title": "The office has something to show.",
-      "line": "Useful work has moved between people, and the teams still tell you what is hard. Take the results to the boardroom, and bring their limits with them."
+      "line": "Useful work has moved between people, and the teams still tell you what is hard. Take the results to the boardroom, and say plainly what they do not show yet."
     },
     "mixed": {
       "title": "Some work moved. Some questions remain.",
@@ -154,8 +154,8 @@ window.OFFICE_FINALE = {
   "nextWeekChecklist": [
     "One real work product that another person has used.",
     "A named owner and a realistic next step.",
-    "The time spent checking, the risk that remains, and the limits of the result."
+    "How long the checking took, and what risk is still open."
   ],
   "replayLine": "Walk the floor again. The same reassuring words may have different evidence behind them.",
-  "closingLine": "Agreement is easy to display. Progress leaves evidence."
+  "closingLine": "Agreement is easy to show in a meeting. Real progress leaves something you can look at."
 };
