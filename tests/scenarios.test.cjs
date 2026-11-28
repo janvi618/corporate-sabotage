@@ -96,7 +96,8 @@ function checkVariantText(cases, where) {
 }
 // Plain prose: consultant phrases the play-testers flagged.
 const JARGON = /\bbounded\b|acceptance check|closure authority|generali[sz]ability|operationali[sz]|\bleverag(e|ing)\b/i;
-function checkPlain(value, where) { assert.doesNotMatch(JSON.stringify(value), JARGON, `${where} uses consultant jargon`); }
+// Only player-facing text is checked: ids are stored in saves and must not change.
+function checkPlain(value, where) { assert.doesNotMatch(JSON.stringify(value, (k, v) => (k === 'id' ? undefined : v)), JARGON, `${where} uses consultant jargon`); }
 
 function playAll(cases, where) {
   for (let mask = 0; mask < 64; mask++) {
