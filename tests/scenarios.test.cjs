@@ -87,7 +87,7 @@ function checkCases(cases, where) {
 function checkVariantText(cases, where) {
   cases.forEach(c => c.variants.forEach((v, vi) => {
     const at = `${where} ${c.id}.variants[${vi}]`;
-    for (const key of ['opening', 'firstLine', 'takeaway', 'noteTitle']) nonEmpty(v[key], `${at}.${key}`);
+    for (const key of ['opening', 'firstLine', 'takeaway', 'noteTitle', 'unlockLine', 'mixedLine', 'weakLine']) nonEmpty(v[key], `${at}.${key}`);
     if (v.kind === 'pattern') assert.equal(v.noteTitle, c.pattern, `${at}.noteTitle must be the pattern name`);
     else assert.ok(!v.noteTitle.toLowerCase().includes(c.pattern.toLowerCase()), `${at}.noteTitle must not use the pattern name on a genuine constraint`);
     assert.notEqual(v.opening, c.variants[1 - vi].opening, `${at}.opening must differ between versions`);
@@ -95,9 +95,15 @@ function checkVariantText(cases, where) {
   }));
 }
 // Plain prose: consultant phrases the play-testers flagged.
+// The six patterns were renamed to describe the work, not the person.
+const OLD_LABELS = /slow[ -]walk|process as a weapon|expertise game|enthusiastic expansion|ceremonial adoption/i;
 const JARGON = /\bbounded\b|acceptance check|closure authority|generali[sz]ability|operationali[sz]|\bleverag(e|ing)\b/i;
 // Only player-facing text is checked: ids are stored in saves and must not change.
-function checkPlain(value, where) { assert.doesNotMatch(JSON.stringify(value, (k, v) => (k === 'id' ? undefined : v)), JARGON, `${where} uses consultant jargon`); }
+function checkPlain(value, where) {
+  const text = JSON.stringify(value, (k, v) => (k === 'id' ? undefined : v));
+  assert.doesNotMatch(text, JARGON, `${where} uses consultant jargon`);
+  assert.doesNotMatch(text, OLD_LABELS, `${where} still uses an old pattern name`);
+}
 
 function playAll(cases, where) {
   for (let mask = 0; mask < 64; mask++) {

@@ -79,12 +79,12 @@ A scenario pack is one file, `docs/scenarios/<name>.js`, that holds all of a sce
 
 | Person | Pattern |
 | --- | --- |
-| Yuki Tanabe | The slow walk |
-| Dee Okafor | Not our problem |
-| Martin Halloran | Process as a weapon |
-| Tomasz Wieczorek | The expertise game |
-| Carla Benítez | Enthusiastic expansion |
-| Priya Raman | Ceremonial adoption |
+| Yuki Tanabe | The moving date |
+| Dee Okafor | The handoff nobody owns |
+| Martin Halloran | The review that never ends |
+| Tomasz Wieczorek | Knowledge in one head |
+| Carla Benítez | The plan that keeps growing |
+| Priya Raman | Activity instead of change |
 
 The easiest way to make one is to ask Claude Code, for example: *“Add a scenario pack for our customer-service consolidation, following the existing packs in docs/scenarios/ and passing tests/scenarios.test.cjs.”* To make one by hand:
 
