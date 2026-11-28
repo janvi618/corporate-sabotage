@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=2"><meta name="theme-color" content="#171e1b">
+<meta name="description" content="Walk into Halden Works. Investigate six offices, uncover what is holding real work back, and see your decisions change the world around you.">
+<title>Corporate Sabotage · The Walkable Office</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23151b18'/%3E%3Cpath d='M50 9 88 50 50 91 12 50Z' fill='none' stroke='%23c6a776' stroke-width='5'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='%23f2e5cf' font-size='46' font-family='Georgia'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="office.css">
+<script src="cases.js" defer></script><script src="office-missions.js" defer></script><script src="office-session.js" defer></script>
+<script type="module" src="office.js"></script>
+</head>
+<body class="intro">
+<canvas id="world" aria-label="Three-dimensional office. Use WASD to walk, drag to look, and E to interact. The Floor plan also offers automatic walking routes." tabindex="0"></canvas>
+<div id="loading"><div class="loading-mark">H</div><p>Opening Halden Works</p><span>A world behind the updates.</span></div>
+<section id="intro" aria-labelledby="intro-title"><div class="backdrop"></div><div class="intro-copy"><p class="eyebrow">A workplace you can step inside</p><h1 id="intro-title">Corporate<br><em>Sabotage</em></h1><p class="intro-description">Eight weeks into the AI rollout.<br>Six teams. Reassuring updates.<br>So why is nothing moving?</p><p class="intro-goal">Walk the office. Look behind the promises.<br>Make decisions that change the work.</p><button class="primary" id="enter">Step inside</button><div class="intro-meta"><span>12–18 min</span><span>6 human stories</span><span>Learn by doing</span></div><a class="classic-link" href="classic.html">Prefer the conversation edition?</a></div><div class="intro-corner">HALDEN WORKS <span>EST. 1924</span></div></section>
+<header id="hud"><div class="brand"><b>H</b><span>HALDEN<br><small>WORKS</small></span></div><div class="hud-stats"><div class="stat"><label>Useful work</label><strong id="progress-value">0<span>%</span></strong><div class="meter"><i id="progress-meter"></i></div></div><div class="stat"><label>Team trust</label><strong id="trust-value">70<span>%</span></strong><div class="meter"><i id="trust-meter"></i></div></div><div class="stat rooms"><label>Offices visited</label><strong id="rooms-value">0<span>/ 6</span></strong></div></div><nav class="hud-actions" aria-label="Game tools"><button id="sound-toggle" aria-pressed="false" title="Enable office sound">Sound off</button><button id="settings-toggle" title="Controls and accessibility">Controls</button><button id="map-toggle" aria-expanded="false">Floor plan</button></nav></header>
+<aside id="objective" class="hidden"><p class="eyebrow" id="objective-kicker">Your assignment</p><h2 id="objective-title">Find the work behind the update.</h2><p id="objective-detail">Explore any office. Get close to a person or a glowing document.</p></aside>
+<div id="reticle" class="hidden" aria-hidden="true"></div>
+<button id="interact" class="hidden"><span class="key">E</span><span><strong class="prompt-title"></strong><small class="prompt-detail"></small></span></button>
+<div id="controls" class="hidden"><span><kbd>W A S D</kbd> walk</span><span>Drag to look</span><span><kbd>E</kbd> interact</span><span><kbd>M</kbd> floor plan</span></div>
+<div id="tour-label" class="hidden">Walking to your destination <button id="stop-walk">Stop</button></div>
+<aside id="map-panel" class="hidden" aria-label="Office floor plan"><div class="map-header"><div><p class="eyebrow">Choose where to go</p><h2>The office floor</h2></div><button id="close-map" aria-label="Close floor plan">×</button></div><p class="map-note">Walk freely, or choose a room and we’ll walk you there.</p><div id="map-grid" class="map-grid"></div><button class="boardroom-link" id="boardroom-route">Walk to the boardroom</button><p id="boardroom-note">Your final briefing opens after all six conversations.</p></aside>
+<section id="dialog" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-backdrop"></div><div class="dialog-shell" tabindex="-1"></div></section>
+<div id="toast" role="status" aria-live="polite" class="hidden"></div><div id="fade" aria-hidden="true"></div>
+<div id="joystick" class="hidden" aria-label="Touch movement control"><div class="stick"></div></div><div id="look-pad" class="hidden" aria-label="Drag to look"></div><div class="touch-help hidden">Left thumb to walk · drag the scene to look</div>
+<div id="announcer" class="sr-only" aria-live="polite"></div>
+<audio id="ambience" src="assets/ambience.mp3" preload="none" loop></audio>
+<noscript><p>This game needs JavaScript. Enable it to enter the office.</p></noscript>
+</body></html>

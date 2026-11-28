@@ -1,0 +1,18 @@
+# Local editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local dependencies, logs, and test output
+node_modules/
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# Credentials and host-specific configuration
+.env
+.env.*
+!.env.example
+.openai/
