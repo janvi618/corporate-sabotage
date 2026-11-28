@@ -6,20 +6,47 @@ A walkable workplace learning game. Eight weeks into an AI rollout, six teams re
 
 The game is a fictional simulation. Characters, situations, and scores illustrate possible consequences; they do not diagnose colleagues, establish sabotage, or predict real workplace outcomes.
 
-## Play
+## ▶ Play now
 
-Open the published GitHub Pages site to enter the 3D office. A visit takes approximately 12–18 minutes. The **conversation edition** is also available through the welcome screen or at `classic.html`.
+**[Play Corporate Sabotage](https://janvi618.github.io/corporate-sabotage/)** — opens in any modern browser. No download, account, or install.
 
-- Explore six offices in any order, or use the floor plan to walk to one automatically.
-- Investigate two of three available sources before choosing an explanation and an intervention.
-- Encounter changing facts: each new visit includes three obstructive patterns and three genuine constraints behind similar updates.
-- See the consequences in the room, useful-work score, and team-trust score.
-- Finish with three targeted situations that test whether the lesson transfers.
-- Download your field notes and revisit completed offices.
+(If the link shows a 404, the website hasn't been switched on yet. See [Put the game online](#put-the-game-online) — it takes about two minutes.)
 
-The game runs entirely in the browser. **No backend, API keys, account, package installation, or build step is required.** Its scripts, fonts, images, audio, and Three.js dependency are included here.
+**What to expect:** about 12–18 minutes. You walk a 3D office, visit six teams in any order, check two pieces of evidence per team, then decide what's really going on and what would help. Your choices change the scores and the room around you. A final briefing tests whether the lesson stuck, and you can download your notes.
 
-A recent desktop or mobile browser is recommended. The office uses WebGL 2 when available and a software graphics fallback when acceleration is unavailable. Compatibility mode keeps the office walkable with simpler lighting. The conversation edition provides another way to play.
+**Prefer not to walk around in 3D?** Choose *"Prefer the conversation edition?"* on the welcome screen for the same game as a simple point-and-click conversation.
+
+**Quick controls:** walk with **W A S D** or the arrow keys, drag to look around, press **E** to talk to someone, press **M** for a floor plan that can walk you to any office automatically. On a phone or tablet, use the on-screen thumbstick and tap the prompts.
+
+The game is a fictional simulation. Characters, situations, and scores illustrate possible consequences; they do not diagnose colleagues, establish sabotage, or predict real workplace outcomes.
+
+## Put the game online
+
+You only do this once. GitHub hosts the game for free as a website ("GitHub Pages").
+
+1. On the repository page on GitHub, click **Settings** (top bar), then **Pages** (left menu).
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+3. Under **Branch**, choose **main**, and for the folder choose **/docs** (choosing **/ (root)** also works). Click **Save**.
+4. Wait a minute or two, then refresh the page. GitHub shows your link at the top, normally `https://<your-username>.github.io/corporate-sabotage/`.
+
+Share that link with anyone you want to play. Every change you push to `main` updates the site automatically.
+
+## Play on your own computer (optional)
+
+Only needed if you want to try changes before publishing. With Python 3 installed, run this from the repository folder:
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Then open [http://localhost:8000/](http://localhost:8000/). (Double-clicking `index.html` won't work: browsers block the 3D office's scripts when a page is opened straight from disk.)
+
+## More about the game
+
+- Each new visit shuffles the facts: three teams show obstructive patterns and three face genuine constraints behind similar updates, so replays differ.
+- You investigate two of three available sources per office before choosing an explanation and an intervention.
+- The game runs entirely in the browser. Its scripts, fonts, images, audio, and Three.js 3D library are all included; nothing else is downloaded.
+- A recent desktop or mobile browser is recommended. The office uses WebGL 2 when available and a software graphics fallback otherwise. If neither is available, the game switches to compatibility mode on its own, which keeps the office walkable with simpler lighting.
 
 ## Controls
 
@@ -40,31 +67,9 @@ Progress and preferences are stored locally in the current browser using `localS
 
 GitHub Pages hosting is public: visitors can access the game and its published assets. Local browser progress is not part of the published repository.
 
-## Publish with GitHub Pages
-
-1. Create a repository named `corporate-sabotage` and put this folder's contents on its `main` branch.
-2. Open the repository's **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select **main** and the **/docs** folder, then save.
-5. Wait for the Pages deployment to finish and open the website link shown in those settings.
-
-`docs/index.html` is the game entry point. `docs/.nojekyll` allows the static files to be served directly. No custom workflow or generated build is needed. Asset URLs and module imports are relative, so a project-site prefix such as `/repository-name/` works without changing the code. A GitHub repository may be public or private depending on the account's Pages support; the standard published Pages site is public.
-
-See GitHub's [publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) for the current setup options.
-
-## Preview locally
-
-From the repository root, start a static server with Python 3:
-
-```bash
-python3 -m http.server 8000 --directory docs
-```
-
-Open [http://localhost:8000/](http://localhost:8000/). Use a web server rather than opening `index.html` directly, because the office loads JavaScript modules.
-
 ## Run the checks
 
-Tests use Node.js built-ins and need no dependencies. The suite was verified with Node.js 24.22.3; use Node.js 24 or later for the mixed browser ESM/CommonJS source files.
+Tests use Node.js built-ins and need no dependencies. The suite was verified with Node.js 22 and 24; use Node.js 22 or later for the mixed browser ESM/CommonJS source files.
 
 ```bash
 node --test tests/office.test.cjs tests/navigation.test.mjs tests/pages.test.mjs
@@ -77,6 +82,7 @@ The checks cover 46,080 combinations of scenario variants and room orders, saved
 
 | Path | Purpose |
 | --- | --- |
+| `index.html` | Forwards visitors to `docs/`, so either Pages folder setting works |
 | `docs/index.html` | Walkable office entry point |
 | `docs/office*.js` | Office scene, people, interaction, navigation, rendering, and session state |
 | `docs/cases.js` | Six scenarios, each with two evidence variants |
