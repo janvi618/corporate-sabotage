@@ -10,7 +10,7 @@ window.GAME_CASES = [
     "pattern": "The moving date",
     "opening": "“We’re still settling into our anchor days. The first session is close.”",
     "mission": "Hold one in-person working session on real work.",
-    "takeaway": "When an anchor day keeps moving, find out why. Then ask for one session with a host, a time and a room that everyone can use.",
+    "takeaway": "When an anchor day keeps moving, find out what it is waiting for. Then deal with that, whether it is a document nobody finishes or a room that isn’t free yet.",
     "transferQuestion": "A laboratory team has postponed its first in-person design review twice. What would best tell you how to get it held?",
     "transferOptions": [
       {"label": "Whether the team sounds positive about the office in the next survey.", "correct": false, "why": "A good mood in a survey tells you nothing about what the review needs, what is ready, or whether there is a room and a time."},
@@ -20,50 +20,56 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "Systems has sent three upbeat updates and its badge numbers are healthy, yet the team has not held one working session in person. The first session was set for a Wednesday, when the project room is booked, and it has moved twice since. Yuki is drafting a hybrid working charter, and the quarterly release review, the team’s most shared task, still runs in a chat thread.",
-        "opening": "“We’re still transitioning. We should settle into our anchor day shortly.”",
-        "firstLine": "“Come in. We’re close to settling our anchor day. Another week or so.”",
-        "takeaway": "When an anchor day keeps moving and nobody can say what is in the way, ask for one real session with a named host and a fixed date.",
+        "brief": "Systems has sent three upbeat updates and its badge numbers are healthy, yet the team has not held one working session in person. The team booked the project room for itself every Wednesday, and the first session has moved twice since. Each move was put down to the hybrid working charter Yuki is drafting, which is now on its sixth draft. The quarterly release review, the team’s most shared task, still runs in a chat thread.",
+        "opening": "“We’re still transitioning. Once the charter is agreed, the anchor day will settle quickly.”",
+        "firstLine": "“Come in. The charter is nearly done, and the anchor day follows straight after.”",
+        "takeaway": "When a date keeps moving because of a document that is never finished, stop work on the document. Put the real work in the room and learn from doing it.",
         "noteTitle": "The moving date",
+        "unlockLine": "“All right, the charter can wait. The release review goes in the project room on Wednesday, and the lead is hosting.”",
+        "mixedLine": "“That helps a bit. I’ll be honest, the charter is still standing in front of the first session.”",
+        "weakLine": "“I’ll send a fuller update. The session still doesn’t have a date that sticks.”",
         "evidence": [
-          {"id": "work", "label": "Open the team calendar", "icon": "file", "title": "The team calendar", "text": "The shared folder holds the charter draft and a seating plan. The release review sits in a chat thread with forty unread messages. No in-person session is booked on the calendar, and the charter does not say who would host one."},
-          {"id": "timeline", "label": "Read the anchor-day log", "icon": "clock", "title": "Anchor-day log, last three weeks", "text": "The first session was set for Wednesday the 4th, then Wednesday the 11th, then ‘after quarter close’. The project room stayed booked every Wednesday and sat empty. Each update says ‘transitioning’. None names a session or an obstacle."},
-          {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki says: ‘I assumed each sub-team lead would pick what we do. They thought I’d announce it. The room is free on Wednesday, but we never agreed what we would actually work on together.’"}
+          {"id": "work", "label": "Open the team calendar", "icon": "file", "title": "The team calendar", "text": "The project room is booked for Systems every Wednesday and has sat empty each week. The shared folder holds the sixth draft of the charter, which now has a new section on meeting etiquette. The release review sits in a chat thread with forty unread messages. No session is on the calendar, and the charter does not say who would host one."},
+          {"id": "timeline", "label": "Read the anchor-day log", "icon": "clock", "title": "Anchor-day log, last three weeks", "text": "The first session was set for Wednesday the 4th and moved ‘until the charter is agreed’. It was reset for the 11th and moved ‘while the charter gets one more round of comments’. It now says ‘after quarter close’. Every draft has drawn new comments, and every round of comments has pushed the session back."},
+          {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki says: ‘I wanted the charter settled so the first session would be done properly. Each time we set a date, someone sends new comments and we move it. I assumed a sub-team lead would host. They assumed the charter would say who. Honestly, the release review could go in that room tomorrow.’"}
         ],
         "diagnoses": [
-          {"id": "room", "label": "The team has no space to meet in person.", "correct": false, "why": "The project room is booked every Wednesday and nobody uses it. The room is there. What is missing is an agreed session."},
-          {"id": "unowned", "label": "The anchor day has no concrete session or owner.", "correct": true, "why": "There is a room and a day, but nobody owns a named session on real work. That is the slow walk, whatever lies behind it."},
-          {"id": "intent", "label": "Yuki has decided to resist the office policy.", "correct": false, "why": "The evidence shows a commitment that nobody owns. It does not show that Yuki wants the policy to fail."}
+          {"id": "room", "label": "The team has no space to meet in person.", "correct": false, "why": "The brief says the team booked the project room for every Wednesday. The room is there and unused. What is missing is a session that doesn’t wait on the charter."},
+          {"id": "unowned", "label": "The session waits on the charter, and nobody owns it.", "correct": true, "why": "The brief says each move was put down to the charter, now on its sixth draft. While the session hangs on that document, nobody hosts it and the date keeps sliding."},
+          {"id": "intent", "label": "Yuki has decided to resist the office policy.", "correct": false, "why": "The moves follow a charter that keeps drawing comments. That shows a stuck process. It does not show that Yuki wants the policy to fail."}
         ],
         "actions": [
-          {"id": "extend", "label": "Give the team another month to transition.", "detail": "Keep the charter open and ask for a fuller status update.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "A longer charter, the same empty room", "outcome": "Yuki welcomes the extra time and adds a section to the charter. The sub-team leads still don’t know who is hosting the first session. You kept goodwill, but the session still has no owner.", "lesson": "More time helps only once the session and its host are clear."},
-          {"id": "escalate", "label": "Put Systems’ anchor-day record on the executive dashboard.", "detail": "Ask Yuki to explain the slippage at the next leadership meeting.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "More scrutiny, more reporting", "outcome": "A color-coded attendance slide appears within a day. Yuki weighs every word of her updates. The release review is still running in a chat thread, and your next conversation with her is more guarded.", "lesson": "Watching a status line more closely does not give anyone ownership of the work behind it."},
-          {"id": "small", "label": "Agree one session, one host, and Wednesday.", "detail": "Use the booked Wednesday room to run this quarter’s release review in person.", "effects": {"progress": 15, "trust": 5}, "quality": "strong", "title": "The first session actually happens", "outcome": "Yuki and a sub-team lead agree to run the release review in the Wednesday room. The lead hosts, and Yuki takes the charter off the agenda. By the afternoon five people have settled two release conflicts that had sat in chat for two weeks.", "lesson": "Swap an open-ended transition for the smallest useful session, with someone named to host it."},
-          {"id": "takeover", "label": "Have your own team host the first session.", "detail": "Show Systems what a good anchor day looks like, then hand it back.", "effects": {"progress": 7, "trust": -2}, "quality": "mixed", "title": "A good demonstration, borrowed ownership", "outcome": "Your facilitator runs a lively session in the Systems room. It shows the format works, but the team treats it as your event. Next Wednesday has no host unless you hand the job back to someone by name.", "lesson": "Running a session for a team can prove the format works. The team still needs its own host for the next one."}
+          {"id": "extend", "label": "Give the charter one more month.", "detail": "Let Yuki finish the charter properly, then book the first session.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "A seventh draft, the same empty room", "outcome": "Yuki is relieved and sends the charter out for comments again. A seventh draft comes back with new questions. The project room sits empty for four more Wednesdays, and the release review is still in chat.", "lesson": "Giving more time to the document that holds up the work only makes the wait longer."},
+          {"id": "escalate", "label": "Put Systems’ anchor-day record on the executive dashboard.", "detail": "Ask Yuki to explain the moved dates at the next leadership meeting.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "More scrutiny, more reporting", "outcome": "A color-coded attendance slide appears within a day. Yuki weighs every word of her updates and adds a section to the charter to answer the dashboard. The release review is still in a chat thread, and your next conversation with her is more guarded.", "lesson": "Watching a status line more closely doesn’t remove whatever keeps moving the date."},
+          {"id": "small", "label": "Stop work on the charter for this quarter.", "detail": "Tell the team it is shelved, and put the release review in the Wednesday room as ordinary work.", "effects": {"progress": 15, "trust": 5}, "quality": "strong", "title": "The charter goes on the shelf", "outcome": "Yuki tells the team the charter is on hold. With nothing left to wait for, a sub-team lead offers to host the release review in the Wednesday room. Five people settle two release conflicts that had sat in chat for two weeks. Nobody asks for the charter back.", "lesson": "If a document keeps holding up the work it was meant to support, stop writing it and do the work."},
+          {"id": "takeover", "label": "Book one session next Wednesday with a named host.", "detail": "Ask a sub-team lead to host a one-hour trial of the release review in the project room.", "effects": {"progress": 7, "trust": -2}, "quality": "mixed", "title": "A host is named, and the date moves again", "outcome": "A sub-team lead agrees to host. On Monday new comments arrive on the charter, and Yuki moves the session ‘so we start on the agreed rules’. The host feels caught in the middle. The trial was a sensible idea, but it still hung on the charter, and nobody had stopped that.", "lesson": "A small session with a host only helps once you deal with whatever keeps moving its date."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "The first anchor-day session has slipped twice since the third-floor refit closed the team’s project room. The only room on offer is at 8:00, and Yuki keeps asking for Thursday from 10:00 instead. The sponsor is asking whether Systems is taking the policy seriously.",
-        "opening": "“Our first session slipped again. We’re on it, and it should happen soon.”",
-        "firstLine": "“Come in. The session moved again, but we’re close. I’m still chasing a room.”",
-        "takeaway": "When someone keeps asking for the same specific thing, check it. If the need is real, one room booking can be the whole fix.",
+        "brief": "The first anchor-day session has slipped twice since the third-floor refit closed the team’s project room. Facilities can only offer a room at 8:00, which two colleagues can’t reach because of school drop-offs. The refit ends next Friday, and the project room is back the Wednesday after. The release review isn’t due until the end of the month. The sponsor is asking whether Systems is taking the policy seriously.",
+        "opening": "“Our first session slipped again. We’ll be settled soon, I promise.”",
+        "firstLine": "“Come in. The session moved again, but it’s close. We’re still sorting out a room.”",
+        "takeaway": "If a blocker clears by itself soon and waiting costs little, set the date for when it clears and tell people why. A poor substitute forced in now can cost more.",
         "noteTitle": "A real room problem",
+        "unlockLine": "“Good. The first Wednesday back in our own room, then. The agenda’s ready, and the sponsor knows why we’re waiting.”",
+        "mixedLine": "“Thanks for trying. We’re still not all five of us in a proper room.”",
+        "weakLine": "“Fine, I’ll make it happen. Two of us won’t be there, though.”",
         "evidence": [
-          {"id": "work", "label": "Open the team calendar", "icon": "file", "title": "The team calendar", "text": "A named sub-team lead has written the agenda for an in-person release review and confirmed four of five attendees. It needs one two-hour slot in a room for six. A calendar note says the project room was reassigned during the third-floor refit."},
-          {"id": "timeline", "label": "Read the anchor-day log", "icon": "clock", "title": "Anchor-day log, last three weeks", "text": "The session moved when the refit closed the third floor. Facilities offered one room at 8:00, which two colleagues with school drop-offs cannot reach in time. The lead then asked Facilities for a room on Thursday from 10:00 to 12:00."},
-          {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki shows the agenda: ‘We can do this in two hours. I need a room for six on Thursday from ten, so everyone can be there. I asked for that slot in my last two updates.’"}
+          {"id": "work", "label": "Open the team calendar", "icon": "file", "title": "The team calendar", "text": "A sub-team lead has written the agenda for an in-person release review and confirmed four of five attendees. It needs two hours in a room for six, with a screen. A note from Facilities says the project room returns to Systems the Wednesday after the refit ends."},
+          {"id": "timeline", "label": "Read the anchor-day log", "icon": "clock", "title": "Anchor-day log, last three weeks", "text": "The session moved when the refit closed the third floor. Facilities offered one room at 8:00, and the two colleagues with school drop-offs could not get there in time. Every other room for six is held for refit meetings until the work finishes. The release review is due about a week after the project room comes back."},
+          {"id": "conversation", "label": "Talk privately with Yuki", "icon": "chat", "title": "Yuki, in private", "text": "Yuki shows the agenda: ‘We’re ready. We just need our own room back, and that’s the week after next. I didn’t want to tell the sponsor we’d wait. It sounds like stalling.’"}
         ],
         "diagnoses": [
-          {"id": "capacity", "label": "A defined session has lost a workable room and time.", "correct": true, "why": "There is an agenda, a host and a repeated request for one slot. The 8:00 room is the only one offered, and it doesn’t work for everyone."},
-          {"id": "unowned", "label": "Nobody has taken responsibility for the session.", "correct": false, "why": "A lead is named, the agenda is written and most attendees have confirmed. Somebody already owns this session."},
-          {"id": "pressure", "label": "The team needs a firmer attendance requirement.", "correct": false, "why": "A stricter rule does not find a room or change anyone’s morning. The problem is the room and the hour."}
+          {"id": "capacity", "label": "A ready session has lost its room for a few weeks.", "correct": true, "why": "The brief says the only room offered is at 8:00, which two people can’t reach, and that the project room is back the Wednesday after next. The session only needs its room, and the room is coming back in time."},
+          {"id": "unowned", "label": "Nobody has taken responsibility for the session.", "correct": false, "why": "Yuki keeps chasing a workable room, which is what an owner does. The team calendar also shows a named host and a written agenda."},
+          {"id": "pressure", "label": "The team needs a firmer attendance requirement.", "correct": false, "why": "A stricter rule doesn’t free a room or change anyone’s school run. The problem is the room and the hour, and it ends with the refit."}
         ],
         "actions": [
-          {"id": "protect", "label": "Secure the Thursday room from ten.", "detail": "Arrange the booking and keep the existing agenda and host.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "A room turns into a result", "outcome": "With the Thursday room confirmed, all five attend, including two who couldn’t make 8:00. The release review settles three open conflicts by noon. The team sees that naming a specific obstacle brings help, so they will raise the next one sooner.", "lesson": "When the obstacle is real and small, remove it instead of pushing the person harder."},
-          {"id": "recommit", "label": "Ask Yuki to commit to the 8:00 booking.", "detail": "Make the session non-negotiable without changing the slot.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "A session missing two people", "outcome": "Yuki agrees in public. Two colleagues who can’t get in by 8:00 dial in from home, and the room’s screen drops them twice. A session happened on paper, and people are now less willing to mention family commitments.", "lesson": "Forcing a commitment can hide a real problem without solving it."},
-          {"id": "pause", "label": "Suspend anchor days until the refit ends.", "detail": "Remove the immediate pressure and revisit in six weeks.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "Relief, and a session left unheld", "outcome": "The team appreciates the breathing space. A ready agenda now waits six weeks, when one two-hour booking would have let it go ahead. The pause is kind, but it is far bigger than the problem.", "lesson": "Match the size of your response to the obstacle you actually found."},
-          {"id": "handoff", "label": "Move the session to the Annex across the yard.", "detail": "Use the larger building’s rooms while the third floor is closed.", "effects": {"progress": 7, "trust": 0}, "quality": "mixed", "title": "A move that costs most of the morning", "outcome": "The Annex has space, but the walk, a borrowed screen and new badge requests for everyone eat the first hour, and the review finishes half done. It was also harder to arrange than the Thursday room Yuki asked for, and the team still has no regular room.", "lesson": "Moving the work can help, but count the extra arranging it creates before you choose it over the simple fix."}
+          {"id": "protect", "label": "Wait for the project room, and set the date now.", "detail": "Book the release review for the first Wednesday after the refit, and tell the sponsor why.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The session waits a week, on purpose", "outcome": "The booking goes in, and you send the sponsor two lines: the session is ready, and it runs the Wednesday after the refit, still in time for the review deadline. On the day all five attend and settle three release conflicts by noon. The team learns that a real obstacle gets a fair hearing here.", "lesson": "When the obstacle ends soon and waiting costs little, set the date and explain the wait."},
+          {"id": "recommit", "label": "Ask Yuki to commit to the 8:00 room this week.", "detail": "Make the session non-negotiable and keep the time as offered.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "A session missing two people", "outcome": "Yuki agrees in public. The two colleagues who can’t get in by 8:00 dial in from home, and the room’s screen drops them twice. A session happened on paper, and people are now less willing to mention family commitments.", "lesson": "Forcing a date onto a real obstacle hides the problem without solving it."},
+          {"id": "pause", "label": "Ask the sponsor to find Systems a better room this week.", "detail": "Have the sponsor’s office ask Facilities to free a room for six at ten.", "effects": {"progress": 3, "trust": 2}, "quality": "mixed", "title": "A request that comes back empty", "outcome": "The sponsor’s office writes to Facilities. Three days later Facilities replies that every room for six is held for refit meetings, and offers the 8:00 room again. Yuki appreciates the support, but the week has gone and nothing has changed.", "lesson": "Pressure from above can’t create a free room. Check what is actually available before you push."},
+          {"id": "handoff", "label": "Run a one-hour trial this Thursday with the lead hosting.", "detail": "Borrow the small second-floor meeting room and try the agenda with whoever can come.", "effects": {"progress": 7, "trust": 0}, "quality": "mixed", "title": "A cramped trial that tells you little", "outcome": "Four people squeeze into a room built for three, with no screen for the release list, and get through one item. It was a sensible idea, but the team already had a host and an agenda. The only missing piece was a room for six, and their own room is back in a week.", "lesson": "A small trial helps when you don’t yet know whether something works. Here the plan was ready and only the room was missing."}
         ]
       }
     ]
@@ -93,13 +99,16 @@ window.GAME_CASES = [
         "firstLine": "“We’re ready our end. Facilities still has to finish the part we’re waiting on.”",
         "takeaway": "Before you chase a dependency, check that it still exists. Then walk the handover with both teams and name who hosts the next one.",
         "noteTitle": "The handoff nobody owns",
+        "unlockLine": "“That’s a real handover done in the zone, and Thursday has a host.”",
+        "mixedLine": "“That may help. I still want both teams standing at the same handover.”",
+        "weakLine": "“Another round of messages. Nobody has actually walked the handover yet.”",
         "evidence": [
           {"id": "work", "label": "Inspect the engineering desk zone", "icon": "file", "title": "The engineering desk zone", "text": "The six-desk zone beside the plant floor is finished, and office engineers’ badges open the door. The current shift log and a handover checklist sit on the first desk. No engineer has booked a seat."},
           {"id": "timeline", "label": "Follow the Facilities ticket", "icon": "clock", "title": "The Facilities ticket", "text": "Facilities closed the desk request nine days ago, sent the floor plan and asked Operations to name a handover host. The next two Operations updates repeated ‘waiting for Facilities.’ No new fault, missing item or access problem was logged."},
           {"id": "conversation", "label": "Ask Dee about the handover", "icon": "chat", "title": "Dee, on the handover", "text": "Dee says: ‘I copied the blocker from an older note. I hadn’t seen that Facilities closed it. We never said which engineer would host the handover.’ She books a desk in the zone while you talk."}
         ],
         "diagnoses": [
-          {"id": "facilities", "label": "Facilities has not delivered the desk zone.", "correct": false, "why": "Facilities closed the request over a week ago and the zone is ready to use. The update is behind the real state of the work."},
+          {"id": "facilities", "label": "Facilities has not delivered the desk zone.", "correct": false, "why": "The brief says Facilities closed the request over a week ago. The update is behind the real state of the work."},
           {"id": "stale", "label": "An out-of-date blocker is hiding a handover nobody owns.", "correct": true, "why": "The space is ready, but nobody took on the next step. That can stall things without anyone shifting blame on purpose."},
           {"id": "etiquette", "label": "Operations needs a company-wide hybrid etiquette course first.", "correct": false, "why": "Nothing points to etiquette as the problem. The gap is a named host for a handover the space already supports."}
         ],
@@ -117,6 +126,9 @@ window.GAME_CASES = [
         "firstLine": "“We’re ready our end. Facilities says the zone is done. It isn’t done for us yet.”",
         "takeaway": "A space counts as delivered when it works at the hour the work happens. Test it then, with the people who use it.",
         "noteTitle": "A real access gap",
+        "unlockLine": "“Sam got in at 5:30. Thursday’s handover is at the desks.”",
+        "mixedLine": "“That helps a bit. The door still won’t open for us at six.”",
+        "weakLine": "“We’ll keep trying, but our badges still don’t work before the building opens.”",
         "evidence": [
           {"id": "work", "label": "Inspect the engineering desk zone", "icon": "file", "title": "The engineering desk zone", "text": "Office engineers can badge into the zone from 7:30. The shift change happens at 6:00, and the door rejects their badges before the building opens. An Operations engineer saved the denied-entry log from Tuesday at 5:50."},
           {"id": "timeline", "label": "Follow the Facilities ticket", "icon": "clock", "title": "The Facilities ticket", "text": "Facilities closed the desk ticket once the zone opened in office hours. Operations raised an early-access request the same day and attached the denied log. Nobody in Facilities or Security has picked up that request."},
@@ -146,7 +158,7 @@ window.GAME_CASES = [
     "pattern": "The review that never ends",
     "opening": "“Before we approve this pattern, I’d like to be sure we’ve got it right.”",
     "mission": "Settle one team’s working pattern responsibly.",
-    "takeaway": "A useful review says what the worry is, what would settle it, and who can sign it off. Check the worry before deciding the process is the problem.",
+    "takeaway": "A useful review says what the worry is and who can sign it off. Check the worry before deciding the process is the problem.",
     "transferQuestion": "A warehouse team’s request for staggered start times has waited five weeks for sign-off. Which question best separates necessary review from an endless one?",
     "transferOptions": [
       {"label": "What specific concern is still open, what would settle it, and who can sign it off?", "correct": true, "why": "Once a review knows when it is finished, it can protect the organization and still reach a decision."},
@@ -159,22 +171,25 @@ window.GAME_CASES = [
         "brief": "A Finance analyst team wants to move its office days to Tuesday through Thursday. The request has passed two reviews. Martin now wants a third: a divisional panel to check it for ‘consistency’.",
         "opening": "“Before we approve this pattern, I’d like one more review for consistency.”",
         "firstLine": "“Before you take that through, I want one more look for consistency.”",
-        "takeaway": "If every finished check leads to a new one, ask what worry is still open and who can sign it off. Then let that person decide.",
+        "takeaway": "When every finished review leads to another, ask two questions: what worry is still open, and who is able to sign it off?",
         "noteTitle": "The review that never ends",
+        "unlockLine": "“Good. It’s approved, and it’s clear who signed it. I can stop worrying about precedent.”",
+        "mixedLine": "“We’ve made headway. I still couldn’t tell you when this review is finished.”",
+        "weakLine": "“I found out from the new schedule. That isn’t how decisions should be made here.”",
         "evidence": [
           {"id": "work", "label": "Read the request file", "icon": "file", "title": "The request file", "text": "The request keeps three office days and full cover for month-end. The team manager and the HR policy reviewer both signed the agreed checklist. The new request asks for ‘cross-divisional consistency’ but names no new concern, no evidence needed and no end point."},
           {"id": "timeline", "label": "Trace the sign-offs", "icon": "clock", "title": "Sign-off history", "text": "After the HR check closed, a cover schedule check was added. After that closed, a divisional panel was proposed. No document says who can finally approve this one team’s pattern."},
-          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m comfortable with the checks. I’m less comfortable being the one who sets a precedent. Perhaps the divisional panel should be comfortable too.’ He cannot name an open concern."}
+          {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘The checks are fine. What worries me is setting a precedent for the whole division. I’d feel better if a divisional panel looked at it too.’ Asked what the panel should check, he can’t name an open concern."}
         ],
         "diagnoses": [
           {"id": "breach", "label": "The pattern breaks the three-day policy.", "correct": false, "why": "The team still comes in three days a week, and two reviews have passed it. Nothing here breaks the policy."},
           {"id": "closure", "label": "Nobody is authorized to close the review.", "correct": true, "why": "Each finished check turns into a new one, and nobody is named to say it is done. That is the process problem you can actually see."},
-          {"id": "remove", "label": "Working-pattern requests need no review at all.", "correct": false, "why": "The earlier reviews did real work on cover and policy. The review needs an end point. It doesn’t need scrapping."}
+          {"id": "remove", "label": "Working-pattern requests need no review at all.", "correct": false, "why": "The brief says the request passed two reviews, and those did real work. The review needs an end point. It doesn’t need scrapping."}
         ],
         "actions": [
           {"id": "committee", "label": "Convene the divisional panel to settle it.", "detail": "Add HR, Facilities, and the sponsor to a new review meeting.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "Wider agreement, still no decider", "outcome": "The panel asks sensible questions and books a follow-up. Nobody agreed what would end the review or who decides, so the panel becomes one more stage to get through.", "lesson": "More reviewers do not give you someone who can decide."},
           {"id": "bypass", "label": "Let the team switch days without another approval.", "detail": "Treat the two completed reviews as enough and tell Martin afterward.", "effects": {"progress": 3, "trust": -8}, "quality": "weak", "title": "A new schedule, a damaged agreement", "outcome": "The team moves to Tuesday through Thursday, and Martin finds out from the new schedule. Your next conversation is about trust and who decides, instead of how the team is working. Naming one approver would have avoided the clash.", "lesson": "When nobody knows who can approve, settle that openly. A surprise workaround costs more trust than it saves time."},
-          {"id": "close", "label": "Name any remaining concern and the final approver.", "detail": "Use the two completed reviews to agree a clear yes or no for this one team.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "A review with an end", "outcome": "Martin confirms there is no new concern. The division head accepts the signed checklist and approves this team’s pattern only. A request from another team will get its own review, and this one can close.", "lesson": "Ask what worry is left and who can sign it off. Then let that person decide."},
+          {"id": "close", "label": "Name any remaining concern and the final approver.", "detail": "Use the two completed reviews to agree a clear yes or no for this one team.", "effects": {"progress": 15, "trust": 4}, "quality": "strong", "title": "A review with an end", "outcome": "Martin confirms there is no new concern. The division head accepts the signed checklist and approves this team’s pattern only. A request from another team will get its own review, and this one can close.", "lesson": "Once the checks are done, name the one person who can say yes or no, and let them decide."},
           {"id": "deadline", "label": "Give the panel a deadline.", "detail": "Ask the panel to return every comment by Friday.", "effects": {"progress": 6, "trust": 0}, "quality": "mixed", "title": "Faster comments, no rule for finishing", "outcome": "Comments arrive sooner. Then a new question opens another round, because nobody agreed what evidence would be enough. The deadline cut the waiting but did not stop the review reopening.", "lesson": "A deadline speeds things up only when someone can actually make the decision."}
         ]
       },
@@ -185,8 +200,11 @@ window.GAME_CASES = [
         "firstLine": "“Before you take that through, one thing on the latest file needs fixing.”",
         "takeaway": "When a reviewer names one specific worry and a clear fix, deal with that worry and approve the rest.",
         "noteTitle": "A genuine privacy risk",
+        "unlockLine": "“The notes are off the form, so I’ve signed it. HR will look after the two adjustments.”",
+        "mixedLine": "“The private details are safe. I’d still rather the team weren’t kept waiting.”",
+        "weakLine": "“Pushing it through from above doesn’t make those notes any less private.”",
         "evidence": [
-          {"id": "work", "label": "Read the request file", "icon": "file", "title": "The request file", "text": "The revised spreadsheet lists each analyst’s reason for their chosen days, including two health-related adjustments. A team approval form is the wrong place for that information. Martin has hidden the column and drafted an approval of the team pattern without it."},
+          {"id": "work", "label": "Read the request file", "icon": "file", "title": "The request file", "text": "The revised spreadsheet lists each analyst’s reason for their chosen days, including two health-related adjustments. The form goes to the division’s scheduling team, eleven people in all. HR policy says health adjustments are recorded only in HR’s confidential system. Martin has hidden the column and drafted an approval of the team pattern without it."},
           {"id": "timeline", "label": "Trace the sign-offs", "icon": "clock", "title": "Sign-off history", "text": "The original review approved a team-level pattern. Yesterday the manager resubmitted it with individual notes attached. Martin replied the same day: remove the personal notes, send adjustments through HR’s confidential route, and he will approve the team pattern."},
           {"id": "conversation", "label": "Speak with Martin", "icon": "chat", "title": "Martin, in the review room", "text": "Martin says: ‘I’m not asking for a panel. I’ll approve the team pattern today, and HR can agree the two individual adjustments privately. I just need the personal notes off the form first.’"}
         ],
@@ -214,7 +232,7 @@ window.GAME_CASES = [
     "pattern": "Knowledge in one head",
     "opening": "“Which sessions need people in the room is a judgment call. We’re handling it.”",
     "mission": "Make one week’s in-person plan something others can repeat.",
-    "takeaway": "Judgment becomes something the team owns when others can apply the rules and see where they stop working.",
+    "takeaway": "A team owns a judgment call once someone else is able and allowed to make it, and knows where the usual rules stop working.",
     "transferQuestion": "Only the head of quality decides which inspections need a second person on site. What should the learning aim be?",
     "transferOptions": [
       {"label": "Have a deputy make next week’s call and explain when the usual criteria don’t apply.", "correct": true, "why": "Making the call and knowing its limits passes on the skill itself. A document on its own would not."},
@@ -224,50 +242,56 @@ window.GAME_CASES = [
     "variants": [
       {
         "kind": "pattern",
-        "brief": "Tomasz picks each Monday’s in-person sessions for Supply Planning. During his last two absences no list went out, and the office days had nothing planned together. A senior planner already runs half of those sessions.",
-        "opening": "“Which sessions need people in the room is a judgment call. I have it covered.”",
-        "firstLine": "“Deciding which sessions need people together takes judgment. I have it covered, but ask me whatever you need.”",
-        "takeaway": "If only one person can make a call, have someone else make it while they coach. Then check she can repeat it and knows when to ask.",
+        "brief": "Tomasz picks each Monday’s in-person sessions for Supply Planning. During his last two absences no list went out, and the team’s office days had nothing planned together. A senior planner already runs half of those sessions. The team’s role descriptions, set by the planning director, name Tomasz as the only person who can issue the list.",
+        "opening": "“Which sessions need people in the room is a judgment call. It’s my call, and I have it covered.”",
+        "firstLine": "“Deciding which sessions need people together takes judgment. That’s my job here, and I have it covered.”",
+        "takeaway": "When a written rule says only one person may make a call, coaching someone else won’t stick until whoever owns the rule changes it. Go to them first, then teach.",
         "noteTitle": "Knowledge in one head",
+        "unlockLine": "“If the director wants her issuing the list, fine. I’ll take her through my notes this week.”",
+        "mixedLine": "“That’s fine as far as it goes. The list still has my name on it, and when I’m away it won’t go out.”",
+        "weakLine": "“That went about as I expected. The list was never hers to send.”",
         "evidence": [
-          {"id": "work", "label": "Inspect the planning criteria", "icon": "file", "title": "The planning criteria", "text": "The team sees a weekly list of in-person sessions. The reasons behind it sit in Tomasz’s private notes: which forecasts need a whiteboard, which suppliers join, which reviews work remotely. The senior planner has asked to see them twice."},
-          {"id": "timeline", "label": "Check the cover record", "icon": "clock", "title": "Cover record, last two months", "text": "During Tomasz’s last two absences, no list was issued and the team came in with nothing scheduled together. A planned walkthrough of his criteria turned into a review of last quarter’s results. No colleague has drafted a week’s plan with him."},
-          {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "Tomasz and the senior planner", "text": "Tomasz says: ‘They could pick up the obvious ones. It’s quicker if I just decide.’ The senior planner says she already runs half these sessions but has never seen how the list is chosen."}
+          {"id": "work", "label": "Inspect the planning criteria", "icon": "file", "title": "The planning criteria", "text": "The team sees a weekly list of in-person sessions. The reasons behind it sit in Tomasz’s private notes: which forecasts need a whiteboard, which suppliers join, which reviews work fine remotely. The role descriptions, signed by the planning director three years ago, say the list is ‘issued by the Supply Planning Lead only’. The senior planner has asked to see the notes twice."},
+          {"id": "timeline", "label": "Check the cover record", "icon": "clock", "title": "Cover record, last two months", "text": "During Tomasz’s last two absences no list went out. Both times the senior planner offered to draft one, and both times she was told the role description reserves the list for him. A planned walkthrough of his criteria turned into a review of last quarter’s results."},
+          {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "Tomasz and the senior planner", "text": "Tomasz says: ‘It’s quicker if I just decide. And the role description says it’s mine.’ The senior planner says: ‘I already run half these sessions and I’d learn the rest. But I’m not allowed to send the list, so there’s not much point unless the director changes that.’"}
         ],
         "diagnoses": [
-          {"id": "share", "label": "The team’s office days depend on one person’s unshared criteria.", "correct": true, "why": "His plan is useful, but nobody else has seen how it is made or tried making one. When he is away, the team cannot plan its own office days."},
-          {"id": "obsolete", "label": "The policy makes his judgment unnecessary: meet in person.", "correct": false, "why": "Some sessions really do work better remotely. His judgment has value. The job is to teach it."},
-          {"id": "unqualified", "label": "No colleague has the experience to make the call.", "correct": false, "why": "A senior planner who already runs half these sessions is right there. She lacks access and practice. Nothing shows she couldn’t do it."}
+          {"id": "share", "label": "Only Tomasz is able, and allowed, to plan the office days.", "correct": true, "why": "The brief says the role descriptions let only him issue the list, and nothing went out while he was away. Until that rule changes, the knowledge stays in one head even if someone else learns it."},
+          {"id": "obsolete", "label": "The policy makes his judgment unnecessary: meet in person.", "correct": false, "why": "Some sessions really do work better remotely. His judgment has value. The job is to get it into more than one head."},
+          {"id": "unqualified", "label": "No colleague has the experience to make the call.", "correct": false, "why": "The brief mentions a senior planner who already runs half these sessions. She lacks the notes and the permission. Nothing shows she couldn’t learn."}
         ],
         "actions": [
-          {"id": "presentation", "label": "Ask Tomasz to present his approach to the team.", "detail": "Have him talk through how he chooses the in-person sessions.", "effects": {"progress": 5, "trust": 2}, "quality": "mixed", "title": "Clearer reasoning, the same single decider", "outcome": "The team understands last month’s choices better. Next Monday’s list still waits for Tomasz, because nobody has drafted one or tried the criteria for themselves.", "lesson": "Hearing how someone decides does not mean you can make the decision yourself."},
-          {"id": "remove", "label": "Hand next week’s list to a colleague at once.", "detail": "Make independence the requirement and ask Tomasz to step back.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "Independence without the criteria", "outcome": "The planner guesses, books a supplier review in the office at an hour the supplier cannot join, and the session collapses. Tomasz sees it as proof that only he can decide. The test made the bottleneck worse.", "lesson": "Share the method and let someone practice it before you test whether they can work alone."},
-          {"id": "copy", "label": "Move Tomasz’s notes into the shared folder.", "detail": "Give the senior planner the same criteria he uses.", "effects": {"progress": 7, "trust": -1}, "quality": "mixed", "title": "The notes open, the judgment stays in his head", "outcome": "The planner can read the notes, which is progress. She still can’t tell which rules are firm and which depend on the week. She needs a coached week before her plan can be relied on.", "lesson": "Notes pass on information. Practice shows the judgment the notes leave out."},
-          {"id": "pair", "label": "Let the planner draft next week’s list with Tomasz coaching.", "detail": "Have him explain the exceptions, then let her reproduce last week’s plan.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "A second person can make the call", "outcome": "The planner drafts the list while Tomasz questions each choice. They write down two rules he had never said out loud, reproduce last week’s plan, and agree when she should ask him. The next office week has a second person who can decide.", "lesson": "Make the expert a coach, then check that someone else can repeat the call and knows when to ask."}
+          {"id": "presentation", "label": "Ask Tomasz to walk the team through his notes.", "detail": "Have him explain how he chose last month’s in-person sessions.", "effects": {"progress": 5, "trust": 2}, "quality": "mixed", "title": "Clearer reasoning, the same single decider", "outcome": "The team understands last month’s choices better. Next Monday’s list still waits for Tomasz, and when he is away it still can’t go out, because the role description gives the job to him alone.", "lesson": "Hearing how someone decides doesn’t mean you can make the decision, or that you’re allowed to."},
+          {"id": "remove", "label": "Hand next week’s list to the senior planner at once.", "detail": "Tell Tomasz to step back and let her send it.", "effects": {"progress": 2, "trust": -7}, "quality": "weak", "title": "A list sent without the reasons", "outcome": "The planner guesses at the criteria and books a supplier review in the office at an hour the supplier can’t join. Tomasz points out that the role description never allowed it, and the director asks why the rule was ignored. The bottleneck is now harder to shift.", "lesson": "Changing who decides without the method or the permission sets the new person up to fail."},
+          {"id": "copy", "label": "Have the senior planner draft next week’s list with Tomasz coaching.", "detail": "Let her reproduce last week’s plan while he explains the exceptions.", "effects": {"progress": 7, "trust": -1}, "quality": "mixed", "title": "She learns the call but can’t make it", "outcome": "The coached week goes well. She reproduces last week’s plan, and they write down two rules Tomasz had never said out loud. But the list still goes out under his name, and the next time he is away she still isn’t allowed to send it. Tomasz also feels the director’s rule was quietly worked around.", "lesson": "Teaching someone a call only helps if they are allowed to make it. Sort out the permission first, or the training sits unused."},
+          {"id": "pair", "label": "Ask the planning director to make the list a shared job.", "detail": "Propose that the senior planner can issue the list, with Tomasz coaching her for the first month.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The director changes the rule", "outcome": "The director agrees the old wording no longer fits and updates both role descriptions that afternoon. With the rule changed, Tomasz shares his notes and coaches the planner through a real week. When he is out the following month, she sends the list on time.", "lesson": "When a rule set above the room keeps a decision in one person’s hands, take it to whoever owns the rule."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Tomasz has been teaching a senior planner to set the weekly in-person plan. She now plans ordinary weeks with him, but he has not handed it over yet. Last week her plan put a supplier review at an hour the overseas supplier team couldn’t join. The sponsor worries Tomasz is guarding his territory.",
-        "opening": "“The handover is going well. There’s one kind of week we still need to get right.”",
-        "firstLine": "“Deciding which sessions need people together takes judgment. We’re sharing it, one step at a time.”",
-        "takeaway": "Hand over what someone can already do, and teach the one case that still trips them up. One failure is a reason to add a rule.",
+        "brief": "Tomasz has been teaching a senior planner to set the weekly in-person plan. She now plans ordinary weeks with him, but last week her plan put a supplier review at an hour the overseas supplier team couldn’t join. Tomasz starts four weeks of planned medical leave on Wednesday, and the next supplier week falls while he is away. The sponsor worries he is guarding his territory.",
+        "opening": "“The handover is going well. There’s one kind of week still to sort before I go on leave.”",
+        "firstLine": "“Deciding which sessions need people together takes judgment. We’re sharing it, and there’s one piece left before Wednesday.”",
+        "takeaway": "When a fixed date leaves no time to finish teaching, hand over what is ready and use a simple workaround for the rest. Agree when the workaround ends.",
         "noteTitle": "A known exception still being taught",
+        "unlockLine": "“Good. She takes the ordinary weeks, supplier reviews stay on video while I’m off, and we finish the rest when I’m back.”",
+        "mixedLine": "“That helps a little. I go on Wednesday, and I’m still not sure what happens to the plan while I’m away.”",
+        "weakLine": "“That leaves people with more than they’re ready for while I’m away.”",
         "evidence": [
-          {"id": "work", "label": "Inspect the planning criteria", "icon": "file", "title": "The planning criteria", "text": "The criteria and two worked weeks are in the shared folder. The senior planner reproduced a standard week. Her plan failed on a supplier-review week: the key people at the supplier are seven hours behind, so a 10:00 office session was 3:00 in the morning for them. Tomasz logged the case."},
-          {"id": "timeline", "label": "Check the cover record", "icon": "clock", "title": "Cover record, last two months", "text": "Two coached planning weeks took place this month. Tomasz proposed one more paired week on the supplier case, then handing over standard weeks on Friday. The open case has an owner and a test planned for Thursday."},
-          {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "The senior planner", "text": "The senior planner says: ‘I can plan ordinary weeks. I can’t yet tell when the people we need are in another time zone and the session should move. Tomasz is testing that with me on Thursday.’ Both want standard weeks handed over."}
+          {"id": "work", "label": "Inspect the planning criteria", "icon": "file", "title": "The planning criteria", "text": "The criteria and two worked weeks are in the shared folder. The senior planner reproduced a standard week without help. Her supplier-week plan failed: the key people at the supplier are seven hours behind, so a 10:00 office session was 3:00 in the morning for them. Tomasz logged the case and drafted a rule, which hasn’t been tried on a real week yet."},
+          {"id": "timeline", "label": "Check the cover record", "icon": "clock", "title": "Cover record, last two months", "text": "Two coached planning weeks took place this month. Tomasz’s leave starts on Wednesday and lasts four weeks, and the next real supplier week falls in the second week of it. For most of last year, supplier reviews ran by video with no complaints from either side."},
+          {"id": "conversation", "label": "Ask about a second planner", "icon": "chat", "title": "The senior planner", "text": "The senior planner says: ‘I can plan ordinary weeks. I can’t yet tell when a supplier session should move, and there’s no supplier week to practice on before Tomasz goes. If supplier reviews ran on video while he’s away, the way they used to, I’d be fine.’ Tomasz agrees."}
         ],
         "diagnoses": [
-          {"id": "gatekeep", "label": "Tomasz is withholding the criteria from qualified colleagues.", "correct": false, "why": "He has been teaching her, and she can already plan ordinary weeks. One kind of week still goes wrong. That is what holds the handover back."},
-          {"id": "boundary", "label": "Routine planning is transferring; the time-zone case still needs testing.", "correct": true, "why": "Ordinary weeks work, and the one failure is a clear, known case. What is left to learn is small and already being worked on."},
-          {"id": "abandon", "label": "One failed week shows the team cannot plan without him.", "correct": false, "why": "She has planned ordinary weeks well. One failure calls for a rule about when to check, and no return to relying on him for everything."}
+          {"id": "gatekeep", "label": "Tomasz is withholding the criteria from qualified colleagues.", "correct": false, "why": "The brief says he has been teaching her and she plans ordinary weeks with him. One kind of week is unfinished, and his leave leaves no time to finish it."},
+          {"id": "boundary", "label": "Ordinary weeks are ready to hand over; the supplier case isn’t, and time has run out.", "correct": true, "why": "The brief says she plans ordinary weeks, her supplier plan failed once, and his leave starts Wednesday with a supplier week inside it. Hand over what works, and find a safe way through that one week."},
+          {"id": "abandon", "label": "One failed week shows the team cannot plan without him.", "correct": false, "why": "She already plans ordinary weeks with him. One failure calls for a rule about supplier weeks. It is no reason to go back to relying on him for everything."}
         ],
         "actions": [
-          {"id": "publish", "label": "Let every planner set in-person sessions this week.", "detail": "Use broad participation to find the remaining problems quickly.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A known mistake spreads with the criteria", "outcome": "Several planners book office sessions for supplier reviews at hours the overseas teams cannot join. The warning Tomasz had written down got lost in the rush.", "lesson": "Share a method widely only when you teach its known limits along with it."},
-          {"id": "expert", "label": "Keep the weekly plan with Tomasz until it is perfect.", "detail": "Avoid any risk of a mis-scheduled supplier review.", "effects": {"progress": 3, "trust": 0}, "quality": "mixed", "title": "Caution becomes permanent dependence", "outcome": "The known risk stays contained, but the planner stops practicing the ordinary weeks she can already handle. One exception has become a reason to hold back everything.", "lesson": "Don’t let one exception stop someone practicing the work they can already do."},
-          {"id": "bounded", "label": "Test the time-zone case and hand over standard weeks.", "detail": "Use one more paired week to write a rule for overseas collaborators and check it works.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "Independence with a clear limit", "outcome": "The pair writes a rule: when key people are overseas, move the session to an hour that suits both sides or run it remotely. The planner takes over standard weeks and correctly flags a supplier week in practice. Tomasz becomes the person she checks with on hard weeks.", "lesson": "Hand over the routine work and teach when to stop and ask."},
-          {"id": "video", "label": "Record Tomasz explaining the failed week.", "detail": "Give planners a reference to watch before they schedule sessions.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "A clear explanation, untested in use", "outcome": "The recording makes the problem clear. You still don’t know whether a colleague will spot it in a fresh week. One short practice week would finish the handover.", "lesson": "Watching an explanation is weaker proof of learning than doing the work."}
+          {"id": "publish", "label": "Let every planner set in-person sessions while Tomasz is away.", "detail": "Spread the work so nobody depends on one person during his leave.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "The supplier mistake spreads", "outcome": "Several planners book office sessions for supplier reviews at hours the overseas team can’t join. The rule Tomasz had drafted got lost in the rush, and two supplier calls have to be rearranged at short notice.", "lesson": "Spread a method widely only once people know where it goes wrong."},
+          {"id": "expert", "label": "Pause the handover until Tomasz is back.", "detail": "Ask Tomasz to write the next four weeks of plans before he goes.", "effects": {"progress": 3, "trust": 0}, "quality": "mixed", "title": "Four weeks planned in advance", "outcome": "Tomasz spends his last two days writing plans for weeks he won’t see. One goes stale when a supplier moves a delivery, and nobody feels able to change it. The planner stops practicing the ordinary weeks she can already handle.", "lesson": "Don’t let one unfinished case stop someone doing the work they can already do."},
+          {"id": "bounded", "label": "Hand over ordinary weeks and run supplier reviews on video for now.", "detail": "The planner takes ordinary weeks from Monday. Supplier reviews go on video until Tomasz is back to finish teaching that case.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "A plan for the four weeks", "outcome": "The planner sends the next list on time. The supplier week during the leave runs on video at an hour that suits both sides, which the cover record shows worked for most of last year. When Tomasz returns, they plan a real supplier week together and she takes those over too.", "lesson": "When a fixed date cuts teaching short, hand over what’s ready and use a plain workaround for the rest, with an end date."},
+          {"id": "video", "label": "Have them practice a mock supplier week on Tuesday.", "detail": "Tomasz sets a made-up supplier week, and the planner plans it with the new rule.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "A good practice run, and no plan for the leave", "outcome": "She gets the mock week right on paper, which is encouraging. Nobody knows yet whether she will catch the problem on a real week, and nothing has been decided for the supplier week that falls during the leave.", "lesson": "A practice run helps when there is time to follow it up. With the leave starting Wednesday, the real question was what happens while he is away."}
         ]
       }
     ]
@@ -295,8 +319,11 @@ window.GAME_CASES = [
         "brief": "The agreed fix was one shared bench where dispatchers and planners sit together two days a week. The plan now has seven workstreams, including a lounge refit and a relaunch event, and the first regular bench day has not happened. The dispatchers want to start on Tuesday.",
         "opening": "“The energy is great. We’ve got ideas that would make the whole office worth coming back to.”",
         "firstLine": "“Look at what the office could become. There’s one more thing I’d love to add before the bench days start.”",
-        "takeaway": "When a plan keeps growing and the first useful step keeps moving, take the step. Let real use decide what to add next.",
+        "takeaway": "When a plan keeps growing and the first useful step keeps moving, take the step. Add things later when the people using it ask for them.",
         "noteTitle": "The plan that keeps growing",
+        "unlockLine": "“Tuesday went well. They want a better view of the load board, so that’s my next change.”",
+        "mixedLine": "“Something has moved. I’m not sure it’s what the dispatchers needed.”",
+        "weakLine": "“The relaunch will be worth it. The bench just has to wait a little longer.”",
         "evidence": [
           {"id": "work", "label": "Open the scope board", "icon": "file", "title": "The scope board", "text": "Dispatchers and planners sat together once at the shared bench and solved two route clashes in an hour. A dispatcher marked it useful. The newest board adds a lounge refit, Friday socials, a wellness week and a branded campaign. None of them is needed to use the bench."},
           {"id": "timeline", "label": "Read the scope changes", "icon": "clock", "title": "Scope changes, last month", "text": "The first regular bench day was moved twice to wait for new furniture and the relaunch event. Each addition brings its own suppliers and approvals. No regular day has run yet. Nobody chose to wait; the start date just keeps sliding."},
@@ -305,12 +332,12 @@ window.GAME_CASES = [
         "diagnoses": [
           {"id": "necessary", "label": "The bench cannot work without the wider program.", "correct": false, "why": "The bench is ready and the dispatchers want to use it. A lounge and a relaunch are not needed to sit together."},
           {"id": "lack", "label": "The team has no reason to share an office.", "correct": false, "why": "The dispatchers want to sit with the planners. The need is there. It keeps getting pushed back for extras."},
-          {"id": "expansion", "label": "Optional extras keep pushing back the first useful change.", "correct": true, "why": "The bench could be used now, but each new idea moves its first regular day further out."}
+          {"id": "expansion", "label": "Optional extras keep pushing back the first useful change.", "correct": true, "why": "The brief says the bench was the agreed fix and the dispatchers want to start. Each new workstream moves its first regular day further out."}
         ],
         "actions": [
-          {"id": "first", "label": "Start the bench days on Tuesday.", "detail": "Park the rest of the program and let the bench earn the next addition.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "One useful change becomes real", "outcome": "Dispatchers and planners share the bench and settle the week’s routing clashes face to face. They also find one gap: the planners’ load board can’t be seen from the far end. Carla now has evidence for her next change, and the other ideas go on a list for later.", "lesson": "Let real use decide which addition deserves attention next."},
+          {"id": "first", "label": "Start the bench days on Tuesday.", "detail": "Park the other workstreams and add nothing until the bench has run for a few weeks.", "effects": {"progress": 17, "trust": 5}, "quality": "strong", "title": "The bench gets used", "outcome": "Dispatchers and planners share the bench and settle the week’s routing clashes face to face. They also find one gap: the planners’ load board can’t be seen from the far end. Carla now has evidence for her next change, and the other ideas go on a list for later.", "lesson": "Start with the agreed change, and let the people using it tell you what to fix next."},
           {"id": "vision", "label": "Help Carla turn the program into a compelling proposal.", "detail": "Phase the seven workstreams into a polished leadership pitch.", "effects": {"progress": 4, "trust": 2}, "quality": "mixed", "title": "A stronger pitch, still no shared day", "outcome": "The proposal attracts interest and may win budget later. Dispatchers and planners still sit on separate floors, and the pitch rests on guesses that a single bench day could test.", "lesson": "A roadmap organizes ambition. It can’t tell you what real use would."},
-          {"id": "ban", "label": "Freeze every change until the bench is running.", "detail": "Make the original plan a non-negotiable rule.", "effects": {"progress": 8, "trust": -3}, "quality": "mixed", "title": "Movement returns; feedback feels unwelcome", "outcome": "The bench days start, but when the dispatchers find they can’t see the planners’ load board from the far end, Carla hesitates to raise it. A firm first step helped. The blanket freeze made it harder to fix real problems.", "lesson": "Protect the first step, but leave room for a fix the people doing the work ask for."},
+          {"id": "ban", "label": "Start Tuesday and freeze the bench layout for four weeks.", "detail": "Allow no changes at all, so the first month runs exactly as agreed.", "effects": {"progress": 8, "trust": -3}, "quality": "mixed", "title": "Movement returns; feedback feels unwelcome", "outcome": "The bench days start, but when the dispatchers find they can’t see the planners’ load board from the far end, Carla hesitates to raise it. A firm first step helped. The four-week freeze made it harder to fix a real problem.", "lesson": "Protect the first step, but leave room for a fix the people doing the work ask for."},
           {"id": "all", "label": "Wait and launch the full program together.", "detail": "Keep everything so the relaunch makes a stronger impression.", "effects": {"progress": 1, "trust": -4}, "quality": "weak", "title": "The relaunch grows; the bench waits", "outcome": "New suppliers and approvals appear, and the first bench day moves again. The team is visibly busy, yet no dispatcher has spent a full day beside a planner.", "lesson": "A bigger plan does not make the work any better this week."}
         ]
       },
@@ -321,20 +348,23 @@ window.GAME_CASES = [
         "firstLine": "“Come in. The bench is nearly ready. There’s one thing we need before the regular days start.”",
         "takeaway": "When the people doing the work show you a specific gap, make that one fix, test it for a day, and stop there.",
         "noteTitle": "A needed fix",
+        "unlockLine": "“The radio line works. Every delay call came through at the bench.”",
+        "mixedLine": "“That gets us through a day or so. The bench still can’t hear the drivers properly.”",
+        "weakLine": "“We’re sitting together, and we’re still missing the drivers’ calls.”",
         "evidence": [
           {"id": "work", "label": "Open the scope board", "icon": "file", "title": "The scope board", "text": "On the trial day, dispatchers at the shared bench missed four driver delay calls because the carrier radio console stays on the dispatch floor. The proposed change is one radio extension at the bench. The board shows nothing else new."},
-          {"id": "timeline", "label": "Read the scope changes", "icon": "clock", "title": "Scope changes, last month", "text": "Carla logged the missed calls, dropped the lounge and socials from the plan, and asked for a one-day test with an approved radio extension. A dispatcher owns the test, and it passes if every delay call is caught at the bench. The rest of the program is on hold."},
+          {"id": "timeline", "label": "Read the scope changes", "icon": "clock", "title": "Scope changes, last month", "text": "Carla logged the missed calls and asked for a one-day test with an approved radio extension. A dispatcher owns the test, and it passes if every delay call is caught at the bench. Nothing else has been added to the plan."},
           {"id": "conversation", "label": "Ask Carla what must happen first", "icon": "chat", "title": "Carla and a dispatcher", "text": "The dispatcher says: ‘If I can’t hear the drivers at the bench, I miss the delays I’m there to solve with the planners.’ Carla proposes one trial day with the extension, checked against every delay call, before deciding."}
         ],
         "diagnoses": [
-          {"id": "correction", "label": "One small change is needed to make the bench usable.", "correct": true, "why": "Dispatchers found a specific failure on a real day. The change fixes exactly that, and there is a short test to check it."},
-          {"id": "expansion", "label": "Carla is adding extras to avoid starting.", "correct": false, "why": "This is one change tied to a real failure, with a one-day test. Nothing optional is being added."},
+          {"id": "correction", "label": "One small change is needed to make the bench usable.", "correct": true, "why": "The brief says dispatchers missed delay calls when they tried the bench. Carla is asking for one change that fixes exactly that."},
+          {"id": "expansion", "label": "Carla is adding extras to avoid starting.", "correct": false, "why": "This is one change tied to a failure the dispatchers hit on a real day. Nothing optional is being added."},
           {"id": "failure", "label": "The missed calls prove that sitting together doesn’t work for dispatch.", "correct": false, "why": "The missed calls point to a missing radio line. A one-day test can show whether adding it fixes the problem."}
         ],
         "actions": [
           {"id": "original", "label": "Start the bench days exactly as planned.", "detail": "Protect the scope and collect feedback once the days are running.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A shared bench that misses the point", "outcome": "Dispatchers sit with planners but keep running back to the radio console. Delay calls still slip through. The team learns that you care more about sticking to the plan than about whether the day helps.", "lesson": "Don’t protect a plan at the cost of the reason you made it."},
-          {"id": "platform", "label": "Commission a full dispatch-floor redesign.", "detail": "Use this discovery to rethink the whole floor around collaboration.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A real problem grows faster than the evidence", "outcome": "A redesign might be worthwhile one day. It also puts off the one-day test that would show whether a radio line solves this problem.", "lesson": "A real problem justifies a small fix. It doesn’t automatically justify a big project."},
-          {"id": "test", "label": "Test the radio extension against every delay call.", "detail": "Keep it to one day, and count it a pass if the bench catches every driver call.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "The extension proves its worth", "outcome": "With the extension at the bench, dispatchers catch every delay call and settle three reroutes with planners on the spot. The next day repeats the result, and the dispatcher notes what still needs the main console. The plan changed because of evidence and stayed small.", "lesson": "When evidence calls for a change, give it one clear question and a point where you stop."},
+          {"id": "platform", "label": "Commission a full dispatch-floor redesign.", "detail": "Use this discovery to rethink the whole floor around collaboration.", "effects": {"progress": 4, "trust": 0}, "quality": "mixed", "title": "A redesign before the one-day test", "outcome": "A redesign might be worthwhile one day. It also puts off the one-day test that would show whether a radio line solves this problem.", "lesson": "A real problem justifies a small fix. It doesn’t automatically justify a big project."},
+          {"id": "test", "label": "Test the radio extension against every delay call.", "detail": "Keep it to one day, and count it a pass if the bench catches every driver call.", "effects": {"progress": 16, "trust": 6}, "quality": "strong", "title": "Every delay call caught at the bench", "outcome": "With the extension at the bench, dispatchers catch every delay call and settle three reroutes with planners on the spot. The next day repeats the result, and the dispatcher notes what still needs the main console. The plan changed because of evidence and stayed small.", "lesson": "When evidence calls for a change, give it one clear question and a point where you stop."},
           {"id": "manual", "label": "Have a runner relay radio calls to the bench.", "detail": "Keep the current set-up and note how often calls are relayed.", "effects": {"progress": 7, "trust": 1}, "quality": "mixed", "title": "A bridge that costs a person a day", "outcome": "Dispatchers can stay at the bench, but one person spends the whole day walking between floors, and two calls arrive too late to reroute the truck. It gets you through one day. It is no way to run bench days every week, and nobody is fixing the radio.", "lesson": "Count what a workaround costs before you call it a fix."}
         ]
       }
@@ -350,7 +380,7 @@ window.GAME_CASES = [
     "pattern": "Activity instead of change",
     "opening": "“The office days are part of our rhythm now. Happy to show you what we have.”",
     "mission": "Improve one real account review through time together.",
-    "takeaway": "Badge numbers tell you who came in. Follow one real piece of work to see what changed, what it cost, and where it helps.",
+    "takeaway": "Badge numbers tell you who came in. Follow one real piece of work to see what changed and what it cost.",
     "transferQuestion": "A customer-service team posts top badge numbers and upbeat survey scores. What is the strongest next evidence that its office days help?",
     "transferOptions": [
       {"label": "A higher share of the team badging in every day.", "correct": false, "why": "More swipes could mean more value, more commuting, or a target. The number can’t tell you which."},
@@ -365,6 +395,9 @@ window.GAME_CASES = [
         "firstLine": "“Attendance is looking great. I’ve brought the badge chart, and there are account plans here if you want to look.”",
         "takeaway": "A rising badge chart shows people came in. To see whether it helped, follow one real task, count the time and travel, and have someone judge the result.",
         "noteTitle": "Activity instead of change",
+        "unlockLine": "“Fine. We’ll report the renewal we followed, travel time included, next to the chart.”",
+        "mixedLine": "“That’s a useful lead. I don’t want the story to run ahead of the work.”",
+        "weakLine": "“The numbers will go up. I’m not sure the plans will change.”",
         "evidence": [
           {"id": "work", "label": "Inspect an account plan", "icon": "file", "title": "Recent account plans", "text": "The showcased ‘collaboration day’ was a team lunch built around a made-up practice account. The last three real renewal plans were put together over chat, each person on video from a separate desk. No one can point to a plan that changed because the team was together."},
           {"id": "timeline", "label": "Read the badge-chart notes", "icon": "clock", "title": "Notes behind the badge chart", "text": "The reported number counts badge swipes. A weekly reminder asks everyone to badge in three times before Friday. Nothing records joint work or its results."},
@@ -372,23 +405,26 @@ window.GAME_CASES = [
         ],
         "diagnoses": [
           {"id": "proof", "label": "The badge trend proves the office days are improving collaboration.", "correct": false, "why": "The chart counts swipes. It doesn’t show joint work or better plans, and none has been shown."},
-          {"id": "failure", "label": "Office days are proven useless for Sales.", "correct": false, "why": "Nobody has yet worked a real account together in a room. That is a gap in practice and measurement. It isn’t a verdict."},
-          {"id": "ceremony", "label": "Visible attendance is being mistaken for changed work.", "correct": true, "why": "Swipes are being reported as collaboration, while the real plans are still made the old way."}
+          {"id": "failure", "label": "Office days are proven useless for Sales.", "correct": false, "why": "The brief says the team hasn’t shown one plan that improved from working together. Nobody has really tried yet. That is a gap in practice and measurement. It isn’t a verdict."},
+          {"id": "ceremony", "label": "Visible attendance is being mistaken for changed work.", "correct": true, "why": "The brief says the deck calls the badge chart ‘collaboration delivered’, yet no plan has been shown to improve. Swipes are being reported as changed work."}
         ],
         "actions": [
-          {"id": "trace", "label": "Follow one live renewal plan worked on together.", "detail": "Count everyone’s time, including travel, and have a reviewer judge the plan.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "The chart gets an honest footnote", "outcome": "Three colleagues build a renewal plan together in a room, with a reviewer. You see where it helps, with two pricing conflicts settled in minutes, and where one person’s commute outweighed the gain. Priya now reports one observed result and its limits next to the swipes.", "lesson": "Follow the whole task and judge its quality before you claim people are collaborating."},
+          {"id": "trace", "label": "Follow one live renewal plan worked on together.", "detail": "Count everyone’s time, including travel, and have a reviewer judge the plan.", "effects": {"progress": 16, "trust": 5}, "quality": "strong", "title": "One renewal, followed from start to finish", "outcome": "Three colleagues build a renewal plan together in a room, with a reviewer. You see where it helps, with two pricing conflicts settled in minutes, and where one person’s commute outweighed the gain. Priya now reports one observed result and its limits next to the swipes.", "lesson": "Follow the whole task and judge its quality before you claim people are collaborating."},
           {"id": "target", "label": "Raise the attendance target to four days.", "detail": "Build the habit first and judge the effect on account work later.", "effects": {"progress": 1, "trust": -5}, "quality": "weak", "title": "The number rises on command", "outcome": "More swipes appear by Friday. Renewal plans are still made the old way, and representatives learn that being seen is what gets rewarded.", "lesson": "A target can push the number up without improving the work."},
-          {"id": "survey", "label": "Survey the team about office days.", "detail": "Ask representatives what helps on office days and what gets in the way.", "effects": {"progress": 6, "trust": 2}, "quality": "mixed", "title": "Useful leads, no observed result", "outcome": "The survey brings up complaints about noisy desks and ideas for team rooms. It helps you choose what to try. It still doesn’t show what working one account together costs or gains.", "lesson": "Opinions can point you in the right direction. You still have to look at the work."},
+          {"id": "survey", "label": "Send the team a five-question survey on Friday.", "detail": "Ask representatives what helps on office days and what gets in the way.", "effects": {"progress": 6, "trust": 2}, "quality": "mixed", "title": "Useful leads, no observed result", "outcome": "The survey brings up complaints about noisy desks and ideas for team rooms. It helps you choose what to try. It still doesn’t show what working one account together costs or gains.", "lesson": "Opinions can point you in the right direction. You still have to look at the work."},
           {"id": "cancel", "label": "Exempt Sales from the office policy.", "detail": "Redirect attention to teams with clearer results.", "effects": {"progress": 3, "trust": -3}, "quality": "mixed", "title": "An empty claim ends, and so does a chance", "outcome": "The misleading ‘collaboration delivered’ label goes. So does the chance to test a real renewal together. A small trial would have told you whether to keep the days or drop them.", "lesson": "No evidence yet is different from evidence that something can’t help."}
         ]
       },
       {
         "kind": "constraint",
-        "brief": "Priya’s badge numbers look modest next to other departments. Her team has had two account teams work on complex renewals together in a room. The sponsor wants every representative in three days a week.",
+        "brief": "Priya’s badge numbers look modest next to other departments. Her team has had two account teams work on complex renewals together in a room. Field representatives spend two days a week at customer sites. The sponsor wants every representative in three days a week.",
         "opening": "“The badge chart isn’t our best page, but the office days are part of our rhythm now.”",
         "firstLine": "“Our badge numbers are modest, I know. There are account plans here if you want to look.”",
-        "takeaway": "A small, honest result is worth growing. Get one more team to repeat it before you ask everyone to change.",
+        "takeaway": "Two good results are a reason to try a third. Grow a practice one team at a time, and report what it costs along with what it gains.",
         "noteTitle": "An early result worth testing",
+        "unlockLine": "“A third team tried it, and the guide is better for it. Now I can say more with a straight face.”",
+        "mixedLine": "“That’s kind, but it doesn’t get us a third team trying it.”",
+        "weakLine": "“My field reps will move customer visits just to badge in. That can’t be the point.”",
         "evidence": [
           {"id": "work", "label": "Inspect an account plan", "icon": "file", "title": "Recent account plans", "text": "Two account teams show real renewal plans built together in a room, beside their earlier solo versions. A reviewer rated them stronger on pricing risk. Their time logs include travel and show less total effort on these two renewals. One shared assumption was caught and corrected."},
           {"id": "timeline", "label": "Read the badge-chart notes", "icon": "clock", "title": "Notes behind the badge chart", "text": "The trial covered two account teams and one kind of task: complex renewals. Field representatives spend two days a week at customer sites, which the badge chart records as absence. Priya’s notes say two renewals don’t prove much yet. A third team is scheduled next."},
@@ -401,8 +437,8 @@ window.GAME_CASES = [
         ],
         "actions": [
           {"id": "mandate", "label": "Require every representative in three days a week.", "detail": "Scale the result and make attendance easy to track.", "effects": {"progress": 2, "trust": -6}, "quality": "weak", "title": "A rule that runs ahead of the evidence", "outcome": "Field representatives move customer visits so they can badge in, and some spend their office days on calls. The small success gets lost under a rule the evidence never supported.", "lesson": "Don’t turn a small result into a rule for everyone until you have checked it works elsewhere."},
-          {"id": "story", "label": "Celebrate the two successful renewals.", "detail": "Share the examples and invite other teams to volunteer.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "Interest grows, but nobody runs the next test", "outcome": "The examples spark interest, and a few teams say they would like to try. Nobody picks a team, a date or a way to check the result, and some colleagues start assuming it works on every account, which Priya never claimed. You have interest and still no next test.", "lesson": "Share early wins with their limits, and name the team and date for the next test."},
-          {"id": "replicate", "label": "Repeat the renewal session with a new account team.", "detail": "Judge the plan’s quality, count everyone’s time including travel, and report the limits openly.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "The result starts to travel", "outcome": "A third team runs a renewal session and shows that the first two always prepared a one-page brief beforehand. Priya adds it to the guide, keeps the check honest, and has firmer ground for widening the practice.", "lesson": "Get one more team to repeat the result before you ask everyone to do it."},
+          {"id": "story", "label": "Write up the two renewals for Friday’s sales meeting.", "detail": "Share the examples and invite other teams to volunteer.", "effects": {"progress": 7, "trust": 2}, "quality": "mixed", "title": "Interest grows, but nobody runs the next test", "outcome": "The examples spark interest, and a few teams say they would like to try. Nobody picks a team, a date or a way to check the result, and some colleagues start assuming it works on every account, which Priya never claimed. You have interest and still no next test.", "lesson": "Share early wins with their limits, and name the team and date for the next test."},
+          {"id": "replicate", "label": "Repeat the renewal session with a new account team.", "detail": "Judge the plan’s quality, count everyone’s time including travel, and report the limits openly.", "effects": {"progress": 17, "trust": 6}, "quality": "strong", "title": "A third team runs the session", "outcome": "A third team runs a renewal session and shows that the first two always prepared a one-page brief beforehand. Priya adds it to the guide, keeps the check honest, and has firmer ground for widening the practice.", "lesson": "Get one more team to repeat the result before you ask everyone to do it."},
           {"id": "wait", "label": "Wait for a much larger sample before acting.", "detail": "Avoid drawing conclusions from two renewals.", "effects": {"progress": 3, "trust": 1}, "quality": "mixed", "title": "Sound caution, no next test", "outcome": "You rightly avoid overclaiming. But nobody is running a next trial, so the sample won’t grow on its own.", "lesson": "When you’re unsure, plan the next test. Waiting alone teaches you nothing."}
         ]
       }
@@ -425,7 +461,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "yuki",
     "spaceName": "The Systems Office",
-    "subtitle": "An anchor day on the calendar. Nobody in the room together yet.",
+    "subtitle": "The anchor day is on the calendar, but nobody has met in the room yet.",
     "ambientLines": [
       "“Which day are we all in this week?”",
       "“I’ve moved the anchor-day invitation again.”",
@@ -438,12 +474,12 @@ window.OFFICE_MISSIONS = [
     "unlockLine": "“That gives us a session we can actually hold. Here’s the plan.”",
     "mixedLine": "“I can move some of this forward. Let’s be clear about what’s still open.”",
     "weakLine": "“I’ll send the update. The thing we talked about hasn’t changed.”",
-    "lessonVerb": "Make it concrete"
+    "lessonVerb": "Find what it waits on"
   },
   {
     "id": "dee",
     "spaceName": "The Handover Station",
-    "subtitle": "Two teams ready. One handover still between them.",
+    "subtitle": "Both teams say they’re ready. The handover still hasn’t happened in person.",
     "ambientLines": [
       "“Facilities said the desks were done.”",
       "“Whose badge did you try?”",
@@ -479,7 +515,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "tomasz",
     "spaceName": "The Planning Archive",
-    "subtitle": "A valuable judgment. A second chair beside it.",
+    "subtitle": "One person’s judgment plans the office days, and a second chair sits empty beside it.",
     "ambientLines": [
       "“Is this a normal week or a supplier week?”",
       "“I booked the room for a different session.”",
@@ -497,7 +533,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "carla",
     "spaceName": "The Dispatch Studio",
-    "subtitle": "A plan on the drafting table. Dispatchers waiting for one bench.",
+    "subtitle": "The plan covers the drafting table while the dispatchers wait for one bench.",
     "ambientLines": [
       "“Has the plan changed again?”",
       "“Which calls were we meant to catch?”",
@@ -515,7 +551,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "priya",
     "spaceName": "The Account Room",
-    "subtitle": "The wall shows swipes. The folder holds the plans.",
+    "subtitle": "A wall display counts swipes, and the account plans sit in a folder below it.",
     "ambientLines": [
       "“Do you want the badge chart or an actual plan?”",
       "“That assumption needed checking.”",
@@ -525,7 +561,7 @@ window.OFFICE_MISSIONS = [
     "sensoryBefore": "A wall display cycles through badge-swipe totals. Below it, an ordinary folder of account plans stays closed beside a stopwatch and a reviewer’s pencil. The bright display and the quieter work tell different parts of the story.",
     "sensoryAfter": "A real renewal plan lies open beside its earlier version, the review notes, and total effort including travel. The wall display makes room for the observed result and its limits. One unsupported assumption stays visibly crossed out.",
     "objective": "Discover what changed in one real piece of account work.",
-    "unlockLine": "“Now there’s work to examine. I’ll report what it improves, what it costs, and what we still don’t know.”",
+    "unlockLine": "“Now there’s real work to look at. I’ll report it straight, costs included.”",
     "mixedLine": "“That’s a useful lead. I don’t want the story to run ahead of the work.”",
     "weakLine": "“People notice what we reward here. I’m not sure this shows whether the work got better.”",
     "lessonVerb": "Follow the actual task"
@@ -563,16 +599,16 @@ window.OFFICE_FINALE = {
     "The costs, such as travel and time, and the limits of the result."
   ],
   "replayLine": "Walk the floor again. The same reassuring words may rest on different evidence.",
-  "closingLine": "Attendance is easy to count. Collaboration leaves evidence."
+  "closingLine": "Attendance is easy to count. To know whether people work better together, you have to look at the work."
 };
 
 window.SCENARIO_TEXT = {
   "id": "return-to-office",
   "title": "Return to office",
   "introLines": ["Ten weeks into the new office policy.", "Six teams. Badge numbers up.", "So what has actually changed?"],
-  "boardLine": "Six teams. One real collaboration each. Ten weeks.",
+  "boardLine": "Six teams, each with one real piece of shared work to show, in ten weeks.",
   "classic": {
-    "lede": "Six leaders. One office policy. Ten weeks to turn full desks into work that people really do better together.",
+    "lede": "Six leaders and one office policy. You have ten weeks to turn full desks into work that people really do better together.",
     "resume": "Continue your review",
     "briefingVoice": "“Every team is meant to use its three office days for real work together. The badge numbers are excellent. The collaboration is harder to find.”",
     "briefingRole": "You lead the policy review. Before the week-ten board meeting, investigate six departments and choose an intervention for each.",
