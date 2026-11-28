@@ -19,7 +19,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "yuki",
     "spaceName": "The Systems Office",
-    "subtitle": "The delivery date keeps moving, and the draft is still in the room.",
+    "subtitle": "The report draft is late again, and the calendar keeps changing.",
     "ambientLines": [
       "“Is that the version for Friday?”",
       "“I’ve moved the calendar invite again.”",
@@ -73,7 +73,7 @@ window.OFFICE_MISSIONS = [
   {
     "id": "tomasz",
     "spaceName": "The Planning Archive",
-    "subtitle": "One person runs the method, and a second chair waits beside him.",
+    "subtitle": "Tomasz runs the plans, and a second planner is learning the method.",
     "ambientLines": [
       "“Is this an ordinary week or a promotion week?”",
       "“I got a different answer on that example.”",
