@@ -22,7 +22,7 @@ const DEFAULT_TEXT={
  introLines:['Eight weeks into the AI rollout.','Six teams. Reassuring updates.','So why is nothing moving?'],
  boardLine:'Six teams. One real task. Eight weeks.',
  classic:{
-  lede:'Six leaders. One AI rollout. Eight weeks to turn polite agreement into work that actually changes.',
+  lede:'Six leaders. One AI rollout. Eight weeks to turn polite agreement into real changes in the work.',
   resume:'Continue your rollout',
   briefingVoice:'“Every leader has committed to using AI for one real task each week. The updates are excellent. The results are harder to find.”',
   briefingRole:'You’re the rollout lead. Before the week-eight review, investigate six departments and choose an intervention for each.',
@@ -32,9 +32,9 @@ const DEFAULT_TEXT={
   reviewEyebrow:'WEEK EIGHT · THE BOARDROOM',
   debriefEyebrow:'THE WEEK-EIGHT DEBRIEF',
   outcomes:{
-   thriving:{title:'The rollout becomes real.',summary:'You made useful work visible and preserved enough trust for the next experiment. The pilot has a credible path forward.'},
-   fragile:{title:'Movement. With unfinished business.',summary:'Some work moved, but your interventions left blockers or relationship costs. Your case notes show where a different move would help.'},
-   stalled:{title:'Agreement won. Progress didn’t.',summary:'The updates stayed ahead of the work. Use the case notes to see which assumptions and interventions kept the pilot stuck.'}
+   thriving:{title:'The rollout becomes real.',summary:'You made useful work visible and kept enough trust for the next experiment. The pilot has a believable way forward.'},
+   fragile:{title:'Movement. With unfinished business.',summary:'Some work moved, but some blockers remain and some relationships took a hit. Your case notes show where a different move would help.'},
+   stalled:{title:'Agreement won. Progress didn’t.',summary:'The updates stayed ahead of the work. Use the case notes to see which assumptions and choices kept the pilot stuck.'}
   },
   restart:'Try a different rollout',
   restartTitle:'Start another rollout?'
