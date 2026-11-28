@@ -81,6 +81,23 @@ function checkCases(cases, where) {
   });
 }
 
+
+// Each version of a case carries its own greeting, takeaway and field-note title,
+// so a genuine-constraint case never opens with the pattern version's lines.
+function checkVariantText(cases, where) {
+  cases.forEach(c => c.variants.forEach((v, vi) => {
+    const at = `${where} ${c.id}.variants[${vi}]`;
+    for (const key of ['opening', 'firstLine', 'takeaway', 'noteTitle']) nonEmpty(v[key], `${at}.${key}`);
+    if (v.kind === 'pattern') assert.equal(v.noteTitle, c.pattern, `${at}.noteTitle must be the pattern name`);
+    else assert.ok(!v.noteTitle.toLowerCase().includes(c.pattern.toLowerCase()), `${at}.noteTitle must not use the pattern name on a genuine constraint`);
+    assert.notEqual(v.opening, c.variants[1 - vi].opening, `${at}.opening must differ between versions`);
+    assert.notEqual(v.firstLine, c.variants[1 - vi].firstLine, `${at}.firstLine must differ between versions`);
+  }));
+}
+// Plain prose: consultant phrases the play-testers flagged.
+const JARGON = /\bbounded\b|acceptance check|closure authority|generali[sz]ability|operationali[sz]|\bleverag(e|ing)\b/i;
+function checkPlain(value, where) { assert.doesNotMatch(JSON.stringify(value), JARGON, `${where} uses consultant jargon`); }
+
 function playAll(cases, where) {
   for (let mask = 0; mask < 64; mask++) {
     const variants = Array.from({ length: 6 }, (_, i) => (mask >> i) & 1);
@@ -112,6 +129,8 @@ test('the pack list is well formed and the default story still passes the pack c
   assert.equal(PACKS[0].id, DEFAULT_ID);
   assert.equal(new Set(PACKS.map(p => p.id)).size, PACKS.length);
   PACKS.forEach(p => { assert.match(p.id, /^[a-z0-9-]+$/); nonEmpty(p.title, `${p.id}.title`); nonEmpty(p.tagline, `${p.id}.tagline`); });
+  checkVariantText(base.GAME_CASES, DEFAULT_ID);
+  checkPlain([base.GAME_CASES, base.OFFICE_MISSIONS, base.OFFICE_PROLOGUE, base.OFFICE_FINALE, base.SCENARIO_TEXT], DEFAULT_ID);
   playAll(base.GAME_CASES, DEFAULT_ID);
 });
 
@@ -122,6 +141,8 @@ for (const pack of PACKS.filter(p => p.id !== DEFAULT_ID)) {
     const w = load([file]);
     for (const key of ['GAME_CASES', 'OFFICE_PROLOGUE', 'OFFICE_MISSIONS', 'OFFICE_FINALE', 'SCENARIO_TEXT']) assert.ok(w[key], `${file} must set window.${key}`);
     checkCases(w.GAME_CASES, pack.id);
+    checkVariantText(w.GAME_CASES, pack.id);
+    checkPlain([w.GAME_CASES, w.OFFICE_MISSIONS, w.OFFICE_PROLOGUE, w.OFFICE_FINALE, w.SCENARIO_TEXT], pack.id);
     sameShape(w.OFFICE_PROLOGUE, base.OFFICE_PROLOGUE, `${pack.id} OFFICE_PROLOGUE`);
     sameShape(w.OFFICE_MISSIONS, base.OFFICE_MISSIONS, `${pack.id} OFFICE_MISSIONS`);
     assert.deepEqual(w.OFFICE_MISSIONS.map(m => m.id), base.OFFICE_MISSIONS.map(m => m.id));
