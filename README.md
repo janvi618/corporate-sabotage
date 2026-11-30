@@ -28,7 +28,7 @@ Each scenario saves its progress separately, so switching never erases another o
 
 **Prefer not to walk around in 3D?** Choose *"Prefer the conversation edition?"* on the welcome screen for the same game as a simple point-and-click conversation.
 
-**Quick controls:** walk with **W A S D** or the arrow keys, drag to look around, press **E** to talk to someone, press **M** for a floor plan that can walk you to any office automatically. On a phone or tablet, use the on-screen thumbstick and tap the prompts.
+**Quick controls:** walk with **W / S** or the up and down arrows, turn with **A / D** or the left and right arrows, drag to look around, press **E** to talk to someone, press **M** for a floor plan that can walk you to any office automatically. On a phone or tablet, use the on-screen thumbstick and tap the prompts.
 
 The game is a fictional simulation. Characters, situations, and scores illustrate possible consequences; they do not diagnose colleagues, establish sabotage, or predict real workplace outcomes.
 
@@ -64,7 +64,8 @@ Then open [http://localhost:8000/](http://localhost:8000/). (Double-clicking `in
 
 | Action | Desktop | Touch |
 | --- | --- | --- |
-| Walk | W/A/S/D or arrow keys | On-screen thumbstick |
+| Walk | W/S or up/down arrows | Thumbstick up/down |
+| Turn | A/D or left/right arrows | Thumbstick left/right |
 | Look | Drag the scene; optional mouse capture in settings | Drag the scene/look area |
 | Investigate | Approach a person or source, then press E or click it | Approach and tap the interaction prompt |
 | Floor plan | M or the Floor plan button | Floor plan button |
