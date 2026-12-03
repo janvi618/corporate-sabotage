@@ -320,3 +320,90 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
    taller panel overflow downward, where it can still be scrolled into view. */
 #intro{align-items:flex-start}.intro-copy{margin-block:auto}
 @media(max-width:760px){#intro{align-items:flex-start}.intro-copy{margin-top:auto;margin-bottom:0}}
+
+/* Stakes: pressure, guarded rooms, the midpoint, the board and the result card. */
+.meter{display:flex}
+.meter i.paper{background:repeating-linear-gradient(135deg,var(--negative) 0 3px,rgba(237,180,158,.22) 3px 6px);box-shadow:none}
+.stat-note{grid-column:1/-1;font-size:12px;line-height:1.3;color:var(--negative);letter-spacing:.02em;text-shadow:0 1px 6px #000;margin-top:-1px}
+#trust-stat.low strong{color:var(--negative)}
+#trust-stat.low .meter i{background:var(--negative)}
+.guarded-tag{color:var(--negative)}
+.dialog-footer button.rank{border-color:rgba(237,180,158,.45);color:var(--negative)}
+.dialog-footer button.rank:hover:not(:disabled){background:rgba(237,180,158,.1);border-color:var(--negative)}
+.rank-chip{display:inline-block;margin:4px 0 18px;padding:7px 12px;border:1px dashed rgba(237,180,158,.6);color:var(--negative);font-size:13px;font-style:normal;font-weight:600;letter-spacing:.03em;line-height:1.5}
+button.choice.rank-choice{border-style:dashed;border-color:rgba(237,180,158,.45);background:rgba(120,50,30,.14)}
+button.choice.rank-choice:hover:not(:disabled){border-color:var(--negative);background:rgba(237,180,158,.1)}
+.choice .rank-chip{margin:6px 0 0}
+.dialog-footer .primary.danger,button.primary.danger{background:var(--negative);border-color:var(--negative);color:#2a140d}
+.dialog-footer .primary.danger:hover:not(:disabled),button.primary.danger:hover:not(:disabled){background:#f6c9b6;border-color:#f6c9b6}
+.evidence-card.paid{border-style:dashed;border-color:rgba(237,180,158,.5)}
+.evidence-card.paid small{color:var(--negative)}
+.evidence-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.evidence-card.link-card{border-top-color:var(--brass-bright);background:rgba(201,170,116,.13)}
+.evidence-card.link-card small{color:var(--brass-bright)}
+.evidence-content.link-content{border-left-color:#6f8a5f}
+.dialog-body>.room-note{font-size:14px;line-height:1.7;color:var(--brass-bright);padding:12px 16px;border:1px solid var(--rule);background:rgba(201,170,116,.07);margin-bottom:17px}
+.dialog-body>.room-note.guarded{color:var(--negative);border-color:rgba(237,180,158,.4);background:rgba(120,50,30,.14)}
+.dialog-body>.cost-line,.feedback>.cost-line{font-size:13px;line-height:1.6;color:var(--negative);margin:-4px 0 14px}
+.feedback.forced>.delta{color:var(--negative);border-color:rgba(220,152,129,.4)}
+.link-tell{margin-top:19px;padding:17px 20px;border:1px solid var(--rule);border-left:2px solid var(--brass-bright);background:rgba(201,170,116,.06)}
+.link-tell .eyebrow{margin-bottom:7px}
+.link-tell p:last-child{font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--paper);margin:0}
+.portrait.mono{display:grid;place-items:center;font-family:var(--serif);font-size:38px;line-height:1;color:var(--brass-bright);background:#1b261d}
+.lesson.reply{margin:0 0 22px}
+.lesson.reply p{margin-bottom:10px}
+.lesson.reply .delta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;line-height:1.5;color:var(--paper)}
+.lesson.reply .delta:empty{display:none}
+.lesson.reply .delta span{padding:4px 9px;border:1px solid var(--rule)}
+.choices.lead-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.memo-sheet{margin:0 0 24px;padding:22px 24px;background:#0d1a14;border:1px solid var(--brass-dark);border-top:3px solid var(--brass)}
+.memo-sheet p{font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--ivory);margin:0 0 8px}
+.memo-sheet p:last-child{margin:0}
+.result-title{margin-bottom:6px}
+.result-title h3{font-size:44px;line-height:1.05;margin-bottom:12px;color:var(--brass-bright)}
+.result-title .spoken{font-family:var(--serif);font-size:23px;line-height:1.4;font-style:italic;color:var(--paper);margin:0}
+.result-card small{display:block;margin-top:5px}
+.room-results{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 26px}
+.room-result{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--rule);font-size:13px;line-height:1.3;color:#c2cdb6;font-variant-numeric:tabular-nums}
+.room-result i{font-style:normal;font-size:15px;color:var(--quiet)}
+.room-result.strong i{color:var(--positive)}.room-result.mixed i{color:var(--brass-bright)}.room-result.forced i{color:var(--negative)}
+.room-results small{flex:1 0 100%;font-size:12px;color:var(--quiet);letter-spacing:.02em}
+.share-row{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}
+.share-row button:not(.primary){min-height:50px;padding:11px 18px;border:1px solid var(--rule);background:transparent;color:var(--ivory);font-size:14px}
+.share-row button:not(.primary):hover{border-color:var(--brass);background:rgba(201,170,116,.09)}
+.result-card-image{width:100%;height:auto;aspect-ratio:1200/630;border:1px solid var(--brass-dark);background:#131b15;margin-bottom:26px}
+.missed{margin:0 0 26px;padding:20px 22px;border:1px dashed rgba(201,170,116,.45);background:rgba(8,17,10,.3)}
+.missed ul{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:9px}
+.missed li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.5;color:#dce0d1}
+.missed li span{font-size:13px;filter:grayscale(1);opacity:.8}
+details.lessons{margin:0 0 24px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+details.lessons summary{cursor:pointer;padding:15px 0;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brass)}
+details.lessons .takeaways{margin:0 0 8px}
+
+/* The first minute. The player can already walk; nothing here has to be clicked. */
+#hook{position:fixed;inset:0;z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:22px;padding:104px 22px 0}
+.hook-screen{width:min(600px,100%);padding:20px 26px 22px;background:rgba(9,17,12,.92);border:1px solid var(--brass-dark);border-top:3px solid var(--brass);box-shadow:0 14px 50px rgba(0,0,0,.42);backdrop-filter:blur(8px)}
+.hook-screen .eyebrow{margin-bottom:8px}
+#hook-lines p{font-family:var(--serif);font-size:29px;line-height:1.25;color:var(--ivory);margin-top:7px;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease}
+#hook-lines p.on{opacity:1;transform:none}
+.hook-heard{width:min(560px,100%);text-align:center;opacity:0;transition:opacity .5s ease;padding:14px 18px 16px;background:linear-gradient(90deg,transparent,rgba(9,17,12,.72) 18%,rgba(9,17,12,.72) 82%,transparent)}
+.hook-heard.on{opacity:1}
+.hook-heard small{display:block;font-size:12px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
+.hook-heard p{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;color:var(--paper);text-shadow:0 2px 10px #000;opacity:0;transition:opacity .5s ease}
+.hook-heard p.on{opacity:1}
+#hook-go{pointer-events:auto;position:fixed;left:50%;bottom:64px;transform:translateX(-50%);min-width:230px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#hook-go:hover:not(:disabled){transform:translateX(-50%) translateY(-1px)}
+.map-location>div b{display:block}
+body.hooking #objective,body.hooking #interact,body.hooking #toast{visibility:hidden}
+body:not(.playing) #hook{display:none}
+/* On touch screens the thumbstick owns the bottom corner, so the button follows the text. */
+@media(pointer:coarse),(max-width:760px){#hook-go,#hook-go:hover:not(:disabled){position:static;transform:none}}
+@media(max-width:760px){
+ #hook{padding:132px 16px 0;gap:16px}.hook-screen{padding:16px 18px 18px}#hook-lines p{font-size:23px}.hook-heard p{font-size:20px}
+ .evidence-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.lead-choices{grid-template-columns:1fr}.result-title h3{font-size:35px}.result-title .spoken{font-size:21px}.memo-sheet p{font-size:22px}
+ .dialog-footer{flex-wrap:wrap}.share-row button{flex:1 1 auto}
+}
+/* Three footer buttons do not fit a phone: the main one takes its own row. */
+@media(max-width:560px){.dialog-footer .rank~.primary{flex:1 1 100%;min-width:0;margin-left:0}.dialog-footer button.rank{flex:0 0 auto}.dialog-footer button:not(.primary):not(.rank){flex:1 1 auto}}
+@media(max-width:420px){.evidence-grid.four{grid-template-columns:1fr}.stat-note{font-size:11px}}
+@media(max-height:650px) and (min-width:761px){#hook{padding-top:88px;gap:12px}#hook-lines p{font-size:24px}.hook-heard p{font-size:20px}#hook-go{bottom:34px}}

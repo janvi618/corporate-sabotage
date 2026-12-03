@@ -112,10 +112,22 @@ test('real office routes connect every station, desk back, bay corner and boardr
  const THREE=await import('../docs/vendor/three.module.js');
  const {buildOffice}=await import('../docs/office-world.js');
  const previous=globalThis.document;
- const context=new Proxy({}, {get(target,key){return key in target?target[key]:(()=>{});},set(target,key,value){target[key]=value;return true;}});
+ const context=new Proxy({}, {get(target,key){return key in target?target[key]:(()=>({width:10}));},set(target,key,value){target[key]=value;return true;}});
  globalThis.document={createElement:()=>({width:0,height:0,getContext:()=>context})};
+ // A scenario with a lobby message, so the lobby screen is built as it is in the browser.
+ const previousWindow=globalThis.window;
+ globalThis.window={SCENARIO_TEXT:{boardLine:'Six teams.',hook:{from:'From the sponsor',lines:['Board at four.','All six teams say it is on track.','Bring me one piece of work.'],overheard:['a','b','c']}}};
  let world;
- try{world=buildOffice(THREE,new THREE.Scene());}finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
+ try{world=buildOffice(THREE,new THREE.Scene());}finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;if(previousWindow===undefined)delete globalThis.window;else globalThis.window=previousWindow;}
+ // A guided walk ends at the station, which must be within reach of the E prompt (4.9).
+ for(const s of world.stations)assert.ok(Math.hypot(s.x-s.personX,s.z-s.personZ)<4.9,`${s.id}: the walk must end within reach of the person`);
+ assert.ok(Math.hypot(world.boardroom.x,world.boardroom.z+18)<4.9,'the boardroom walk must end within reach of the briefing');
+ // The lobby screen hangs clear of the walkway and is readable from the door.
+ assert.ok(world.lobbyScreen&&world.lobbyScreen.y-.75>2.2,'the lobby screen must hang above head height');
+ assert.ok(Math.hypot(world.spawn.x-world.lobbyScreen.x,world.spawn.z-world.lobbyScreen.z)>4.9,'the lobby screen prompt must not cover the first step');
+ // Desk states and the afternoon light can be set in any order without error.
+ for(const s of world.stations)for(const state of ['forced','pending','strong','mixed','weak','forced'])world.setOutcome(s.id,state);
+ world.setMood('afternoon');world.update(1,.016);world.setMood('afternoon',true);world.update(0,.016);
  const targets=[...world.stations.map(s=>point(s.x,s.z)),point(0,-16.6)];
  const starts=[point(world.spawn.x,world.spawn.z),...targets];
  for(const s of world.stations){

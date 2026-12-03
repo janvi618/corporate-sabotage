@@ -608,6 +608,30 @@ window.SCENARIO_TEXT = {
   "title": "Reorganization",
   "introLines": ["Twelve weeks into the new operating model.", "Six leaders. Reassuring updates.", "So why does the work still flow the old way?"],
   "boardLine": "Six leaders. One real piece of work each. Twelve weeks.",
+  "hook": {
+    "from": "From the sponsor · sent 07:42",
+    "lines": [
+      "Board at four.",
+      "Every leader tells me the new model is embedded.",
+      "Show me one piece of work that went through the new teams. Not the org chart."
+    ],
+    "overheard": [
+      "“If anyone asks, we work the new way now.”",
+      "“Do we?”",
+      "“On paper. I still ring the same person I always rang.”"
+    ]
+  },
+  "link": {
+    "from": "yuki",
+    "to": "dee",
+    "tell": "As you leave, Yuki adds: “If you’re seeing Dee next: on the handover board, the warranty-returns queue shows as already moved across to Water Networks. If nothing is being cleared, the handover isn’t what she’s waiting for. Ask her what exactly stops a return.”",
+    "ask": "Tell Dee what Yuki saw on the handover board",
+    "title": "Dee, hearing it from you",
+    "answers": [
+      "Dee stops. “It has already moved across? Then I copied last month’s line.” She opens the queue. “Seventeen cases, and not one of them opened. Nobody on my side was ever asked to work it.”",
+      "Dee nods. “The handover is done, yes. Look one line down: a request to Business Systems for approval rights, with the rejected credit note attached. Sam can assess a return and isn’t allowed to approve it. That request has had no owner since the day we raised it.”"
+    ]
+  },
   "classic": {
     "lede": "Six leaders. One reorganization. Twelve weeks to turn a new org chart into work that actually flows differently.",
     "resume": "Continue your reorganization",

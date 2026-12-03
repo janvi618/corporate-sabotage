@@ -5,6 +5,7 @@
  * Choose a pack with ?scenario=<id>. Unknown ids fall back to the default.
  * Load this file as a normal (not deferred) script after cases.js and
  * office-missions.js, so the chosen pack runs before the game reads the data.
+ * The rules every story shares (pressure, trust, the board) are in stakes.js.
  */
 (function(root){
 'use strict';
@@ -21,6 +22,26 @@ const DEFAULT_TEXT={
  title:'AI rollout',
  introLines:['Eight weeks into the AI rollout.','Six teams. Reassuring updates.','So why is nothing moving?'],
  boardLine:'Six teams. One real task. Eight weeks.',
+ // The first thing a visitor sees: the sponsor's message on the lobby screen,
+ // and three lines overheard from the corridor.
+ hook:{
+  from:'From the sponsor · sent 07:42',
+  lines:['Board at four.','All six teams tell me the rollout is on track.','Bring me one piece of work I can hold up. Not another chart.'],
+  overheard:['“If anyone asks, we’re on track.”','“Are we?”','“We will be by the time anyone looks.”']
+ },
+ // One detail carried between two rooms. Whoever hears `tell` in the first room
+ // can ask about it in the second; `answers` holds one reply for each version
+ // of the second room (pattern, then genuine constraint).
+ link:{
+  from:'yuki',to:'dee',
+  tell:'As you leave, Yuki adds: “If you’re seeing Dee next: the handover link went out and the access ticket is closed on our side. If something is still stuck over there, it isn’t access. Ask her what exactly fails.”',
+  ask:'Tell Dee what Yuki said about the ticket',
+  title:'Dee, hearing it from you',
+  answers:[
+   'Dee frowns. “Closed? Then the line in my update is last week’s line. I’ve been copying it forward.” She looks at the workspace on her screen. “If access works, the thing we’re waiting for is us. Nobody on my side has been asked to try it.”',
+   'Dee nods. “Access was never our problem. Tell Yuki to look one line down. There’s a second ticket, about the log format, with the file that fails attached. Nobody in Systems has picked it up since the day we raised it.” She turns the screen so you can read the ticket.'
+  ]
+ },
  classic:{
   lede:'Six leaders. One AI rollout. Eight weeks to turn polite agreement into real changes in the work.',
   resume:'Continue your rollout',

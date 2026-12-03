@@ -105,32 +105,85 @@ function checkPlain(value, where) {
   assert.doesNotMatch(text, OLD_LABELS, `${where} still uses an old pattern name`);
 }
 
-function playAll(cases, where) {
+// The lobby message and the room-to-room link are written once per story.
+function checkStakesText(text, cases, where) {
+  const { hook, link } = text;
+  nonEmpty(hook.from, `${where}.hook.from`);
+  assert.equal(hook.lines.length, 3, `${where}.hook.lines must have three lines`);
+  assert.equal(hook.overheard.length, 3, `${where}.hook.overheard must have three lines`);
+  [...hook.lines, ...hook.overheard].forEach((line, i) => { nonEmpty(line, `${where}.hook line ${i}`); assert.ok(line.length <= 110, `${where}.hook line ${i} must fit the lobby screen`); });
+  const ids = cases.map(c => c.id), from = ids.indexOf(link.from), to = ids.indexOf(link.to);
+  assert.ok(from >= 0 && to >= 0, `${where}.link must name two people in the cast`);
+  // The conversation edition visits rooms in floor order, so the detail must be heard first.
+  assert.ok(from < to, `${where}.link.from must come before link.to on the floor`);
+  for (const key of ['tell', 'ask', 'title']) nonEmpty(link[key], `${where}.link.${key}`);
+  assert.equal(link.answers.length, 2, `${where}.link.answers needs one reply for each version of the room`);
+  link.answers.forEach((answer, i) => nonEmpty(answer, `${where}.link.answers[${i}]`));
+  assert.notEqual(link.answers[0], link.answers[1], `${where}.link.answers must differ between versions`);
+  assert.ok(link.tell.includes(cases[to].name.split(' ')[0]), `${where}.link.tell should name who to ask`);
+  // Missions are quoted as an order ("<mission> By Friday."), so each must be one sentence.
+  cases.forEach(c => assert.match(c.mission, /^[A-Z][^.!?]*\.$/, `${where} ${c.id}.mission must be one plain sentence`));
+}
+
+function playAll(cases, text, where) {
+  const link = text.link, plans = ['strong', 'mixed', 'weak', 'forced'];
   for (let mask = 0; mask < 64; mask++) {
     const variants = Array.from({ length: 6 }, (_, i) => (mask >> i) & 1);
-    // Conversation edition.
+    // Conversation edition: floor order, with the midpoint and the board.
     const s = engine.fresh(mask + 1); s.screen = 'play'; s.variants = [...variants];
-    for (let i = 0; i < 6; i++) {
-      const v = cases[i].variants[variants[i]];
-      assert.ok(engine.inspect(s, v.evidence[0].id, cases) && engine.inspect(s, v.evidence[1].id, cases), where);
-      s.phase = 'act'; s.diagnosisId = v.diagnoses[mask % 3].id; s.actionId = v.actions[mask % 4].id;
-      assert.ok(engine.commit(s, cases) && engine.next(s, cases), `${where} classic room ${i}`);
+    let guard = 0;
+    while (s.screen === 'play' || s.screen === 'midpoint') {
+      assert.ok(guard++ < 20, `${where} classic visit must end`);
+      if (s.screen === 'midpoint') { assert.ok(engine.midChoose(s, mask % 2 ? 'reopen' : 'stand', cases) || engine.midChoose(s, 'stand', cases), `${where} midpoint`); continue; }
+      const i = s.caseIndex, v = cases[i].variants[variants[i]], plan = plans[(mask + i) % 4];
+      if (engine.linkAvailable(s, link, cases)) assert.ok(engine.linkOpen(s, link, cases), `${where} link`);
+      if (plan === 'forced') assert.ok(engine.force(s, cases), `${where} classic order ${i}`);
+      else {
+        for (const e of v.evidence) engine.inspect(s, e.id, cases);
+        assert.ok(engine.toDiagnosis(s, cases), `${where} classic room ${i} could not be diagnosed`);
+        s.pickDiagnosis = v.diagnoses[mask % 3].id; assert.ok(engine.chooseDiagnosis(s, cases));
+        s.pickAction = v.actions.find(a => a.quality === plan).id; assert.ok(engine.commit(s, cases), `${where} classic room ${i}`);
+      }
+      assert.ok(engine.next(s, cases), `${where} classic next ${i}`);
     }
-    for (let i = 0; i < 3; i++) assert.ok(engine.answerTransfer(s, i, cases) && engine.nextTransfer(s), `${where} transfer ${i}`);
+    assert.equal(s.screen, 'board', where);
+    assert.ok(engine.boardLead(s, mask % 6) && engine.boardStance(s, (s.board.challenge >= 0 ? ['level', 'defend', 'blame'] : ['plain', 'round', 'promise'])[mask % 3]), `${where} board`);
+    assert.ok(engine.boardAnswer(s, mask % 3, cases) && engine.finish(s), `${where} board finish`);
     assert.equal(s.screen, 'results'); assert.ok(engine.valid(copy(s), cases), `${where} classic save`);
     // Walkable office, rooms visited in reverse order.
     const o = session.fresh(mask + 7); o.started = true; o.variants = [...variants];
     for (const i of [5, 4, 3, 2, 1, 0]) {
       const v = cases[i].variants[variants[i]];
-      assert.ok(session.inspect(o, i, v.evidence[2].id, cases) && session.inspect(o, i, v.evidence[0].id, cases));
+      if ((mask + i) % 5 === 0) { assert.ok(session.force(o, i, cases), `${where} office order ${i}`); continue; }
+      assert.ok(session.inspect(o, i, v.evidence[2].id, cases));
+      session.inspect(o, i, v.evidence[0].id, cases);
       assert.ok(session.diagnose(o, i, v.diagnoses[(mask + i) % 3].id, cases));
       assert.ok(session.commit(o, i, v.actions[(mask + i) % 4].id, cases), `${where} office room ${i}`);
     }
-    assert.ok(session.startReview(o));
-    for (let i = 0; i < 3; i++) assert.ok(session.answerReview(o, i % 3, cases) && session.nextReview(o));
+    assert.ok(session.startBoard(o));
+    assert.ok(session.boardLead(o, 5 - (mask % 6)) && session.boardStance(o, o.board.challenge >= 0 ? 'level' : 'plain'));
+    assert.ok(session.boardAnswer(o, mask % 3, cases) && session.finish(o));
     assert.ok(o.finished && session.valid(copy(o), cases), `${where} office save`);
   }
 }
+
+test('the shared stakes wording fits every story and leaves no blank to fill', () => {
+  const stakes = require(path.join(docs, 'stakes.js'));
+  checkPlain(stakes.TEXT, 'stakes.js');
+  const text = JSON.stringify(stakes.TEXT);
+  // These lines appear in every pack, so they must not belong to one story.
+  assert.doesNotMatch(text, /\bAI\b|the assistant\b|\brollout\b|\bmigration\b|\bmerger\b|\bpilot\b/i, 'stakes.js names a particular story');
+  const known = new Set(['first', 'mission', 'space', 'name', 'shown', 'target', 'cost', 'n', 'free', 'word', 'paper', 'trust', 'held', 'final', 'title', 'progress', 'line']);
+  for (const [, key] of text.matchAll(/\{(\w+)\}/g)) assert.ok(known.has(key), `stakes.js uses an unknown blank {${key}}`);
+  for (const c of base.GAME_CASES) {
+    const a = stakes.pressureAction(c);
+    for (const key of ['label', 'detail', 'title', 'outcome', 'lesson', 'spoken']) { nonEmpty(a[key], `pressure ${key}`); assert.doesNotMatch(a[key], /\{\w+\}/); }
+    assert.ok(a.outcome.includes(c.mission), 'the order quotes the room’s own mission');
+    nonEmpty(stakes.TEXT.guarded.lines[c.id], `guarded line for ${c.id}`);
+  }
+  assert.deepEqual(Object.keys(stakes.TEXT.board.stances).sort(), [...stakes.ROOM_STANCES, ...stakes.CLEAN_STANCES].sort());
+  for (const id of [...stakes.ROOM_STANCES, ...stakes.CLEAN_STANCES]) { assert.ok(stakes.RULES.stance[id], `rule for ${id}`); nonEmpty(stakes.TEXT.board.replies[id], `reply for ${id}`); }
+});
 
 test('the pack list is well formed and the default story still passes the pack checks', () => {
   assert.equal(PACKS[0].id, DEFAULT_ID);
@@ -138,7 +191,8 @@ test('the pack list is well formed and the default story still passes the pack c
   PACKS.forEach(p => { assert.match(p.id, /^[a-z0-9-]+$/); nonEmpty(p.title, `${p.id}.title`); nonEmpty(p.tagline, `${p.id}.tagline`); });
   checkVariantText(base.GAME_CASES, DEFAULT_ID);
   checkPlain([base.GAME_CASES, base.OFFICE_MISSIONS, base.OFFICE_PROLOGUE, base.OFFICE_FINALE, base.SCENARIO_TEXT], DEFAULT_ID);
-  playAll(base.GAME_CASES, DEFAULT_ID);
+  checkStakesText(base.SCENARIO_TEXT, base.GAME_CASES, DEFAULT_ID);
+  playAll(base.GAME_CASES, base.SCENARIO_TEXT, DEFAULT_ID);
 });
 
 for (const pack of PACKS.filter(p => p.id !== DEFAULT_ID)) {
@@ -160,6 +214,7 @@ for (const pack of PACKS.filter(p => p.id !== DEFAULT_ID)) {
     // Leftover wording from the AI story is the most likely copy-and-edit slip.
     const text = JSON.stringify([w.GAME_CASES, w.OFFICE_PROLOGUE, w.OFFICE_MISSIONS, w.OFFICE_FINALE, w.SCENARIO_TEXT]);
     assert.doesNotMatch(text, /\bAI\b|\bA\.I\.|artificial intelligence|the assistant\b/i, 'pack mentions the AI story');
-    playAll(w.GAME_CASES, pack.id);
+    checkStakesText(w.SCENARIO_TEXT, w.GAME_CASES, pack.id);
+    playAll(w.GAME_CASES, w.SCENARIO_TEXT, pack.id);
   });
 }

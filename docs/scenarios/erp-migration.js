@@ -607,6 +607,30 @@ window.SCENARIO_TEXT = {
   "title": "ERP migration",
   "introLines": ["Six weeks to go-live on the new ERP.", "Six teams. Every one “on track”.", "Which of them is actually ready?"],
   "boardLine": "Six teams. One new system. Six weeks.",
+  "hook": {
+    "from": "From the sponsor · sent 07:42",
+    "lines": [
+      "Steering board at four.",
+      "Every team reports green for go-live.",
+      "Show me one thing that already runs in the new system. Not another status line."
+    ],
+    "overheard": [
+      "“If anyone asks, we’re green.”",
+      "“Are we?”",
+      "“We will be by cutover. Probably.”"
+    ]
+  },
+  "link": {
+    "from": "yuki",
+    "to": "dee",
+    "tell": "As you leave, Yuki adds: “If you’re seeing Dee next: the cutover log shows the integration team closed the floor’s interface ticket. If something is still stuck down there, it isn’t that ticket. Ask her what exactly fails.”",
+    "ask": "Tell Dee what Yuki saw in the cutover log",
+    "title": "Dee, hearing it from you",
+    "answers": [
+      "Dee stops. “Closed? Then our blocker is last week’s line, rolled over again.” She pulls up the readiness report. “If the interface is there, what we’re waiting for is a tester. Nobody ever asked us to name one.”",
+      "Dee nods. “It closed when the demo orders posted. Demo orders aren’t coating orders. Look one line down: a defect, meters against pieces, with three failing orders attached. Nobody has taken it to the sponsor in nine days.” She turns the screen so you can read it."
+    ]
+  },
   "classic": {
     "lede": "Six leaders. One company-wide system. Six weeks to turn “on track” into work that actually runs on it.",
     "resume": "Continue your migration",
