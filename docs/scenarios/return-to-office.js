@@ -607,6 +607,30 @@ window.SCENARIO_TEXT = {
   "title": "Return to office",
   "introLines": ["Ten weeks into the new office policy.", "Six teams. Badge numbers up.", "So what has actually changed?"],
   "boardLine": "Six teams, each with one real piece of shared work to show, in ten weeks.",
+  "hook": {
+    "from": "From the sponsor · sent 07:42",
+    "lines": [
+      "Board at four.",
+      "Badge numbers are the best they have ever been.",
+      "Show me one piece of work that is better because people were in the room. Not the attendance chart."
+    ],
+    "overheard": [
+      "“If anyone asks, the office days are going well.”",
+      "“Are they?”",
+      "“The desks are full. That’s what gets counted.”"
+    ]
+  },
+  "link": {
+    "from": "yuki",
+    "to": "dee",
+    "tell": "As you leave, Yuki adds: “If you’re seeing Dee next: I was on the Facilities page this morning, looking for a room. Her engineering desks show as finished and the ticket as closed. If the handover still isn’t happening, ask her what exactly is in the way.”",
+    "ask": "Tell Dee what Yuki saw on the Facilities page",
+    "title": "Dee, hearing it from you",
+    "answers": [
+      "Dee stops. “Closed? Then I’ve been copying an old blocker forward.” She opens the desk app. “The desks are there and nobody has booked one. What we’re short of is a host, and I never named one.”",
+      "Dee nods. “The zone is finished, for office hours. Look one line down: an early-access request, with Tuesday’s denied-entry log attached. The shift changes at 6:00 and the door opens at 7:30. Nobody in Facilities or Security has picked that one up.”"
+    ]
+  },
   "classic": {
     "lede": "Six leaders and one office policy. You have ten weeks to turn full desks into work that people really do better together.",
     "resume": "Continue your review",

@@ -49,7 +49,7 @@ export function buildOffice(THREE, scene) {
   const hemi=new THREE.HemisphereLight(0xf8f0dc,0x574a32,1.3);root.add(hemi);
   const sun=new THREE.DirectionalLight(0xffe8bc,2.7);sun.position.set(-9,14,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.camera.near=.5;sun.shadow.camera.far=60;sun.shadow.bias=-.0003;sun.target.position.set(3,0,-7);root.add(sun,sun.target);
   const fill=new THREE.DirectionalLight(0xc7dfda,.8);fill.position.set(15,8,-15);root.add(fill);
-  for(const z of [12,-3,-18]){const l=new THREE.PointLight(0xffd79b,16,16,2);l.position.set(0,4.4,z);root.add(l);}
+  const lamps=[];for(const z of [12,-3,-18]){const l=new THREE.PointLight(0xffd79b,16,16,2);l.position.set(0,4.4,z);root.add(l);lamps.push(l);}
   // Long oblique patches suggest mullioned sunlight without expensive volumetrics.
   const sunPatch= new THREE.MeshBasicMaterial({color:0xffe2a7,transparent:true,opacity:.075,depthWrite:false});
   for(let z=-18;z<20;z+=6){const patch=new THREE.Mesh(new THREE.PlaneGeometry(9,1.0),sunPatch);patch.rotation.set(-Math.PI/2,0,-.38);patch.position.set(-6,.055,z);root.add(patch);}
@@ -181,6 +181,8 @@ export function buildOffice(THREE, scene) {
       output=documentSheet('REAL BRIEF',.3,.075,-.04,.44,.40);
       label('WORK',.3,.38,.23,.5);
     }
+    // Shown only while a result has been ordered and nobody has tested it.
+    extra.paperTag=label('ON PAPER',0,.74,-.31,.62);extra.paperTag.visible=false;
     const progressMat=mat(C.brass,{emissive:C.brass,emissiveIntensity:.08});box(.055,.027,5.6,s*3.55,.055,z,progressMat);
     outcomes.set(id,{quality:'pending',amount:0,target:0,statusMat,output,outputMat,bits,extra,index,caseGroup,progressMat,phase:index*.6});
     stations.push({id,x:stationX,z,facing:s===-1?-Math.PI/2:Math.PI/2,personX:s*10.0,personZ:z,personRotation:s===-1?Math.PI/2:-Math.PI/2,artifact:{x:ax,z:az},label:{x:s*4.05,y:3.65,z}});
@@ -200,6 +202,23 @@ export function buildOffice(THREE, scene) {
   const clockFace=canvasTex(256,256,(g,W,H)=>{g.fillStyle='#f1e3c6';g.fillRect(0,0,W,H);g.strokeStyle='#a78149';g.lineWidth=8;g.beginPath();g.arc(128,128,112,0,Math.PI*2);g.stroke();for(let i=0;i<12;i++){const a=i*Math.PI/6;g.lineWidth=5;g.beginPath();g.moveTo(128+Math.sin(a)*92,128-Math.cos(a)*92);g.lineTo(128+Math.sin(a)*104,128-Math.cos(a)*104);g.stroke();}g.strokeStyle='#254538';g.lineWidth=7;g.beginPath();g.moveTo(128,62);g.lineTo(128,128);g.lineTo(176,151);g.stroke();});
   plaque(clockFace,.8,.8,0,4.95,22.77,Math.PI);
   for(const x of [-6.3,6.3]){plant(x,20.6,1.3);box(2.7,.45,.85,x,.38,18.8,M.forest,root,true);box(2.8,.14,.93,x,.67,18.8,M.leather);}
+  // Lobby screen: this morning's message from the sponsor hangs over the corridor,
+  // the first thing a visitor reads. It follows the active scenario pack.
+  const hook=globalThis.window?.SCENARIO_TEXT?.hook,lobbyScreen={x:0,y:3.55,z:13.7};
+  if(hook){
+    const wrap=(g,text,max)=>{const out=[];let line='';for(const word of String(text).split(' ')){if(line&&g.measureText(line+' '+word).width>max){out.push(line);line=word;}else line=line?line+' '+word:word;}if(line)out.push(line);return out;};
+    const screenTex=canvasTex(1280,400,(g,W,H)=>{
+      g.fillStyle='#0d1a14';g.fillRect(0,0,W,H);g.strokeStyle='#c9aa74';g.lineWidth=5;g.strokeRect(14,14,W-28,H-28);
+      g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle='#c9aa74';g.font='600 30px Arial';g.fillText(String(hook.from).toUpperCase(),58,78);
+      g.fillStyle='#f3e8d3';g.font='52px Georgia';
+      const rows=hook.lines.flatMap(l=>wrap(g,l,W-116));const gap=Math.min(70,(H-150)/Math.max(1,rows.length));
+      rows.forEach((row,i)=>g.fillText(row,58,150+i*gap));
+    });
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.34),new THREE.MeshBasicMaterial({map:screenTex}));face.position.set(lobbyScreen.x,lobbyScreen.y,lobbyScreen.z+.045);root.add(face);
+    const back=new THREE.Mesh(new THREE.PlaneGeometry(4.3,1.34),new THREE.MeshBasicMaterial({map:sign(['HALDEN WORKS',String(globalThis.window?.SCENARIO_TEXT?.boardLine||'')],1280,400)}));back.position.set(lobbyScreen.x,lobbyScreen.y,lobbyScreen.z-.045);back.rotation.y=Math.PI;root.add(back);
+    box(4.46,1.5,.07,lobbyScreen.x,lobbyScreen.y,lobbyScreen.z,M.brass);
+    for(const x of [-1.9,1.9])cyl(.022,.022,5.8-(lobbyScreen.y+.75),x,(5.8+lobbyScreen.y+.75)/2,lobbyScreen.z,M.brass,root,8);
+  }
   // Fine dust motes, a quiet cinematic detail with a single draw call.
   const particles=new Float32Array(150*3);for(let i=0;i<150;i++){particles[i*3]=Math.sin(i*13.13)*12;particles[i*3+1]=.7+((i*37)%100)/24;particles[i*3+2]=-21+((i*19)%100)*.43;}
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(particles,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffecc0,size:.025,transparent:true,opacity:.24,depthWrite:false}));root.add(dust);
@@ -235,13 +254,29 @@ export function buildOffice(THREE, scene) {
     const mesh=new THREE.Mesh(merged,meshes[0].material);mesh.castShadow=meshes[0].castShadow;mesh.receiveShadow=meshes[0].receiveShadow;mesh.name='batched-office-architecture';root.add(mesh);
     meshes.forEach(m=>m.parent.remove(m));geoms.forEach(g=>g.dispose());
   }
-  function setOutcome(id,quality){const o=outcomes.get(id);if(!o)return;const q=typeof quality==='number'?(quality>=.75?'strong':quality>=.4?'mixed':'weak'):String(quality).toLowerCase();o.quality=q;o.target=q==='strong'?1:q==='mixed'?.55:.16;const color=q==='strong'?C.green:q==='mixed'?C.amber:0x7f8477;o.statusMat.color.setHex(color);o.statusMat.emissive.setHex(color);o.statusMat.emissiveIntensity=q==='strong'?.9:.3;o.outputMat.emissive.setHex(color);o.progressMat.emissive.setHex(color);}
+  // 'forced' is an ordered result: the desk looks finished, under an amber light
+  // and an ON PAPER tag, until the board has asked about it. 'pending' resets a desk.
+  function setOutcome(id,quality){const o=outcomes.get(id);if(!o)return;const q=typeof quality==='number'?(quality>=.75?'strong':quality>=.4?'mixed':'weak'):String(quality).toLowerCase();o.quality=q;
+    if(q==='pending'){o.target=0;o.statusMat.color.setHex(0x8a8e75);o.statusMat.emissive.setHex(0x6f7659);o.statusMat.emissiveIntensity=.12;o.outputMat.emissive.setHex(C.green);o.progressMat.emissive.setHex(C.brass);o.extra.paperTag.visible=false;return;}
+    o.target=q==='strong'||q==='forced'?1:q==='mixed'?.55:.16;const color=q==='strong'?C.green:q==='mixed'?C.amber:q==='forced'?0xe07a45:0x7f8477;o.statusMat.color.setHex(color);o.statusMat.emissive.setHex(color);o.statusMat.emissiveIntensity=q==='strong'||q==='forced'?.9:.3;o.outputMat.emissive.setHex(color);o.progressMat.emissive.setHex(color);o.extra.paperTag.visible=q==='forced';}
+  // The light moves round after the midpoint: lower, warmer sun and longer shadows.
+  const MOODS={afternoon:{background:0xe6c79b,fog:0xd2b083,sun:0xffb468,sunPower:3.2,sunAt:[-16,7,4],hemi:1.0,fill:.4,patch:.17,lamp:24}};
+  let mood=null,moodAmount=1;
+  const from={background:scene.background?scene.background.clone():null,fog:scene.fog?scene.fog.color.clone():null,sun:sun.color.clone(),sunPower:sun.intensity,sunAt:sun.position.clone(),hemi:hemi.intensity,fill:fill.intensity,patch:sunPatch.opacity,lamp:lamps[0].intensity};
+  function applyMood(k){const m=mood,mix=(a,b)=>a+(b-a)*k,tone=new THREE.Color();
+    if(from.background&&scene.background)scene.background.copy(from.background).lerp(tone.setHex(m.background),k);
+    if(from.fog&&scene.fog)scene.fog.color.copy(from.fog).lerp(tone.setHex(m.fog),k);
+    sun.color.copy(from.sun).lerp(tone.setHex(m.sun),k);sun.intensity=mix(from.sunPower,m.sunPower);sun.position.copy(from.sunAt).lerp(new THREE.Vector3(...m.sunAt),k);
+    hemi.intensity=mix(from.hemi,m.hemi);fill.intensity=mix(from.fill,m.fill);sunPatch.opacity=mix(from.patch,m.patch);lamps.forEach(l=>l.intensity=mix(from.lamp,m.lamp));}
+  function setMood(name,instant=false){if(!MOODS[name]||mood===MOODS[name])return;mood=MOODS[name];moodAmount=instant?1:0;applyMood(moodAmount);}
   function update(t,dt=.016){
     const k=1-Math.exp(-Math.min(dt,.1)*1.8);
+    if(mood&&moodAmount<1){moodAmount=t?Math.min(1,moodAmount+dt/6):1;applyMood(moodAmount);}
     for(const o of outcomes.values()){
       o.amount+=(o.target-o.amount)*k;
       const a=Math.min(1,o.amount*1.08),e=o.extra;
       o.outputMat.emissiveIntensity=a*.08;o.progressMat.emissiveIntensity=.08+a*.75;
+      if(o.quality==='forced')o.statusMat.emissiveIntensity=t?.55+.4*Math.sin(t*4+o.phase):.9;
       if(o.index===0){o.output.position.x=-.34+.68*a;o.output.position.y=.075+Math.sin(a*Math.PI)*.24;o.output.rotation.z=Math.sin(a*Math.PI)*-.12;}
       if(o.index===1){o.output.position.x=-.43+.86*a;o.output.position.y=.22+Math.sin(a*Math.PI)*.10;o.output.rotation.z=Math.sin(a*Math.PI)*.12;e.arrivalMat.emissiveIntensity=a>.94?1:0;e.arrivalMat.color.setHex(a>.94?C.green:0x57695a);}
       if(o.index===2){const open=Math.min(1,a*1.8);e.gate.rotation.x=-open*Math.PI*.48;const travel=Math.max(0,(a-.38)/.62);o.output.position.x=-.4+.80*travel;}
@@ -251,5 +286,5 @@ export function buildOffice(THREE, scene) {
     }
     dust.rotation.y=Math.sin(t*.025)*.006;
   }
-  return {colliders,stations,spawn:{x:0,z:19,yaw:0},setOutcome,update,boardroom:{x:0,z:-16.8}};
+  return {colliders,stations,spawn:{x:0,z:19,yaw:0},setOutcome,setMood,update,boardroom:{x:0,z:-16.8},lobbyScreen:hook?lobbyScreen:null};
 }

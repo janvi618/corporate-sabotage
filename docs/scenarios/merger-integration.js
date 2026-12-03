@@ -608,6 +608,30 @@ window.SCENARIO_TEXT = {
   "title": "Merger integration",
   "introLines": ["Day 92 of the Corvane integration.", "Two companies. Every workstream green.", "So why does everything still run twice?"],
   "boardLine": "Six workstreams need one combined way of working by Day 100.",
+  "hook": {
+    "from": "From the sponsor · sent 07:42",
+    "lines": [
+      "Board at four.",
+      "Every workstream reports green for Day 100.",
+      "Show me one thing the two companies now do the same way. Not the plan."
+    ],
+    "overheard": [
+      "“If anyone asks, we’re green for Day 100.”",
+      "“Are we?”",
+      "“The plan is. We still do everything twice.”"
+    ]
+  },
+  "link": {
+    "from": "yuki",
+    "to": "dee",
+    "tell": "As you leave, Yuki adds: “If you’re seeing Dee next: the Corvane analyst I work with says their plant shared the handover folder a while ago and closed the request. If the handover still isn’t running, ask Dee what happens when she loads their log.”",
+    "ask": "Tell Dee what Yuki heard from Corvane",
+    "title": "Dee, hearing it from you",
+    "answers": [
+      "Dee stops. “Shared already? I’ve been carrying ‘waiting on Corvane’ forward from one update to the next.” She opens the folder and loads their current log. The summary fills in without an error. “We never tried. Nobody on our side was given it to try.”",
+      "Dee nods. “The folder is there. Load the live log and it stops: they record three eight-hour shifts with letter codes, and our template expects two twelve-hour ones. There’s an issue open with the failing log attached. The two integration teams have passed it back and forth for nine days.”"
+    ]
+  },
   "classic": {
     "lede": "Six leaders from two companies, and fourteen weeks to turn a green integration plan into work the combined company actually shares.",
     "resume": "Continue your integration",
